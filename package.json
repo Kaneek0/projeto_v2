@@ -1,0 +1,43 @@
+{
+  "name": "carotlabs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:style-debt": "node scripts/check-style-debt.mjs",
+    "check:images": "node scripts/check-broken-images.mjs",
+    "check:bundle": "node scripts/check-bundle-budget.mjs",
+    "test:visual": "node scripts/test-visual.mjs",
+    "sync:data": "node scripts/sync-data.mjs",
+    "build:skill-meta": "node scripts/build-skill-meta.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "autoprefixer": "^10.7.1",
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.94.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

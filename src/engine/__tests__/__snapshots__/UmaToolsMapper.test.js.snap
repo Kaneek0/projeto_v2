@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`UmaToolsMapper.applyEffectValue (caracterização) > mapeia corretamente todos os IDs de efeito suportados 1`] = `
+{
+  "energyCostReduction": 10,
+  "eventEffectiveness": 25,
+  "eventRecovery": 30,
+  "failureProtection": 15,
+  "fanBonus": 20,
+  "friendshipBonus": 35,
+  "hintLevelBonus": 3,
+  "initialStatGauge": 25,
+  "moodEffect": 40,
+  "raceBonus": 10,
+  "skillPointBonus": 1,
+  "specialtyRate": 80,
+  "statBonus": {
+    "Guts": 1,
+    "Power": 1,
+    "Speed": 1,
+    "Stamina": 2,
+    "Wisdom": 2,
+  },
+  "trainingBonus": 15,
+  "witFriendshipRecovery": 5,
+}
+`;

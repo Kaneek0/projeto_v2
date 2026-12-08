@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/assets/carotlabs-icon.png" />
+    <link rel="apple-touch-icon" href="/assets/carotlabs-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarotLabs — Assistente &amp; Otimizador de Umamusume</title>
+    <meta
+      name="description"
+      content="CarotLabs: gerencie seu inventário de Umas e Cartas de Suporte, monte builds de Carreira e Team Trials, compare skills do meta e encontre Parents no uma.moe."
+    />
+    <meta property="og:title" content="CarotLabs — Assistente & Otimizador de Umamusume" />
+    <meta
+      property="og:description"
+      content="CarotLabs: otimizador no estilo Tracen Academy para Carreira, Team Trials, Cartas de Suporte e Parents uma.moe."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Pixelify+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('umaoptima_theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`assembleDeckFromStrategy e cardConflictsWithUsedChars (caracterização) > monta deck com 6 cartas e sem personagem repetido 1`] = `
+{
+  "cardIds": [
+    {
+      "cardId": "card_30021",
+      "cardType": undefined,
+      "isRental": false,
+    },
+    {
+      "cardId": "card_30003",
+      "cardType": undefined,
+      "isRental": false,
+    },
+    {
+      "cardId": "card_30002",
+      "cardType": undefined,
+      "isRental": false,
+    },
+    {
+      "cardId": "card_30004",
+      "cardType": undefined,
+      "isRental": false,
+    },
+    {
+      "cardId": "card_30005",
+      "cardType": undefined,
+      "isRental": false,
+    },
+    {
+      "cardId": "card_30137",
+      "cardType": undefined,
+      "isRental": true,
+    },
+  ],
+  "deckScore": 1338,
+  "skillSynergyScore": 345,
+  "trainingScore": 1027,
+}
+`;

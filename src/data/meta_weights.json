@@ -1,0 +1,65 @@
+{
+  "statPriorityByDistance": {
+    "Sprint": { "Speed": 1.0, "Stamina": 0.2, "Power": 0.8, "Guts": 0.6, "Wisdom": 0.7 },
+    "Mile": { "Speed": 1.0, "Stamina": 0.4, "Power": 0.8, "Guts": 0.6, "Wisdom": 0.7 },
+    "Medium": { "Speed": 1.0, "Stamina": 0.7, "Power": 0.7, "Guts": 0.5, "Wisdom": 0.6 },
+    "Long": { "Speed": 0.9, "Stamina": 1.0, "Power": 0.6, "Guts": 0.5, "Wisdom": 0.6 }
+  },
+  "cardWeightMultipliers": {
+    "friendshipBonus": 1.35,
+    "specialtyRate": 0.85,
+    "trainingBonus": 2.2,
+    "moodEffect": 0.48,
+    "initialStatGauge": 0.65,
+    "hintLevelBonus": 4.2,
+    "raceBonus": 1.5,
+    "fanBonus": 0.35,
+    "skillPointBonus": 9.0,
+    "statBonusPerPoint": 15.0,
+    "energyCostReduction": 0.85,
+    "failureProtection": 0.5,
+    "eventRecovery": 0.28,
+    "eventEffectiveness": 0.22,
+    "witFriendshipRecovery": 1.5
+  },
+  "scenarioMultipliers": {
+    "teamTrialsHint": 1.3,
+    "mntRace": 1.9,
+    "teamTrialsRace": 1.2,
+    "mntFan": 1.55,
+    "teamTrialsSkillPoint": 1.45
+  },
+  "cardAlignment": {
+    "friendOrGroupWeight": 0.72,
+    "defaultStatWeight": 0.65,
+    "defaultStatBonusWeight": 0.5,
+    "baseFactor": 0.88,
+    "weightFactor": 0.18,
+    "umaStatGainBonus": 0.6
+  },
+  "rarityMultipliers": {
+    "SSR": 1.15,
+    "SR": 1.0,
+    "R": 0.85
+  },
+  "levelScaling": {
+    "baseLevelByRarity": {
+      "SSR": 30,
+      "SR": 25,
+      "R": 20
+    },
+    "levelPerLB": 5,
+    "minLevelFactor": 0.45,
+    "rangeLevelFactor": 0.55
+  },
+  "umaSuitability": {
+    "distanceWeight": 0.58,
+    "surfaceWeight": 0.42,
+    "starUnlockBonus": 2.5,
+    "potentialLevelBonus": 1.8,
+    "maxScore": 100
+  },
+  "deckStrategy": {
+    "prioritizeSkillsSynergyWeight": 1.7
+  }
+}

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, chore/plano-melhorias, 'feat/**', 'chore/**']
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Auditoria de segurança (high+)
+        run: npm audit --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Contraste WCAG AA
+        run: npm run check:contrast
+
+      - name: Guarda-corpos de dívida de estilo
+        run: npm run check:style-debt
+
+      - name: Validação de URLs de imagens
+        run: npm run check:images
+
+      - name: Testes e cobertura
+        run: npm run test:coverage
+
+      - name: Build de produção
+        run: npm run build
+
+      - name: Orçamento de bundle
+        run: npm run check:bundle
+
+      # Nota: `npm run test:visual` (Playwright) permanece fora do CI por enquanto
+      # para evitar download de binários de navegador em todo push; execute localmente
+      # após mudanças visuais relevantes (`npx playwright install chromium && npm run test:visual`).

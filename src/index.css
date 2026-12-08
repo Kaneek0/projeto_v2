@@ -1,0 +1,494 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ==========================================================================
+     Tema Tracen — Dia no Tracen (Claro) & Noite no Tracen (Escuro)
+     ========================================================================== */
+  :root {
+    color-scheme: light;
+
+    /* Superfícies, linhas e tintas */
+    --canvas: #F6F3E8;
+    --surface: #FFFDF7;
+    --subsurface: #F0EBDC;
+    --surface-hover: #E6E0CE;
+    --raised: #FFFDF7;
+    --line: #DCE0D2;
+    --line-strong: #C7CEBE;
+    --ink: #1C261F;
+    --ink-secondary: #48584E;
+    --ink-muted: #566659;
+    --scrim-ink: #F6F3E8;
+    --scrim-pill: rgba(20, 27, 23, 0.72);
+    --paper-shadow: 0 3px 0 0 var(--line-strong);
+    --paper-shadow-pressed: 0 1px 0 0 var(--line-strong);
+
+    /* Acentos semânticos */
+    --turf: #14703B;
+    --turf-solid: #14703B;
+    --turf-on: #FFFFFF;
+    --turf-bg: #DFF3E7;
+
+    --sakura: #B91C5C;
+    --sakura-solid: #B91C5C;
+    --sakura-on: #FFFFFF;
+    --sakura-bg: #FBE3EC;
+
+    --gold: #E09A15;
+    --gold-solid: #E09A15;
+    --gold-on: #1C261F;
+    --gold-bg: #FBF1CC;
+    --gold-text: #7A5B00;
+
+    --navy: #12355B;
+    --navy-solid: #12355B;
+    --navy-on: #FFFFFF;
+
+    --sky: #0369A1;
+    --sky-solid: #0369A1;
+    --sky-on: #FFFFFF;
+    --sky-bg: #E3F1FB;
+
+    /* Chips de status e tipos de carta (fundo + texto com contraste >= 4.5:1) */
+    --stat-speed-bg: #E3F1FB;
+    --stat-speed-text: #0B5C96;
+    --stat-stamina-bg: #FDEBDD;
+    --stat-stamina-text: #9A4A06;
+    --stat-power-bg: #FBF1CC;
+    --stat-power-text: #7A5B00;
+    --stat-guts-bg: #FBE3EC;
+    --stat-guts-text: #A3194F;
+    --stat-wit-bg: #DFF3E7;
+    --stat-wit-text: #14703B;
+    --stat-friend-bg: #E6F4EE;
+    --stat-friend-text: #146347;
+    --stat-group-bg: #EFEAFB;
+    --stat-group-text: #523699;
+
+    /* Raridades */
+    --rarity-ssr-bg: #E09A15;
+    --rarity-ssr-text: #1C261F;
+    --rarity-ssr-border: #B87A0B;
+    --rarity-sr-bg: #FFFDF7;
+    --rarity-sr-text: #7A5B00;
+    --rarity-sr-border: #D69214;
+    --rarity-r-bg: #F0EBDC;
+    --rarity-r-text: #48584E;
+    --rarity-r-border: #C7CEBE;
+
+    /* Acento padrão de cenário (herda turf fora de [data-scenario]) */
+    --scn-accent: #14703B;
+    --scn-accent-bg: #DFF3E7;
+    --scn-accent-on: #FFFFFF;
+  }
+
+  html.dark,
+  .tracen-dark {
+    color-scheme: dark;
+
+    /* Superfícies, linhas e tintas (escuro mais suave, sem #000/#FFF) */
+    --canvas: #141B17;
+    --surface: #1B2420;
+    --subsurface: #232E28;
+    --surface-hover: #2A362F;
+    --raised: #2A362F;
+    --line: #33423A;
+    --line-strong: #46584D;
+    --ink: #E6E2D3;
+    --ink-secondary: #BAC4B8;
+    --ink-muted: #96A499;
+    --scrim-ink: #E6E2D3;
+    --scrim-pill: rgba(20, 27, 23, 0.78);
+    --paper-shadow: none;
+    --paper-shadow-pressed: none;
+
+    /* Acentos semânticos */
+    --turf: #5FCB8C;
+    --turf-solid: #5FCB8C;
+    --turf-on: #11201A;
+    --turf-bg: #1F4132;
+
+    --sakura: #F08BB0;
+    --sakura-solid: #F08BB0;
+    --sakura-on: #2A0F1B;
+    --sakura-bg: #47263A;
+
+    --gold: #E8B85A;
+    --gold-solid: #E8B85A;
+    --gold-on: #141B17;
+    --gold-bg: #423820;
+    --gold-text: #EDCB6A;
+
+    --navy: #6DB5E3;
+    --navy-solid: #6DB5E3;
+    --navy-on: #141B17;
+
+    --sky: #6DB5E3;
+    --sky-solid: #6DB5E3;
+    --sky-on: #141B17;
+    --sky-bg: #1F3A4F;
+
+    /* Chips de status e tipos de carta */
+    --stat-speed-bg: #1F3A4F;
+    --stat-speed-text: #7CC4F5;
+    --stat-stamina-bg: #47301D;
+    --stat-stamina-text: #F2A765;
+    --stat-power-bg: #423820;
+    --stat-power-text: #EDCB6A;
+    --stat-guts-bg: #47263A;
+    --stat-guts-text: #F59BBB;
+    --stat-wit-bg: #1F4132;
+    --stat-wit-text: #7FDDA6;
+    --stat-friend-bg: #1F3D34;
+    --stat-friend-text: #7CD6B3;
+    --stat-group-bg: #2E2747;
+    --stat-group-text: #C4B4F5;
+
+    /* Raridades */
+    --rarity-ssr-bg: #E8B85A;
+    --rarity-ssr-text: #141B17;
+    --rarity-ssr-border: #E8B85A;
+    --rarity-sr-bg: #1B2420;
+    --rarity-sr-text: #EDCB6A;
+    --rarity-sr-border: #E8B85A;
+    --rarity-r-bg: #232E28;
+    --rarity-r-text: #BAC4B8;
+    --rarity-r-border: #46584D;
+
+    /* Acento padrão de cenário */
+    --scn-accent: #5FCB8C;
+    --scn-accent-bg: #1F4132;
+    --scn-accent-on: #11201A;
+  }
+
+  /* ==========================================================================
+     Acentos por cenário ([data-scenario="..."]) — derivados dos 5 banners
+     ========================================================================== */
+  [data-scenario='scenario_grandmasters'],
+  [data-scenario='grandmasters'] {
+    --scn-accent: #924D05;
+    --scn-accent-bg: #FDF2DE;
+    --scn-accent-on: #FFFFFF;
+  }
+  html.dark [data-scenario='scenario_grandmasters'],
+  html.dark [data-scenario='grandmasters'],
+  .tracen-dark [data-scenario='scenario_grandmasters'],
+  .tracen-dark [data-scenario='grandmasters'] {
+    --scn-accent: #E8B85A;
+    --scn-accent-bg: #423820;
+    --scn-accent-on: #141B17;
+  }
+
+  [data-scenario='scenario_grand_live'],
+  [data-scenario='grand_live'] {
+    --scn-accent: #8B2282;
+    --scn-accent-bg: #F8E8F7;
+    --scn-accent-on: #FFFFFF;
+  }
+  html.dark [data-scenario='scenario_grand_live'],
+  html.dark [data-scenario='grand_live'],
+  .tracen-dark [data-scenario='scenario_grand_live'],
+  .tracen-dark [data-scenario='grand_live'] {
+    --scn-accent: #DE95DA;
+    --scn-accent-bg: #3A243B;
+    --scn-accent-on: #141B17;
+  }
+
+  [data-scenario='scenario_mnt'],
+  [data-scenario='trackblazer'] {
+    --scn-accent: #A8350E;
+    --scn-accent-bg: #FCECE4;
+    --scn-accent-on: #FFFFFF;
+  }
+  html.dark [data-scenario='scenario_mnt'],
+  html.dark [data-scenario='trackblazer'],
+  .tracen-dark [data-scenario='scenario_mnt'],
+  .tracen-dark [data-scenario='trackblazer'] {
+    --scn-accent: #F09C75;
+    --scn-accent-bg: #45291E;
+    --scn-accent-on: #141B17;
+  }
+
+  [data-scenario='scenario_unity_cup'],
+  [data-scenario='unity_cup'] {
+    --scn-accent: #0B6684;
+    --scn-accent-bg: #E1F4FA;
+    --scn-accent-on: #FFFFFF;
+  }
+  html.dark [data-scenario='scenario_unity_cup'],
+  html.dark [data-scenario='unity_cup'],
+  .tracen-dark [data-scenario='scenario_unity_cup'],
+  .tracen-dark [data-scenario='unity_cup'] {
+    --scn-accent: #6DC7E8;
+    --scn-accent-bg: #1B3844;
+    --scn-accent-on: #141B17;
+  }
+
+  [data-scenario='scenario_ura'],
+  [data-scenario='ura_finale'] {
+    --scn-accent: #B91C5C;
+    --scn-accent-bg: #FBE4EE;
+    --scn-accent-on: #FFFFFF;
+  }
+  html.dark [data-scenario='scenario_ura'],
+  html.dark [data-scenario='ura_finale'],
+  .tracen-dark [data-scenario='scenario_ura'],
+  .tracen-dark [data-scenario='ura_finale'] {
+    --scn-accent: #F08BB0;
+    --scn-accent-bg: #47263A;
+    --scn-accent-on: #2A0F1B;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    @apply font-sans antialiased transition-colors duration-150;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--sakura-solid);
+    color: var(--sakura-on);
+  }
+
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    color-scheme: light;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  html.dark input:not([type='checkbox']):not([type='radio']),
+  html.dark select,
+  html.dark textarea {
+    color-scheme: dark;
+  }
+
+  select option {
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--sakura);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .pixelated {
+    image-rendering: pixelated;
+  }
+
+  /* Faixa de pista no cabeçalho (CSS puro, sem imagem) */
+  .tracen-track-header {
+    background-color: var(--surface);
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 13px,
+      var(--line) 13px,
+      var(--line) 14px
+    );
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Flâmula recortada */
+  .tracen-pennant {
+    clip-path: polygon(0 0, 100% 0, 86% 50%, 100% 100%, 0 100%);
+  }
+
+  /* Scrim legível sobre banners de cenário (sem blur, contraste >= 4,5:1) */
+  .uma-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(15, 26, 20, 0.28) 0%,
+      rgba(15, 26, 20, 0.58) 45%,
+      rgba(15, 26, 20, 0.92) 100%
+    );
+  }
+
+  /* Overlay semântico para modais (sem #000/#FFF) */
+  .tracen-modal-backdrop {
+    background-color: rgba(20, 27, 23, 0.56);
+  }
+  html.dark .tracen-modal-backdrop,
+  .tracen-dark .tracen-modal-backdrop {
+    background-color: rgba(12, 17, 14, 0.74);
+  }
+
+  /* Acento restrito de cenário: linha sob título e links */
+  .tracen-scenario-underline {
+    border-bottom: 2px solid var(--scn-accent);
+  }
+
+  .tracen-scenario-link {
+    color: var(--scn-accent);
+  }
+
+  /* Esqueleto de carregamento com linhas de raia (apenas opacity) */
+  .tracen-track-skeleton {
+    background-color: var(--subsurface);
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 15px,
+      var(--line) 15px,
+      var(--line) 16px
+    );
+    animation: tracenTrackPulse 1.4s ease-in-out infinite;
+  }
+
+  /* Transição curta de opacidade na troca de abas */
+  .tracen-tab-panel {
+    animation: tracenTabFade 180ms ease-out;
+  }
+
+  /* Pétalas de sakura decorativas (<= 6 elementos, transform + opacity) */
+  .tracen-sakura-petal {
+    background-color: var(--sakura);
+    border-radius: 75% 15% 75% 15%;
+    opacity: 0.24;
+    animation: tracenPetalDrift var(--petal-duration, 7s) ease-in-out var(--petal-delay, 0s) infinite;
+  }
+}
+
+@keyframes tracenTrackPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes tracenTabFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tracenPetalDrift {
+  0% {
+    transform: translate3d(0, -6px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.26;
+  }
+  80% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(18px, 42px, 0) rotate(55deg);
+    opacity: 0;
+  }
+}
+
+@layer components {
+
+  /* ==========================================================================
+     Placas de habilidades e tons semânticos de pista/posição (tokens Tracen)
+     ========================================================================== */
+
+  .uma-skill-gold {
+    background-color: var(--gold-bg);
+    border: 1px solid var(--gold-solid);
+    border-left-width: 3px;
+    border-radius: 10px;
+    color: var(--ink);
+  }
+
+  .uma-skill-evolved,
+  .uma-skill-unique {
+    background-color: var(--sakura-bg);
+    border: 1px solid var(--sakura);
+    border-left-width: 3px;
+    border-radius: 10px;
+    color: var(--ink);
+  }
+
+  .uma-skill-normal {
+    background-color: var(--subsurface);
+    border: 1px solid var(--line);
+    border-left-width: 3px;
+    border-left-color: var(--line-strong);
+    border-radius: 10px;
+    color: var(--ink);
+  }
+
+  .uma-skill-evo-label {
+    color: var(--sakura);
+  }
+
+  .uma-skill-source {
+    color: var(--sky);
+  }
+
+  .uma-skill-pts {
+    background-color: var(--turf-bg);
+    border-color: var(--turf);
+    color: var(--turf);
+  }
+
+  .uma-skill-req {
+    color: var(--gold-text);
+  }
+
+  .tracen-scroll-fade-right {
+    background: linear-gradient(to left, var(--subsurface) 15%, transparent);
+  }
+
+  .tracen-scroll-fade-left {
+    background: linear-gradient(to right, var(--subsurface) 15%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tracen-sakura-petal {
+    display: none;
+  }
+}
+
+/* Barra de rolagem com variáveis do tema */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}

@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GameRepository (caracterização) > carrega as Umas, cartas de suporte e cenários embutidos 1`] = `
+{
+  "cardCount": 279,
+  "scenarios": [
+    "scenario_grandmasters",
+    "scenario_grand_live",
+    "scenario_mnt",
+    "scenario_unity_cup",
+    "scenario_ura",
+  ],
+  "umaCount": 118,
+}
+`;

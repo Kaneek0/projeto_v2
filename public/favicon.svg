@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CarotLabs — Brasão Tracen">
+  <defs>
+    <clipPath id="shield-clip">
+      <path d="M32 4 L56 12 V31 C56 46 45 55.5 32 60 C19 55.5 8 46 8 31 V12 Z" />
+    </clipPath>
+  </defs>
+  <!-- Escudo principal em turf com borda ouro -->
+  <path
+    d="M32 4 L56 12 V31 C56 46 45 55.5 32 60 C19 55.5 8 46 8 31 V12 Z"
+    fill="#14703B"
+    stroke="#E09A15"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+  />
+  <!-- Linhas sutis de pista dentro do escudo -->
+  <g clip-path="url(#shield-clip)" opacity="0.22">
+    <rect x="8" y="18" width="48" height="2" fill="#FFFDF7" />
+    <rect x="8" y="44" width="48" height="2" fill="#FFFDF7" />
+  </g>
+  <!-- Medalhão papel creme -->
+  <circle cx="32" cy="31" r="15.5" fill="#FFFDF7" stroke="#E09A15" stroke-width="2" />
+  <!-- Flor de sakura estilizada (5 pétalas) -->
+  <g transform="translate(32 31)" fill="#B91C5C">
+    <ellipse cx="0" cy="-7.2" rx="3.4" ry="5.6" transform="rotate(0)" />
+    <ellipse cx="0" cy="-7.2" rx="3.4" ry="5.6" transform="rotate(72)" />
+    <ellipse cx="0" cy="-7.2" rx="3.4" ry="5.6" transform="rotate(144)" />
+    <ellipse cx="0" cy="-7.2" rx="3.4" ry="5.6" transform="rotate(216)" />
+    <ellipse cx="0" cy="-7.2" rx="3.4" ry="5.6" transform="rotate(288)" />
+    <circle cx="0" cy="0" r="3.1" fill="#E09A15" />
+  </g>
+</svg>
