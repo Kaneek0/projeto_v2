@@ -317,3 +317,76 @@ export function assertValidSkillMeta(skillMeta) {
   return result;
 }
 
+const VALID_GOAL_MODES = new Set(['career', 'team_trials']);
+
+/**
+ * Valida src/data/meta_decks.json (entries vazio é válido até preenchimento externo).
+ */
+export function validateMetaDecks(metaDecks) {
+  const errors = [];
+  if (!metaDecks || typeof metaDecks !== 'object') {
+    pushError(errors, 'metaDecks', 'root', 'root', 'Objeto meta_decks inválido.');
+    return { valid: false, errors };
+  }
+  if (!isFiniteNumber(metaDecks.schemaVersion) || metaDecks.schemaVersion < 1) {
+    pushError(errors, 'metaDecks', 'root', 'schemaVersion', 'schemaVersion deve ser número >= 1.');
+  }
+  if (metaDecks.updatedAt !== null && metaDecks.updatedAt !== undefined && typeof metaDecks.updatedAt !== 'string') {
+    pushError(errors, 'metaDecks', 'root', 'updatedAt', 'updatedAt deve ser string ISO ou null.');
+  }
+  if (!Array.isArray(metaDecks.entries)) {
+    pushError(errors, 'metaDecks', 'root', 'entries', 'entries deve ser um array.');
+    return { valid: false, errors };
+  }
+
+  metaDecks.entries.forEach((entry, idx) => {
+    const id = entry?.id || `index:${idx}`;
+    if (!entry || typeof entry !== 'object') {
+      pushError(errors, 'metaDeckEntry', id, 'entry', 'Entrada de meta_decks inválida.');
+      return;
+    }
+    if (typeof entry.scenarioId !== 'string' || !entry.scenarioId.trim()) {
+      pushError(errors, 'metaDeckEntry', id, 'scenarioId', 'scenarioId obrigatório.');
+    }
+    if (!VALID_SKILL_DISTANCES.has(entry.distance)) {
+      pushError(errors, 'metaDeckEntry', id, 'distance', `distance inválida: ${entry.distance}`);
+    }
+    if (!VALID_SKILL_STYLES.has(entry.style)) {
+      pushError(errors, 'metaDeckEntry', id, 'style', `style inválido: ${entry.style}`);
+    }
+    if (entry.goalMode && !VALID_GOAL_MODES.has(entry.goalMode)) {
+      pushError(errors, 'metaDeckEntry', id, 'goalMode', `goalMode inválido: ${entry.goalMode}`);
+    }
+    if (!Array.isArray(entry.keyCardIds)) {
+      pushError(errors, 'metaDeckEntry', id, 'keyCardIds', 'keyCardIds deve ser array de strings.');
+    }
+    if (!Array.isArray(entry.keySkills)) {
+      pushError(errors, 'metaDeckEntry', id, 'keySkills', 'keySkills deve ser array de strings.');
+    }
+    if (entry.ratio !== undefined && (typeof entry.ratio !== 'object' || Array.isArray(entry.ratio) || entry.ratio === null)) {
+      pushError(errors, 'metaDeckEntry', id, 'ratio', 'ratio deve ser objeto tipo->contagem.');
+    }
+    if (typeof entry.source !== 'string' || !entry.source.trim()) {
+      pushError(errors, 'metaDeckEntry', id, 'source', 'source obrigatória.');
+    }
+  });
+
+  return {
+    valid: errors.length === 0,
+    errors,
+  };
+}
+
+export function assertValidMetaDecks(metaDecks) {
+  const result = validateMetaDecks(metaDecks);
+  if (!result.valid) {
+    const preview = result.errors
+      .slice(0, 20)
+      .map((e) => `[${e.entity}:${e.id}] ${e.field}: ${e.message}`)
+      .join('\n');
+    throw new Error(`Validação do meta_decks falhou (${result.errors.length} erro(s)):\n${preview}`);
+  }
+  return result;
+}
+
+

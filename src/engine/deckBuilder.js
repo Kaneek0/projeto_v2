@@ -14,6 +14,122 @@ import {
   getUmaCharacterKey,
   markCardCharsUsed,
 } from './cardScoring';
+import {
+  analyzeDeckPortfolio,
+  buildCardPortfolioProfile,
+  buildUmaPortfolioProfile,
+} from './deckPortfolio';
+import { calculateUmaSuitabilityBreakdown } from './umaSuitability';
+
+const FLEX_TYPES_STAT = ['Speed', 'Stamina', 'Power', 'Guts', 'Wisdom'];
+
+function getEngineMemoCache(engineCtx, explicitCache = null) {
+  if (explicitCache) return explicitCache;
+  if (!engineCtx || typeof engineCtx !== 'object') return null;
+  if (!engineCtx._memoCache) {
+    engineCtx._memoCache = {
+      scoreCard: new Map(),
+      synergy: new Map(),
+      events: new Map(),
+      cardProfilesByCtx: new Map(),
+    };
+  }
+  return engineCtx._memoCache;
+}
+
+function computeTargetStatsForBuild({ scenario, distance, style, goalMode }) {
+  const cap = scenario?.statCap || {};
+  const clampStat = (stat, value) => (cap[stat] ? Math.min(value, cap[stat]) : value);
+
+  const baseStamina = distance === 'Long' ? 1000 : distance === 'Medium' ? 800 : 600;
+  const styleStaminaAdj =
+    style === 'PaceChaser'
+      ? distance === 'Long' || distance === 'Medium'
+        ? 60
+        : 30
+      : style === 'EndRunner' && distance === 'Long'
+        ? -40
+        : 0;
+  const stylePowerAdj =
+    style === 'EndRunner'
+      ? 150
+      : style === 'LateBloomer'
+        ? 100
+        : style === 'FrontRunner'
+          ? -50
+          : 0;
+  const styleWisdomAdj =
+    (style === 'FrontRunner' ? 100 : 0) + (goalMode === 'team_trials' ? 150 : 0);
+  const careerStaminaBuffer =
+    goalMode === 'career' && (distance === 'Medium' || distance === 'Long') ? 50 : 0;
+  const arenaGutsAdj = goalMode === 'team_trials' ? 100 : 0;
+
+  return {
+    Speed: clampStat('Speed', distance === 'Sprint' || distance === 'Mile' ? 1500 : 1400),
+    Stamina: clampStat('Stamina', baseStamina + styleStaminaAdj + careerStaminaBuffer),
+    Power: clampStat('Power', 1200 + stylePowerAdj),
+    Guts: clampStat('Guts', 1000 + arenaGutsAdj),
+    Wisdom: clampStat('Wisdom', (goalMode === 'team_trials' ? 1150 : 1000) + styleWisdomAdj),
+  };
+}
+
+function normalizeRatio(ratioObj) {
+  const next = {};
+  Object.entries(ratioObj || {}).forEach(([k, v]) => {
+    const n = Number(v) || 0;
+    if (n > 0) next[k] = n;
+  });
+  return next;
+}
+
+function ratioSignature(ratioObj) {
+  return Object.entries(ratioObj)
+    .filter(([, v]) => v > 0)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => `${k}:${v}`)
+    .join('|');
+}
+
+function generateFlexibleRatios(baseRatio, { maxDelta = 1, maxSupport = 1, linkCardType = null } = {}) {
+  const normalizedBase = normalizeRatio(baseRatio);
+  const seen = new Map();
+  seen.set(ratioSignature(normalizedBase), { ratio: normalizedBase, isBase: true });
+
+  if (maxDelta <= 0) {
+    return Array.from(seen.values());
+  }
+
+  const candidateAddTypes = [...FLEX_TYPES_STAT];
+  if (linkCardType && !candidateAddTypes.includes(linkCardType)) {
+    candidateAddTypes.push(linkCardType);
+  }
+
+  Object.keys(normalizedBase).forEach((decType) => {
+    if ((normalizedBase[decType] || 0) <= 0) return;
+    // Evita zerar o último card de Speed ou de Stamina em Long
+    if (decType === 'Speed' && normalizedBase[decType] <= 1) return;
+
+    candidateAddTypes.forEach((incType) => {
+      if (incType === decType) return;
+      const isIncSupport = incType === 'Friend' || incType === 'Group';
+      const currentSupportCount =
+        (normalizedBase.Friend || 0) + (normalizedBase.Group || 0) - (decType === 'Friend' || decType === 'Group' ? 1 : 0);
+      if (isIncSupport && currentSupportCount >= maxSupport) return;
+
+      const variant = { ...normalizedBase };
+      variant[decType] = (variant[decType] || 0) - 1;
+      if (variant[decType] <= 0) delete variant[decType];
+      variant[incType] = (variant[incType] || 0) + 1;
+
+      const sig = ratioSignature(variant);
+      if (!seen.has(sig)) {
+        seen.set(sig, { ratio: variant, isBase: false });
+      }
+    });
+  });
+
+  return Array.from(seen.values()).slice(0, 10);
+}
 
 export function assembleDeckFromStrategy({
   id,
@@ -33,7 +149,31 @@ export function assembleDeckFromStrategy({
   inventory,
   goalMode = 'career',
   scoredCatalogCards = null,
+  targetStamina = null,
+  opponentContext = null,
+  umaSuitabilityScore = null,
+  searchContext = null,
+  referenceMode = false,
+  searchOverrides = null,
+  skipAlternatives = false,
+  skipParents = false,
 }) {
+  const searchCfg = metaWeights.deckSearch || {};
+  const synergyDeckWeight = searchCfg.synergyDeckWeight ?? 0.9;
+  const topNPerType = searchOverrides?.topNPerType ?? searchCfg.topNPerType ?? 8;
+  const beamWidth = searchOverrides?.beamWidth ?? searchCfg.beamWidth ?? 14;
+  const maxRatioFlexDelta = searchOverrides?.maxRatioFlexDelta ?? searchCfg.maxRatioFlexDelta ?? 1;
+  const maxSupportCards = searchCfg.maxSupportCards ?? 1;
+  const strategyProfiles = searchCfg.strategyProfiles || {};
+  const profileKey = id in strategyProfiles ? id : prioritizeSkills ? 'skill_synergy' : 'meta_primary';
+  const profileWeights = strategyProfiles[profileKey] || {
+    trainingWeight: 1.0,
+    synergyWeight: 0.9,
+    coverageWeight: 0.85,
+    suitabilityWeight: 0.25,
+    ratioAdherenceBonus: 20,
+  };
+
   const skillSynergyWeight = metaWeights.deckStrategy?.prioritizeSkillsSynergyWeight ?? 1.7;
   const sortCards = (a, b) => {
     if (prioritizeSkills) {
@@ -44,15 +184,15 @@ export function assembleDeckFromStrategy({
     return b.score - a.score;
   };
 
+  const resolvedTargetStats =
+    searchContext?.targetStats ||
+    computeTargetStatsForBuild({ scenario, distance, style, goalMode });
+  const effectiveTargetStamina = targetStamina ?? resolvedTargetStats.Stamina;
+
   const ownedCardsById = new Map((inventory?.ownedCards || []).map((c) => [c.cardId, c]));
   const ownedCardIds = new Set(ownedCardsById.keys());
-  const selectedDeck = [];
-  const usedCardIds = new Set();
-  const usedCharKeys = new Set();
   const trainedUmaCharKey = getUmaCharacterKey(uma);
-  if (trainedUmaCharKey) {
-    usedCharKeys.add(trainedUmaCharKey);
-  }
+  const umaCharSet = new Set(trainedUmaCharKey ? [trainedUmaCharKey] : []);
 
   const catalogScoredPool =
     scoredCatalogCards ||
@@ -63,329 +203,517 @@ export function assembleDeckFromStrategy({
         this.scoreCardForBuild(
           { cardId: c.id, uncapLevel: 4 },
           c,
-          { distance, style, surface, uma, goalMode, scenarioId: scenario.id }
+          {
+            distance,
+            style,
+            surface,
+            uma,
+            goalMode,
+            scenarioId: scenario.id,
+            targetStamina: effectiveTargetStamina,
+            opponentContext,
+          }
         )
       );
+
+  const linkMaster = scenario.linkCardId ? this.repo.getSupportCard(scenario.linkCardId) : null;
+  const linkEligible = Boolean(
+    linkMaster && !cardConflictsWithUsedChars(linkMaster, umaCharSet)
+  );
+  const linkCardOwned = linkEligible ? ownedCardsById.get(scenario.linkCardId) : null;
+  const overrideRentalId = inventory.rentalCardOverride?.cardId || null;
 
   const wantsLinkCard =
     rentalMode === 'link' ||
     (rentalMode === 'auto' && ((ratio.Group || 0) > 0 || (ratio.Friend || 0) > 0));
-  const linkMaster = scenario.linkCardId ? this.repo.getSupportCard(scenario.linkCardId) : null;
-  const linkEligible = Boolean(
-    linkMaster && !cardConflictsWithUsedChars(linkMaster, usedCharKeys)
-  );
-  const linkCardOwned = linkEligible ? ownedCardsById.get(scenario.linkCardId) : null;
-  const overrideRentalId = inventory.rentalCardOverride?.cardId || null;
-  const reserveRentalForLink = Boolean(
-    wantsLinkCard &&
-      linkEligible &&
-      !linkCardOwned &&
-      (!overrideRentalId || overrideRentalId === scenario.linkCardId)
-  );
-  const reservedLinkCharKeys = reserveRentalForLink
-    ? new Set(getCardCharacterKeys(linkMaster))
-    : new Set();
 
-  // Process Friend/Group first if the user owns one matching the ratio, so it uses an owned slot instead of being crowded out into Rental
-  const orderedRatioEntries = Object.entries(ratio).sort(([typeA], [typeB]) => {
-    const isSupportA = typeA === 'Friend' || typeA === 'Group';
-    const isSupportB = typeB === 'Friend' || typeB === 'Group';
-    if (isSupportA !== isSupportB) return isSupportA ? -1 : 1;
-    return 0;
-  });
-
-  const isEnduranceDist = distance === 'Medium' || distance === 'Long';
-  const umaPotential = Number(umaInstance?.potentialLevel) || 5;
-  const umaHasRecoveryGold = Boolean(
-    isEnduranceDist &&
-      (uma?.awakeningSkills || []).some((sk) => {
-        if (!sk.isGold || umaPotential < sk.potentialLevel) return false;
-        const fit = evaluateSkillFit(sk.skillName, {
+  const cardProfilesById =
+    searchContext?.cardProfilesById ||
+    new Map(
+      [...scoredUserCards, ...catalogScoredPool].map((sc) => [
+        sc.instance.cardId,
+        buildCardPortfolioProfile(sc.master, {
           distance,
           style,
           surface,
-          isGoldHint: true,
           goalMode,
-        });
-        return fit?.role === 'Recuperação';
-      })
+          targetStamina: effectiveTargetStamina,
+          opponentContext,
+        }),
+      ])
+    );
+
+  const umaProfile =
+    searchContext?.umaProfile ||
+    buildUmaPortfolioProfile(uma, umaInstance, {
+      distance,
+      style,
+      surface,
+      goalMode,
+      targetStamina: effectiveTargetStamina,
+      opponentContext,
+    });
+
+  const effectiveSuitability =
+    umaSuitabilityScore ??
+    calculateUmaSuitabilityBreakdown.call(
+      this,
+      umaInstance || { umaId: uma.id, starUnlock: uma.baseRarity || 3, potentialLevel: 5 },
+      surface,
+      distance,
+      style
+    ).totalScore;
+
+  // 1. Poda do pool por tipo (top-N por tipo + carta Link + melhor Recovery em Long/Medium)
+  const prunedByType = new Map();
+  const isEnduranceDist = distance === 'Medium' || distance === 'Long';
+  const eligibleOwned = scoredUserCards.filter(
+    (c) => !cardConflictsWithUsedChars(c.master, umaCharSet)
   );
-  const deckHasRecoveryGold = () =>
-    umaHasRecoveryGold ||
-    selectedDeck.some((d) => d.goldSummary?.bestCompatibleGold?.role === 'Recuperação');
 
-  orderedRatioEntries.forEach(([cardType, targetCount]) => {
-    // If Slot 6 is reserved to borrow the scenario's Friend/Group Link SSR, don't fill that slot with an R copy or another Friend/Group card
-    if (reserveRentalForLink && cardType === linkMaster.cardType) {
-      return;
+  const allCardTypes = ['Speed', 'Stamina', 'Power', 'Guts', 'Wisdom', 'Friend', 'Group'];
+  allCardTypes.forEach((cardType) => {
+    const typeCards = eligibleOwned
+      .filter((c) => c.master.cardType === cardType)
+      .slice()
+      .sort(sortCards);
+
+    const keep = [];
+    const keepIds = new Set();
+    const addKeep = (item) => {
+      if (!item || keepIds.has(item.instance.cardId)) return;
+      keepIds.add(item.instance.cardId);
+      keep.push(item);
+    };
+
+    if (scenario.linkCardId) {
+      const ownedLink = typeCards.find((c) => c.instance.cardId === scenario.linkCardId);
+      if (ownedLink) addKeep(ownedLink);
     }
-
-    let countNeeded = targetCount;
-    if ((cardType === 'Friend' || cardType === 'Group') && countNeeded > 0) countNeeded = 1;
-
-    const needsRecoveryBoost = isEnduranceDist && cardType === 'Stamina' && !deckHasRecoveryGold();
-
-    const bestAvailable = scoredUserCards
-      .filter(
-        (c) =>
-          c.master.cardType === cardType &&
-          !usedCardIds.has(c.instance.cardId) &&
-          !cardConflictsWithUsedChars(c.master, usedCharKeys) &&
-          !cardConflictsWithUsedChars(c.master, reservedLinkCharKeys)
-      )
-      .sort((a, b) => {
-        if (scenario.linkCardId) {
-          const aLink = a.instance.cardId === scenario.linkCardId ? 1 : 0;
-          const bLink = b.instance.cardId === scenario.linkCardId ? 1 : 0;
-          if (aLink !== bLink) return bLink - aLink;
-        }
-        if (needsRecoveryBoost) {
-          const aRec = a.goldSummary?.bestCompatibleGold?.role === 'Recuperação' ? 1 : 0;
-          const bRec = b.goldSummary?.bestCompatibleGold?.role === 'Recuperação' ? 1 : 0;
-          if (aRec !== bRec) return bRec - aRec;
-        }
-        return sortCards(a, b);
-      });
-
-    for (let i = 0; i < countNeeded && i < bestAvailable.length; i += 1) {
-      if (selectedDeck.length < 5) {
-        const picked = bestAvailable[i];
-        if (cardConflictsWithUsedChars(picked.master, usedCharKeys)) continue;
-        const hintPreview = picked.matchedHints.slice(0, 2).map((h) => h.skillName);
-        selectedDeck.push({
-          cardId: picked.instance.cardId,
-          uncapLevel: picked.instance.uncapLevel,
-          cardLevel: picked.instance.cardLevel,
-          isRental: false,
-          master: picked.master,
-          trainingScore: picked.trainingScore,
-          cardStats: picked.cardStats,
-          synergyScore: picked.synergyScore,
-          goldTradeoff: picked.goldTradeoff,
-          goldSummary: picked.goldSummary,
-          matchedHints: picked.matchedHints.map((h) => h.skillName),
-          reason:
-            hintPreview.length > 0
-              ? `${cardType} (${picked.instance.uncapLevel === 4 ? 'MLB' : `${picked.instance.uncapLevel}LB`}) • Hints: ${hintPreview.join(', ')}`
-              : `Alta performance de ${cardType} no ${picked.instance.uncapLevel === 4 ? 'MLB' : `${picked.instance.uncapLevel}LB`} (Score: ${picked.score})`,
-        });
-        usedCardIds.add(picked.instance.cardId);
-        markCardCharsUsed(picked.master, usedCharKeys);
-      }
+    if (isEnduranceDist && cardType === 'Stamina') {
+      const topRec = typeCards.find((c) => c.goldSummary?.bestCompatibleGold?.role === 'Recuperação');
+      if (topRec) addKeep(topRec);
     }
+    typeCards.slice(0, topNPerType).forEach(addKeep);
+    prunedByType.set(cardType, keep);
   });
 
-  if (selectedDeck.length < 5) {
-    const hasSupportInDeck =
-      reserveRentalForLink ||
-      selectedDeck.some(
-        (d) => d.master?.cardType === 'Friend' || d.master?.cardType === 'Group'
-      );
+  const flatPrunedOwned = Array.from(prunedByType.values())
+    .flat()
+    .sort(sortCards);
 
-    const remainingBest = scoredUserCards
-      .filter(
-        (c) =>
-          !usedCardIds.has(c.instance.cardId) &&
-          !cardConflictsWithUsedChars(c.master, usedCharKeys) &&
-          !cardConflictsWithUsedChars(c.master, reservedLinkCharKeys)
-      )
-      .sort((a, b) => {
-        if (hasSupportInDeck) {
-          const aSup =
-            a.master.cardType === 'Friend' || a.master.cardType === 'Group' ? 1 : 0;
-          const bSup =
-            b.master.cardType === 'Friend' || b.master.cardType === 'Group' ? 1 : 0;
-          if (aSup !== bSup) return aSup - bSup;
-        }
-        return sortCards(a, b);
-      });
-
-    while (selectedDeck.length < 5 && remainingBest.length > 0) {
-      const topCard = remainingBest.shift();
-      if (cardConflictsWithUsedChars(topCard.master, usedCharKeys)) continue;
-      const hintPreview = topCard.matchedHints.slice(0, 2).map((h) => h.skillName);
-      selectedDeck.push({
-        cardId: topCard.instance.cardId,
-        uncapLevel: topCard.instance.uncapLevel,
-        cardLevel: topCard.instance.cardLevel,
-        isRental: false,
-        master: topCard.master,
-        trainingScore: topCard.trainingScore,
-        cardStats: topCard.cardStats,
-        synergyScore: topCard.synergyScore,
-        goldTradeoff: topCard.goldTradeoff,
-        goldSummary: topCard.goldSummary,
-        matchedHints: topCard.matchedHints.map((h) => h.skillName),
-        reason:
-          hintPreview.length > 0
-            ? `Preenchimento de deck (${topCard.master.cardType}) • Hints: ${hintPreview.join(', ')}`
-            : `Melhor opção disponível do inventário (Score: ${topCard.score})`,
-      });
-      usedCardIds.add(topCard.instance.cardId);
-      markCardCharsUsed(topCard.master, usedCharKeys);
-    }
-  }
-
-  // Choose optimal Rental card (Slot 6):
-  // Owned cards are NOT banned completely (e.g. borrowing MLB when user has 0LB and 5 slots are full),
-  // but if an owned card fits into Slots 1-5 it's placed there first, and unowned SSRs are preferred for Slot 6.
-  let rentalCardId = inventory.rentalCardOverride?.cardId || null;
-  if (rentalCardId) {
-    const overrideMaster = this.repo.getSupportCard(rentalCardId);
-    if (
-      !overrideMaster ||
-      usedCardIds.has(rentalCardId) ||
-      cardConflictsWithUsedChars(overrideMaster, usedCharKeys)
-    ) {
-      rentalCardId = null;
-    }
-  }
-
-  const shouldSkipOwnedLinkRental = Boolean(
-    linkCardOwned && (usedCardIds.has(scenario.linkCardId) || Number(linkCardOwned.uncapLevel) >= 2)
-  );
-
-  if (
-    !rentalCardId &&
-    wantsLinkCard &&
-    linkEligible &&
-    !usedCardIds.has(scenario.linkCardId) &&
-    !shouldSkipOwnedLinkRental
-  ) {
-    if (linkMaster && !cardConflictsWithUsedChars(linkMaster, usedCharKeys)) {
-      rentalCardId = linkMaster.id;
-    }
-  }
-
-  const missingRatioTypes = Object.entries(ratio)
-    .filter(([cardType, targetCount]) => {
-      const effectiveTarget =
-        (cardType === 'Friend' || cardType === 'Group') && targetCount > 0 ? 1 : targetCount;
-      const currentCount = selectedDeck.filter((d) => d.master?.cardType === cardType).length;
-      return effectiveTarget > currentCount;
-    })
-    .map(([cardType]) => cardType);
-
+  // 2. Pool de candidatos para Empréstimo (Baia 6)
   const getRentalEffectiveScore = (item) => {
     const base =
       rentalMode === 'skill_ssr'
         ? item.synergyScore * 1.6 + item.trainingScore
         : item.score;
+    if (referenceMode) return base;
     const owned = ownedCardsById.get(item.instance.cardId);
     if (!owned) return base;
-    // Owned cards can still be recommended at MLB if low-LB & slots 1-5 are full,
-    // but unowned options take precedence when comparable or when user already has >= 2LB.
     const ownedLb = Number(owned.uncapLevel) || 0;
     return ownedLb >= 2 ? base - 85 : base - 25;
   };
-
   const sortRentalCandidates = (a, b) => getRentalEffectiveScore(b) - getRentalEffectiveScore(a);
 
-  const deckAlreadyHasSupport = selectedDeck.some(
-    (d) => d.master?.cardType === 'Friend' || d.master?.cardType === 'Group'
-  );
-  const eligibleSsrRentals = catalogScoredPool.filter(
-    (item) =>
-      item.master.rarity === 'SSR' &&
-      !usedCardIds.has(item.instance.cardId) &&
-      !cardConflictsWithUsedChars(item.master, usedCharKeys)
-  );
-  const nonDuplicateSupportSsr = deckAlreadyHasSupport
-    ? eligibleSsrRentals.filter(
-        (item) => item.master.cardType !== 'Friend' && item.master.cardType !== 'Group'
-      )
-    : eligibleSsrRentals;
-  const rentalCandidatePool = (
-    nonDuplicateSupportSsr.length > 0
-      ? nonDuplicateSupportSsr
-      : eligibleSsrRentals.length > 0
-        ? eligibleSsrRentals
-        : catalogScoredPool.filter(
-            (item) =>
-              !usedCardIds.has(item.instance.cardId) &&
-              !cardConflictsWithUsedChars(item.master, usedCharKeys)
-          )
-  )
-    .slice()
-    .sort(sortRentalCandidates);
+  const rentalCandidates = [];
+  const seenRentalIds = new Set();
+  const pushRental = (scoredItem) => {
+    if (!scoredItem) return;
+    if (seenRentalIds.has(scoredItem.instance.cardId)) return;
+    if (cardConflictsWithUsedChars(scoredItem.master, umaCharSet)) return;
+    seenRentalIds.add(scoredItem.instance.cardId);
+    rentalCandidates.push(scoredItem);
+  };
 
-  if (!rentalCardId) {
-    const needsStamina = distance === 'Medium' || distance === 'Long';
-    const hasStaminaInDeck = selectedDeck.some((d) => d.master?.cardType === 'Stamina');
-    const unownedFirst = rentalCandidatePool.filter(
-      (item) => !ownedCardIds.has(item.instance.cardId)
+  if (overrideRentalId && !referenceMode) {
+    const overrideScored = catalogScoredPool.find((c) => c.instance.cardId === overrideRentalId);
+    if (overrideScored) pushRental(overrideScored);
+  }
+  if (rentalCandidates.length === 0) {
+    const shouldSkipOwnedLinkRental = Boolean(
+      !referenceMode && linkCardOwned && Number(linkCardOwned.uncapLevel) >= 2
     );
-    const searchPool = unownedFirst.length > 0 ? unownedFirst : rentalCandidatePool;
+    if (wantsLinkCard && linkEligible && !shouldSkipOwnedLinkRental) {
+      const linkScored = catalogScoredPool.find((c) => c.instance.cardId === scenario.linkCardId);
+      if (linkScored) pushRental(linkScored);
+    }
+    const sortedCatalogRentals = catalogScoredPool
+      .filter((item) => item.master.rarity === 'SSR')
+      .slice()
+      .sort(sortRentalCandidates);
 
-    let chosen = null;
-    if (missingRatioTypes.length > 0) {
-      if (isEnduranceDist && missingRatioTypes.includes('Stamina') && !deckHasRecoveryGold()) {
-        chosen = searchPool.find(
-          (item) =>
-            item.master.cardType === 'Stamina' &&
-            item.goldSummary?.bestCompatibleGold?.role === 'Recuperação'
-        );
-      }
-      if (!chosen) {
-        chosen = searchPool.find((item) => missingRatioTypes.includes(item.master.cardType));
-      }
+    const unownedRentals = referenceMode
+      ? sortedCatalogRentals
+      : sortedCatalogRentals.filter((c) => !ownedCardIds.has(c.instance.cardId));
+    const rentalSource = unownedRentals.length > 0 ? unownedRentals : sortedCatalogRentals;
+    // Garante diversidade entre tipos no empréstimo (Link/Friend, Speed, Stamina/Recovery, Wisdom)
+    allCardTypes.forEach((t) => {
+      const bestOfType = rentalSource.find((c) => c.master.cardType === t);
+      if (bestOfType) pushRental(bestOfType);
+    });
+    rentalSource.slice(0, 6).forEach(pushRental);
+    if (rentalCandidates.length === 0) {
+      catalogScoredPool.slice().sort(sortRentalCandidates).slice(0, 4).forEach(pushRental);
     }
-    if (!chosen && needsStamina && !hasStaminaInDeck && !deckHasRecoveryGold()) {
-      chosen =
-        searchPool.find(
-          (item) =>
-            item.master.cardType === 'Stamina' &&
-            item.goldSummary?.bestCompatibleGold?.role === 'Recuperação'
-        ) || searchPool.find((item) => item.master.cardType === 'Stamina');
-    }
-    if (!chosen && rentalMode === 'skill_ssr') {
-      chosen =
-        searchPool.find(
-          (item) => item.master.cardType === 'Speed' || item.master.cardType === 'Wisdom'
-        ) || searchPool[0];
-    }
-    if (!chosen) {
-      chosen =
-        searchPool.find((item) => item.master.cardType === 'Speed') ||
-        searchPool[0] ||
-        rentalCandidatePool[0];
-    }
-    rentalCardId = chosen?.master?.id || null;
   }
 
-  const rentalMaster = rentalCardId ? this.repo.getSupportCard(rentalCardId) : null;
-  if (rentalMaster) {
-    const rentalScored =
-      catalogScoredPool.find((item) => item.instance.cardId === rentalCardId) ||
-      this.scoreCardForBuild(
-        { cardId: rentalCardId, uncapLevel: 4 },
-        rentalMaster,
-        { distance, style, surface, uma, goalMode, scenarioId: scenario.id }
-      );
+  const maxOwnedSlots = Math.min(5, eligibleOwned.length);
 
-    const rentalHints = rentalScored?.matchedHints?.slice(0, 2).map((h) => h.skillName) || [];
+  // 3. Gera proporções flexíveis (±1 ao redor da proporção base) e busca com beam search
+  const flexibleRatios = generateFlexibleRatios(ratio, {
+    maxDelta: maxRatioFlexDelta,
+    maxSupport: maxSupportCards,
+    linkCardType: linkEligible ? linkMaster?.cardType : null,
+  });
+
+  const expandBeamForRatio = (targetOwnedCounts, reserveLinkCharKeys) => {
+    // Constrói lista ordenada de tipos para preencher os `maxOwnedSlots`
+    const desiredTypes = [];
+    const sortedEntries = Object.entries(targetOwnedCounts).sort(([a], [b]) => {
+      const aSup = a === 'Friend' || a === 'Group' ? 1 : 0;
+      const bSup = b === 'Friend' || b === 'Group' ? 1 : 0;
+      return bSup - aSup;
+    });
+    sortedEntries.forEach(([cardType, count]) => {
+      const capped =
+        (cardType === 'Friend' || cardType === 'Group') && count > maxSupportCards
+          ? maxSupportCards
+          : count;
+      for (let i = 0; i < capped && desiredTypes.length < maxOwnedSlots; i += 1) {
+        desiredTypes.push(cardType);
+      }
+    });
+    while (desiredTypes.length < maxOwnedSlots) {
+      desiredTypes.push(null);
+    }
+
+    let beam = [
+      {
+        cards: [],
+        usedIds: new Set(),
+        usedChars: new Set([...umaCharSet, ...reserveLinkCharKeys]),
+        hasSupport: reserveLinkCharKeys.size > 0 && linkMaster && (linkMaster.cardType === 'Friend' || linkMaster.cardType === 'Group'),
+        scoreApprox: 0,
+      },
+    ];
+
+    for (let step = 0; step < maxOwnedSlots; step += 1) {
+      const targetType = desiredTypes[step];
+      const nextStatesMap = new Map();
+
+      for (const state of beam) {
+        const pool =
+          targetType && (prunedByType.get(targetType) || []).length > 0
+            ? prunedByType.get(targetType)
+            : flatPrunedOwned;
+
+        let validOpts = pool.filter(
+          (c) =>
+            !state.usedIds.has(c.instance.cardId) &&
+            !cardConflictsWithUsedChars(c.master, state.usedChars) &&
+            !(
+              state.hasSupport &&
+              (c.master.cardType === 'Friend' || c.master.cardType === 'Group')
+            )
+        );
+        if (validOpts.length === 0 && targetType) {
+          validOpts = flatPrunedOwned.filter(
+            (c) =>
+              !state.usedIds.has(c.instance.cardId) &&
+              !cardConflictsWithUsedChars(c.master, state.usedChars) &&
+              !(
+                state.hasSupport &&
+                (c.master.cardType === 'Friend' || c.master.cardType === 'Group')
+              )
+          );
+        }
+
+        const branchLimit = Math.min(validOpts.length, 4);
+        for (let b = 0; b < branchLimit; b += 1) {
+          const cand = validOpts[b];
+          const nextCards = [...state.cards, cand];
+          const sig = nextCards
+            .map((x) => x.instance.cardId)
+            .sort()
+            .join(',');
+          const stepVal = prioritizeSkills
+            ? cand.synergyScore * skillSynergyWeight + cand.trainingScore
+            : cand.trainingScore * profileWeights.trainingWeight +
+              cand.synergyScore * profileWeights.synergyWeight;
+          const prevExisting = nextStatesMap.get(sig);
+          const totalApprox = state.scoreApprox + stepVal;
+          if (!prevExisting || totalApprox > prevExisting.scoreApprox) {
+            const nextUsedIds = new Set(state.usedIds);
+            nextUsedIds.add(cand.instance.cardId);
+            const nextUsedChars = new Set(state.usedChars);
+            markCardCharsUsed(cand.master, nextUsedChars);
+            const nextHasSupport =
+              state.hasSupport ||
+              cand.master.cardType === 'Friend' ||
+              cand.master.cardType === 'Group';
+            nextStatesMap.set(sig, {
+              cards: nextCards,
+              usedIds: nextUsedIds,
+              usedChars: nextUsedChars,
+              hasSupport: nextHasSupport,
+              scoreApprox: totalApprox,
+            });
+          }
+        }
+      }
+
+      const sortedNext = Array.from(nextStatesMap.values()).sort(
+        (a, b) => b.scoreApprox - a.scoreApprox
+      );
+      if (sortedNext.length > 0) {
+        beam = sortedNext.slice(0, beamWidth);
+      }
+    }
+
+    return beam;
+  };
+
+  // Coleta combinações candidatas de 5 cartas próprias + 1 empréstimo
+  const candidateDecks = [];
+  const evaluatedDeckSignatures = new Set();
+
+  const topRentalsToTry =
+    overrideRentalId && !referenceMode
+      ? rentalCandidates.slice(0, 1)
+      : rentalCandidates.slice(0, referenceMode ? 6 : 3);
+
+  const beamCache = new Map();
+
+  flexibleRatios.forEach(({ ratio: flexRatio, isBase }) => {
+    const tryWithRental = (rentalCand) => {
+      const ownedTarget = { ...flexRatio };
+      if (rentalCand && (ownedTarget[rentalCand.master.cardType] || 0) > 0) {
+        ownedTarget[rentalCand.master.cardType] -= 1;
+        if (ownedTarget[rentalCand.master.cardType] <= 0) {
+          delete ownedTarget[rentalCand.master.cardType];
+        }
+      }
+      const reserveChars =
+        rentalCand && rentalCand.instance.cardId === scenario.linkCardId
+          ? new Set(getCardCharacterKeys(rentalCand.master))
+          : new Set();
+
+      const beamCacheKey = `${ratioSignature(ownedTarget)}|${Array.from(reserveChars).sort().join(',')}`;
+      let ownedBeams = beamCache.get(beamCacheKey);
+      if (!ownedBeams) {
+        ownedBeams = expandBeamForRatio(ownedTarget, reserveChars);
+        beamCache.set(beamCacheKey, ownedBeams);
+      }
+      ownedBeams.slice(0, 3).forEach((beamState) => {
+        // Verifica se rentalCand conflita com beamState (se conflitar, tenta próximo rental compatível)
+        let chosenRental = rentalCand;
+        if (
+          !chosenRental ||
+          beamState.usedIds.has(chosenRental.instance.cardId) ||
+          cardConflictsWithUsedChars(chosenRental.master, beamState.usedChars) ||
+          (beamState.hasSupport &&
+            (chosenRental.master.cardType === 'Friend' ||
+              chosenRental.master.cardType === 'Group'))
+        ) {
+          chosenRental =
+            (rentalCand &&
+              (rentalCandidates.find(
+                (rc) =>
+                  rc.master.cardType === rentalCand.master.cardType &&
+                  !beamState.usedIds.has(rc.instance.cardId) &&
+                  !cardConflictsWithUsedChars(rc.master, beamState.usedChars) &&
+                  !(
+                    beamState.hasSupport &&
+                    (rc.master.cardType === 'Friend' || rc.master.cardType === 'Group')
+                  )
+              ) ||
+                catalogScoredPool.find(
+                  (rc) =>
+                    rc.master.cardType === rentalCand.master.cardType &&
+                    !beamState.usedIds.has(rc.instance.cardId) &&
+                    !cardConflictsWithUsedChars(rc.master, beamState.usedChars)
+                ))) ||
+            rentalCandidates.find(
+              (rc) =>
+                !beamState.usedIds.has(rc.instance.cardId) &&
+                !cardConflictsWithUsedChars(rc.master, beamState.usedChars) &&
+                !(
+                  beamState.hasSupport &&
+                  (rc.master.cardType === 'Friend' || rc.master.cardType === 'Group')
+                )
+            ) ||
+            catalogScoredPool.find(
+              (rc) =>
+                !beamState.usedIds.has(rc.instance.cardId) &&
+                !cardConflictsWithUsedChars(rc.master, beamState.usedChars)
+            ) ||
+            null;
+        }
+
+        const sig = `${beamState.cards
+          .map((c) => c.instance.cardId)
+          .sort()
+          .join(',')}|R:${chosenRental?.instance?.cardId || 'NONE'}`;
+        if (evaluatedDeckSignatures.has(sig)) return;
+        evaluatedDeckSignatures.add(sig);
+
+        const allItems = chosenRental ? [...beamState.cards, chosenRental] : [...beamState.cards];
+        const portfolio = analyzeDeckPortfolio({
+          uma,
+          umaInstance,
+          deckCards: allItems.map((c) => ({ cardId: c.instance.cardId, master: c.master })),
+          distance,
+          style,
+          surface,
+          goalMode,
+          targetStamina: effectiveTargetStamina,
+          opponentContext,
+          umaProfile,
+          cardProfilesById,
+        });
+
+        const trainingSum = allItems.reduce((acc, c) => acc + (c.trainingScore || 0), 0);
+        const synergySum = allItems.reduce((acc, c) => acc + (c.synergyScore || 0), 0);
+        const linkPresentBonus =
+          wantsLinkCard &&
+          scenario.linkCardId &&
+          allItems.some((c) => c.instance.cardId === scenario.linkCardId)
+            ? 22
+            : 0;
+        const rentalPenaltyIfOwnedHighLb =
+          !referenceMode &&
+          chosenRental &&
+          ownedCardsById.has(chosenRental.instance.cardId) &&
+          Number(ownedCardsById.get(chosenRental.instance.cardId).uncapLevel || 0) >= 2 &&
+          chosenRental.instance.cardId !== overrideRentalId
+            ? -30
+            : 0;
+
+        const objectiveScore =
+          trainingSum * (profileWeights.trainingWeight ?? 1.0) +
+          synergySum * (profileWeights.synergyWeight ?? 0.9) +
+          portfolio.netAdjustment * (profileWeights.coverageWeight ?? 0.85) +
+          effectiveSuitability * (profileWeights.suitabilityWeight ?? 0.25) +
+          (isBase ? profileWeights.ratioAdherenceBonus ?? 20 : 0) +
+          linkPresentBonus +
+          rentalPenaltyIfOwnedHighLb;
+
+        const deckScore = Math.round(
+          trainingSum + synergySum * synergyDeckWeight + portfolio.netAdjustment
+        );
+
+        candidateDecks.push({
+          ownedCards: beamState.cards,
+          rentalCard: chosenRental,
+          portfolio,
+          trainingSum,
+          synergySum,
+          deckScore,
+          objectiveScore,
+        });
+      });
+    };
+
+    if (topRentalsToTry.length > 0) {
+      topRentalsToTry.forEach(tryWithRental);
+    } else {
+      tryWithRental(null);
+    }
+  });
+
+  candidateDecks.sort((a, b) => {
+    if (referenceMode) {
+      if (b.deckScore !== a.deckScore) return b.deckScore - a.deckScore;
+      return b.objectiveScore - a.objectiveScore;
+    }
+    if (b.objectiveScore !== a.objectiveScore) return b.objectiveScore - a.objectiveScore;
+    return b.deckScore - a.deckScore;
+  });
+
+  const bestCandidate = candidateDecks[0] || {
+    ownedCards: [],
+    rentalCard: rentalCandidates[0] || null,
+    portfolio: analyzeDeckPortfolio({
+      uma,
+      umaInstance,
+      deckCards: [],
+      distance,
+      style,
+      surface,
+      goalMode,
+      targetStamina: effectiveTargetStamina,
+      opponentContext,
+      umaProfile,
+      cardProfilesById,
+    }),
+    trainingSum: 0,
+    synergySum: 0,
+    deckScore: 0,
+    objectiveScore: 0,
+  };
+
+  // Monta array final (5 próprias + 1 empréstimo) mantendo ordem legível por tipo/baia
+  const selectedDeck = [];
+  const usedCardIds = new Set();
+  const usedCharKeys = new Set(umaCharSet);
+
+  bestCandidate.ownedCards.forEach((picked) => {
+    const cardType = picked.master.cardType;
+    const hintPreview = (picked.matchedHints || []).slice(0, 2).map((h) => h.skillName);
+    selectedDeck.push({
+      cardId: picked.instance.cardId,
+      uncapLevel: picked.instance.uncapLevel,
+      cardLevel: picked.instance.cardLevel,
+      isRental: false,
+      master: picked.master,
+      trainingScore: picked.trainingScore,
+      cardStats: picked.cardStats,
+      synergyScore: picked.synergyScore,
+      goldTradeoff: picked.goldTradeoff,
+      goldSummary: picked.goldSummary,
+      matchedHints: (picked.matchedHints || []).map((h) => h.skillName),
+      matchedHintDetails: picked.matchedHintDetails || [],
+      debuffHints: (picked.debuffHints || []).map((h) => h.skillName),
+      explanation: picked.explanation,
+      reason:
+        hintPreview.length > 0
+          ? `${cardType} (${picked.instance.uncapLevel === 4 ? 'MLB' : `${picked.instance.uncapLevel}LB`}) • Hints: ${hintPreview.join(', ')}`
+          : `Alta performance de ${cardType} no ${picked.instance.uncapLevel === 4 ? 'MLB' : `${picked.instance.uncapLevel}LB`} (Score: ${picked.score})`,
+    });
+    usedCardIds.add(picked.instance.cardId);
+    markCardCharsUsed(picked.master, usedCharKeys);
+  });
+
+  if (bestCandidate.rentalCard) {
+    const rentalScored = bestCandidate.rentalCard;
+    const rentalMaster = rentalScored.master;
+    const rentalCardId = rentalMaster.id;
+    const rentalHints = (rentalScored.matchedHints || []).slice(0, 2).map((h) => h.skillName);
     const ownedCopyOfRental = ownedCardsById.get(rentalCardId);
+
     selectedDeck.push({
       cardId: rentalCardId,
       uncapLevel: 4,
       isRental: true,
       master: rentalMaster,
-      trainingScore: rentalScored?.trainingScore || 0,
-      cardStats: rentalScored?.cardStats,
-      synergyScore: rentalScored?.synergyScore || 0,
-      goldTradeoff: rentalScored?.goldTradeoff,
-      goldSummary: rentalScored?.goldSummary,
-      matchedHints: rentalScored?.matchedHints?.map((h) => h.skillName) || [],
+      trainingScore: rentalScored.trainingScore || 0,
+      cardStats: rentalScored.cardStats,
+      synergyScore: rentalScored.synergyScore || 0,
+      goldTradeoff: rentalScored.goldTradeoff,
+      goldSummary: rentalScored.goldSummary,
+      matchedHints: (rentalScored.matchedHints || []).map((h) => h.skillName),
+      matchedHintDetails: rentalScored.matchedHintDetails || [],
+      debuffHints: (rentalScored.debuffHints || []).map((h) => h.skillName),
+      explanation: rentalScored.explanation,
       reason:
         rentalCardId === scenario.linkCardId
           ? ownedCopyOfRental
             ? `Carta Link de ${scenario.name} emprestada no MLB (sua cópia está em ${ownedCopyOfRental.uncapLevel}LB)`
             : `Carta Link essencial de ${scenario.name} (MLB / 4LB)`
-          : shouldSkipOwnedLinkRental && !usedCardIds.has(scenario.linkCardId)
-            ? `Empréstimo MLB alternativo${rentalHints.length > 0 ? ` • Hints: ${rentalHints.join(', ')}` : ''}`
-            : rentalHints.length > 0
-              ? `Empréstimo MLB recomendado • Hints: ${rentalHints.join(', ')}`
-              : 'Carta de Empréstimo recomendada (MLB / 4LB)',
+          : rentalHints.length > 0
+            ? `Empréstimo MLB recomendado • Hints: ${rentalHints.join(', ')}`
+            : 'Carta de Empréstimo recomendada (MLB / 4LB)',
     });
   }
 
@@ -402,16 +730,17 @@ export function assembleDeckFromStrategy({
     goldTradeoff: scoredItem.goldTradeoff,
     goldSummary: scoredItem.goldSummary,
     matchedHints: (scoredItem.matchedHints || []).map((h) => h.skillName),
+    matchedHintDetails: scoredItem.matchedHintDetails || [],
   });
 
-  selectedDeck.forEach((slotItem) => {
+  const deckSwapCandidates = [];
+
+  if (!skipAlternatives) {
+    selectedDeck.forEach((slotItem, slotIdx) => {
     const otherUsedCardIds = new Set(
       selectedDeck.filter((d) => d.cardId !== slotItem.cardId).map((d) => d.cardId)
     );
-    const otherUsedCharKeys = new Set();
-    if (trainedUmaCharKey) {
-      otherUsedCharKeys.add(trainedUmaCharKey);
-    }
+    const otherUsedCharKeys = new Set(umaCharSet);
     selectedDeck.forEach((d) => {
       if (d.cardId !== slotItem.cardId) {
         markCardCharsUsed(d.master, otherUsedCharKeys);
@@ -497,45 +826,76 @@ export function assembleDeckFromStrategy({
       }
     }
 
-    slotItem.alternatives = alternatives;
-  });
+    // Calcula impacto real no deckScore para cada alternativa e alimenta topSwaps
+    const cardTopSwaps = alternatives.map((alt) => {
+      const altMaster = this.repo.getSupportCard(alt.cardId);
+      const swappedDeck = selectedDeck.map((d, idx) =>
+        idx === slotIdx ? { ...alt, master: altMaster } : d
+      );
+      const swappedPortfolio = analyzeDeckPortfolio({
+        uma,
+        umaInstance,
+        deckCards: swappedDeck,
+        distance,
+        style,
+        surface,
+        goalMode,
+        targetStamina: effectiveTargetStamina,
+        opponentContext,
+        umaProfile,
+        cardProfilesById,
+      });
+      const swappedTraining = swappedDeck.reduce((acc, c) => acc + (c.trainingScore || 0), 0);
+      const swappedSynergy = swappedDeck.reduce((acc, c) => acc + (c.synergyScore || 0), 0);
+      const swappedScore = Math.round(
+        swappedTraining + swappedSynergy * synergyDeckWeight + swappedPortfolio.netAdjustment
+      );
+      const deltaPoints = swappedScore - bestCandidate.deckScore;
+      alt.deckScoreDelta = deltaPoints;
+
+      const swapObj = {
+        slotIndex: slotIdx + 1,
+        currentCardId: slotItem.cardId,
+        currentCardName: slotItem.master?.name || slotItem.cardId,
+        candidateCardId: alt.cardId,
+        candidateCardName: altMaster?.name || alt.cardId,
+        isRental: Boolean(slotItem.isRental),
+        deltaPoints,
+        reason:
+          deltaPoints >= 0
+            ? `Ganha ${deltaPoints} pts no deck (treino + cobertura)`
+            : `Alternativa ${alt.sameType ? 'do mesmo tipo' : 'de outro tipo'} (${deltaPoints} pts no deck)`,
+      };
+      deckSwapCandidates.push(swapObj);
+      return swapObj;
+    });
+
+    if (slotItem.explanation) {
+      slotItem.explanation = {
+        ...slotItem.explanation,
+        topSwaps: cardTopSwaps.slice(0, 3),
+      };
+    }
+
+      slotItem.alternatives = alternatives;
+    });
+  }
 
   const totalTrainingScore = selectedDeck.reduce((acc, c) => acc + (c.trainingScore || 0), 0);
   const totalSynergyScore = selectedDeck.reduce((acc, c) => acc + (c.synergyScore || 0), 0);
-  const totalDeckScore = Math.round(totalTrainingScore + totalSynergyScore * 0.9);
+  const portfolio = bestCandidate.portfolio;
+  const totalDeckScore = Math.round(
+    totalTrainingScore + totalSynergyScore * synergyDeckWeight + portfolio.netAdjustment
+  );
 
-  const cap = scenario.statCap || {};
-  const clampStat = (stat, value) => (cap[stat] ? Math.min(value, cap[stat]) : value);
-
-  const baseStamina = distance === 'Long' ? 1000 : distance === 'Medium' ? 800 : 600;
-  const styleStaminaAdj =
-    style === 'PaceChaser'
-      ? distance === 'Long' || distance === 'Medium'
-        ? 60
-        : 30
-      : style === 'EndRunner' && distance === 'Long'
-        ? -40
-        : 0;
-  const stylePowerAdj =
-    style === 'EndRunner'
-      ? 150
-      : style === 'LateBloomer'
-        ? 100
-        : style === 'FrontRunner'
-          ? -50
-          : 0;
-  const styleWisdomAdj =
-    (style === 'FrontRunner' ? 100 : 0) + (goalMode === 'team_trials' ? 150 : 0);
-  const careerStaminaBuffer = goalMode === 'career' && (distance === 'Medium' || distance === 'Long') ? 50 : 0;
-  const arenaGutsAdj = goalMode === 'team_trials' ? 100 : 0;
-
-  const targetStats = {
-    Speed: clampStat('Speed', distance === 'Sprint' || distance === 'Mile' ? 1500 : 1400),
-    Stamina: clampStat('Stamina', baseStamina + styleStaminaAdj + careerStaminaBuffer),
-    Power: clampStat('Power', 1200 + stylePowerAdj),
-    Guts: clampStat('Guts', 1000 + arenaGutsAdj),
-    Wisdom: clampStat('Wisdom', (goalMode === 'team_trials' ? 1150 : 1000) + styleWisdomAdj),
-  };
+  const actualRatioCounts = {};
+  selectedDeck.forEach((c) => {
+    const t = c.master?.cardType;
+    if (t) actualRatioCounts[t] = (actualRatioCounts[t] || 0) + 1;
+  });
+  const ratioSummary = formatDeckRatio(
+    Object.keys(actualRatioCounts).length > 0 ? actualRatioCounts : ratio
+  );
 
   const { prioritySkills, inheritanceTips } = recommendSkillsForBuild({
     uma,
@@ -545,25 +905,27 @@ export function assembleDeckFromStrategy({
     style,
     surface,
     goalMode,
+    targetStamina: effectiveTargetStamina,
+    opponentContext,
   });
 
-  const parentRecommendations = buildBuildParentRecommendations({
-    uma,
-    umaInstance,
-    scenario,
-    surface,
-    distance,
-    style,
-    recommendedDeck: selectedDeck,
-    prioritySkills,
-    allUmas: this.repo.getAllUmas(),
-    ownedUmas: inventory?.ownedUmas || [],
-    ownedParents: inventory?.ownedParents || [],
-    allCards: this.repo.getAllSupportCards(),
-    goalMode,
-  });
-
-  const ratioSummary = formatDeckRatio(ratio);
+  const parentRecommendations = skipParents
+    ? []
+    : buildBuildParentRecommendations({
+        uma,
+        umaInstance,
+        scenario,
+        surface,
+        distance,
+        style,
+        recommendedDeck: selectedDeck,
+        prioritySkills,
+        allUmas: this.repo.getAllUmas(),
+        ownedUmas: inventory?.ownedUmas || [],
+        ownedParents: inventory?.ownedParents || [],
+        allCards: this.repo.getAllSupportCards(),
+        goalMode,
+      });
 
   const harmonySummary = this.analyzeDeckHarmony({
     uma,
@@ -574,7 +936,34 @@ export function assembleDeckFromStrategy({
     style,
     surface,
     goalMode,
+    targetStamina: effectiveTargetStamina,
+    opponentContext,
+    portfolioOverride: portfolio,
   });
+
+  const topDeckSwaps = deckSwapCandidates
+    .slice()
+    .sort((a, b) => b.deltaPoints - a.deltaPoints)
+    .slice(0, 3);
+
+  const explanation = {
+    breakdown: {
+      training: Math.round(totalTrainingScore),
+      synergy: Math.round(totalSynergyScore * synergyDeckWeight),
+      coverage: portfolio.coverageScore,
+      missingPenalty: portfolio.missingPenalty,
+      duplicatePenalty: portfolio.duplicatePenalty,
+      portfolioNet: portfolio.netAdjustment,
+      goldExpected: harmonySummary.compatibleGolds.length,
+      recovery: portfolio.roleCounts['Recuperação'] || 0,
+      debuff: portfolio.roleCounts['Tática / Debuff'] || 0,
+      aptitude: Math.round(
+        effectiveSuitability * (profileWeights.suitabilityWeight ?? 0.25)
+      ),
+      staminaMargin: portfolio.staminaMargin,
+    },
+    topSwaps: topDeckSwaps,
+  };
 
   return {
     id,
@@ -592,11 +981,23 @@ export function assembleDeckFromStrategy({
     trainingScore: Math.round(totalTrainingScore),
     skillSynergyScore: Math.round(totalSynergyScore),
     recommendedDeck: selectedDeck.map(({ master: _m, ...rest }) => rest),
-    targetStats,
+    targetStats: resolvedTargetStats,
     prioritySkills,
     inheritanceTips,
     parentRecommendations,
     harmonySummary,
+    portfolio: {
+      covered: portfolio.covered,
+      missing: portfolio.missing,
+      duplicates: portfolio.duplicates,
+      roleCounts: portfolio.roleCounts,
+      coverageScore: portfolio.coverageScore,
+      missingPenalty: portfolio.missingPenalty,
+      duplicatePenalty: portfolio.duplicatePenalty,
+      netAdjustment: portfolio.netAdjustment,
+      staminaMargin: portfolio.staminaMargin,
+    },
+    explanation,
   };
 }
 
@@ -609,6 +1010,9 @@ export function analyzeDeckHarmony({
   style = 'FrontRunner',
   surface = 'Turf',
   goalMode = 'career',
+  targetStamina = null,
+  opponentContext = null,
+  portfolioOverride = null,
 }) {
   const potentialLevel = Number(umaInstance?.potentialLevel) || 5;
   const umaEvolutions = getEvolvedSkillsForUma(uma);
@@ -633,6 +1037,9 @@ export function analyzeDeckHarmony({
           isGoldHint: true,
           isEvolvedHint: true,
           goalMode,
+          targetStamina,
+          opponentContext,
+          strictDistance: true,
         })) ||
       evaluateSkillFit(sk.skillName, {
         distance,
@@ -640,6 +1047,9 @@ export function analyzeDeckHarmony({
         surface,
         isGoldHint: true,
         goalMode,
+        targetStamina,
+        opponentContext,
+        strictDistance: true,
       });
     if (!fit) return;
     compatibleGoldMap.set(sk.skillName, {
@@ -673,7 +1083,14 @@ export function analyzeDeckHarmony({
 
     const goldSum =
       item.goldSummary ||
-      evaluateCardGoldSkillsForBuild(card, { distance, style, surface, goalMode });
+      evaluateCardGoldSkillsForBuild(card, {
+        distance,
+        style,
+        surface,
+        goalMode,
+        targetStamina,
+        opponentContext,
+      });
     const bestGold = goldSum?.bestCompatibleGold;
     if (bestGold) {
       const existing = compatibleGoldMap.get(bestGold.skillName);
@@ -713,13 +1130,31 @@ export function analyzeDeckHarmony({
   const guaranteedCardGolds = cardGolds.filter((g) => g.isGuaranteed);
   const rngCardGolds = cardGolds.filter((g) => g.isRng);
 
-  const roleCounts = { speed: 0, accel: 0, recovery: 0, positioning: 0 };
+  const roleCounts = { speed: 0, accel: 0, recovery: 0, positioning: 0, debuff: 0 };
   compatibleGolds.forEach((g) => {
     if (g.role === 'Velocidade') roleCounts.speed += 1;
     else if (g.role === 'Aceleração') roleCounts.accel += 1;
     else if (g.role === 'Recuperação') roleCounts.recovery += 1;
     else if (g.role === 'Largada / Posição') roleCounts.positioning += 1;
+    else if (g.role === 'Tática / Debuff') roleCounts.debuff += 1;
   });
+
+  const portfolio =
+    portfolioOverride ||
+    analyzeDeckPortfolio({
+      uma,
+      umaInstance,
+      deckCards: (deckCards || []).map((item) => ({
+        ...item,
+        master: item.master || this.repo.getSupportCard(item.cardId),
+      })),
+      distance,
+      style,
+      surface,
+      goalMode,
+      targetStamina,
+      opponentContext,
+    });
 
   const linkMaster = scenario?.linkCardId ? this.repo.getSupportCard(scenario.linkCardId) : null;
   const linkEntry = linkMaster
@@ -732,23 +1167,30 @@ export function analyzeDeckHarmony({
   });
 
   const warnings = [];
-  const needsRecovery = distance === 'Medium' || distance === 'Long';
-  if (needsRecovery && roleCounts.recovery === 0) {
+  if (portfolio.missing.includes('Recuperação') && roleCounts.recovery === 0) {
     warnings.push(
       distance === 'Long'
-        ? 'Prova Long sem Gold de Recuperação (ex: Swinging Maestro / Cooldown). Priorize Stamina alta ou inclua Super Creek.'
-        : 'Prova Medium sem Gold de Recuperação. Garanta Stamina suficiente ou uma skill de cura.'
+        ? 'Prova Long com margem de estamina curta e sem Gold de Recuperação (ex: Swinging Maestro / Cooldown).'
+        : 'Margem de estamina ajustada sem cobertura de Recuperação. Garanta Stamina extra ou uma skill de cura.'
     );
   }
   if (
     style === 'FrontRunner' &&
+    portfolio.missing.includes('Largada / Posição') &&
     !allMatchedHints.has('Groundwork') &&
-    !compatibleGoldMap.has('Taking the Lead') &&
-    !allMatchedHints.has('Early Lead')
+    !compatibleGoldMap.has('Taking the Lead')
   ) {
     warnings.push(
       'Front Runner sem Groundwork / Taking the Lead nos hints: busque Spark de Groundwork nos Parents.'
     );
+  }
+  if (portfolio.duplicates.length > 0) {
+    const topDup = portfolio.duplicates[0];
+    if (topDup.isGoldCollision) {
+      warnings.push(
+        `Sobreposição de skill/grupo (${topDup.skillNames.join(' / ')}) entre ${topDup.sources.join(' e ')}.`
+      );
+    }
   }
   if (scenario?.id === 'scenario_mnt' && totalRaceBonus < 35) {
     warnings.push(
@@ -770,6 +1212,7 @@ export function analyzeDeckHarmony({
     offStrategyCards,
     roleCounts,
     totalRaceBonus,
+    portfolio,
     linkStatus: {
       hasLinkRequirement: Boolean(linkMaster),
       linkCardId: linkMaster?.id || null,
@@ -788,21 +1231,35 @@ export function generateBestDecks(
   distance,
   style,
   surfaceOverride = null,
-  goalMode = 'career'
+  goalMode = 'career',
+  options = {}
 ) {
   const scenario = this.repo.getScenario(scenarioId);
   const uma = this.repo.getUma(umaId);
   if (!scenario || !uma) throw new Error('Cenário ou Uma não encontrados.');
 
-  const umaInstance = (inventory.ownedUmas || []).find((u) => u.umaId === umaId) || null;
+  const umaInstance = (inventory.ownedUmas || []).find((u) => u.umaId === umaId) || {
+    umaId: uma.id,
+    starUnlock: uma.baseRarity || 3,
+    potentialLevel: 5,
+  };
   const surface =
     surfaceOverride ||
     (uma.surfaceAptitude?.Dirt === 'A' && uma.surfaceAptitude?.Turf !== 'A' ? 'Dirt' : 'Turf');
+
+  const opponentContext = options?.opponentContext || null;
+  const targetStats = computeTargetStatsForBuild({ scenario, distance, style, goalMode });
+  const targetStamina = options?.targetStamina ?? targetStats.Stamina;
 
   const isEndurance = distance === 'Medium' || distance === 'Long';
   const primaryRatioEntry =
     (isEndurance && scenario.recommendedDeckRatios[1]) || scenario.recommendedDeckRatios[0];
   const primaryRatio = primaryRatioEntry.ratios;
+
+  const memoCache = getEngineMemoCache(this, options?.memoCache);
+  const searchOverrides = options?.searchOverrides || null;
+  const skipAlternatives = Boolean(options?.skipAlternatives);
+  const skipParents = Boolean(options?.skipParents);
 
   const trainedUmaCharKey = getUmaCharacterKey(uma);
   const excludedOwnCharCards = [];
@@ -821,20 +1278,72 @@ export function generateBestDecks(
         uma,
         goalMode,
         scenarioId,
+        targetStamina,
+        opponentContext,
+        memoCache,
       });
     })
     .filter(Boolean);
 
+  const mlbScoredUserById = new Map();
+  scoredUserCards.forEach((sc) => {
+    if (sc.instance?.uncapLevel === 4 && sc.instance?.cardLevel == null) {
+      mlbScoredUserById.set(sc.cardId, sc);
+    }
+  });
+
   const scoredCatalogCards = this.repo
     .getAllSupportCards()
     .filter((c) => !(trainedUmaCharKey && getCardCharacterKeys(c).includes(trainedUmaCharKey)))
-    .map((c) =>
-      this.scoreCardForBuild(
-        { cardId: c.id, uncapLevel: 4 },
-        c,
-        { distance, style, surface, uma, goalMode, scenarioId }
-      )
+    .map(
+      (c) =>
+        mlbScoredUserById.get(c.id) ||
+        this.scoreCardForBuild(
+          { cardId: c.id, uncapLevel: 4 },
+          c,
+          {
+            distance,
+            style,
+            surface,
+            uma,
+            goalMode,
+            scenarioId,
+            targetStamina,
+            opponentContext,
+            memoCache,
+          }
+        )
     );
+
+  // Cache sob demanda de perfis de skills das cartas avaliadas durante a busca
+  const oppKey = opponentContext
+    ? `${opponentContext.distance || ''}:${Array.isArray(opponentContext.styles) ? opponentContext.styles.join(',') : ''}`
+    : '';
+  const profileCtxKey = `${distance}|${style}|${surface}|${goalMode}|${targetStamina}|${oppKey}`;
+  let cardProfilesById = memoCache?.cardProfilesByCtx?.get(profileCtxKey);
+  if (!cardProfilesById) {
+    cardProfilesById = new Map();
+    if (memoCache?.cardProfilesByCtx) {
+      memoCache.cardProfilesByCtx.set(profileCtxKey, cardProfilesById);
+    }
+  }
+  const umaProfile = buildUmaPortfolioProfile(uma, umaInstance, {
+    distance,
+    style,
+    surface,
+    goalMode,
+    targetStamina,
+    opponentContext,
+  });
+  const searchContext = { targetStats, cardProfilesById, umaProfile };
+
+  const umaSuitabilityBreakdown = calculateUmaSuitabilityBreakdown.call(
+    this,
+    umaInstance,
+    surface,
+    distance,
+    style
+  );
 
   const skillFocusRatio =
     goalMode === 'team_trials'
@@ -889,6 +1398,13 @@ export function generateBestDecks(
       prioritizeSkills: goalMode === 'team_trials',
       inventory,
       goalMode,
+      targetStamina,
+      opponentContext,
+      umaSuitabilityScore: umaSuitabilityBreakdown.totalScore,
+      searchContext,
+      searchOverrides,
+      skipAlternatives,
+      skipParents,
     }),
     this.assembleDeckFromStrategy({
       id: 'skill_synergy',
@@ -914,6 +1430,13 @@ export function generateBestDecks(
       prioritizeSkills: true,
       inventory,
       goalMode,
+      targetStamina,
+      opponentContext,
+      umaSuitabilityScore: umaSuitabilityBreakdown.totalScore,
+      searchContext,
+      searchOverrides,
+      skipAlternatives,
+      skipParents,
     }),
     this.assembleDeckFromStrategy({
       id: 'alt_balance',
@@ -935,6 +1458,13 @@ export function generateBestDecks(
       prioritizeSkills: false,
       inventory,
       goalMode,
+      targetStamina,
+      opponentContext,
+      umaSuitabilityScore: umaSuitabilityBreakdown.totalScore,
+      searchContext,
+      searchOverrides,
+      skipAlternatives,
+      skipParents,
     }),
   ];
 
@@ -955,8 +1485,6 @@ export function generateBestDecks(
     }
   });
 
-  // Sort monotonically by deckScore descending so #1 RECOMENDADO is always the highest-scoring deck.
-  // Ties keep meta_primary first to honor scenario structure.
   uniqueDecks.sort((a, b) => {
     if (b.deckScore !== a.deckScore) return b.deckScore - a.deckScore;
     if (a.id === 'meta_primary') return -1;
@@ -967,7 +1495,12 @@ export function generateBestDecks(
   const rankedDecks = uniqueDecks.map((deck, idx) => ({
     ...deck,
     rank: idx + 1,
-    badge: idx === 0 ? 'RECOMENDADO' : deck.strategyBadge === 'RECOMENDADO' ? 'META CENÁRIO' : deck.strategyBadge,
+    badge:
+      idx === 0
+        ? 'RECOMENDADO'
+        : deck.strategyBadge === 'RECOMENDADO'
+          ? 'META CENÁRIO'
+          : deck.strategyBadge,
   }));
 
   return {
@@ -977,12 +1510,14 @@ export function generateBestDecks(
     targetDistance: distance,
     targetStyle: style,
     rankingMetric: 'deckScore',
-    rankingRule: 'Ordenado pelo Score Total do Deck (Treino + Sinergia ×0,9)',
+    rankingRule: 'Ordenado pelo Score Total (Treino + Sinergia ×0,9 + Cobertura)',
     umaAptitudes: {
       surface,
       surfaceRank: uma.surfaceAptitude?.[surface] || 'G',
       distanceRank: uma.distanceAptitude?.[distance] || 'G',
       styleRank: uma.styleAptitude?.[style] || 'G',
+      suitabilityScore: umaSuitabilityBreakdown.totalScore,
+      suitabilityBreakdown: umaSuitabilityBreakdown,
     },
     decks: rankedDecks,
     primaryDeck: rankedDecks[0],
@@ -996,7 +1531,8 @@ export function generateBestDeck(
   distance,
   style,
   surfaceOverride = null,
-  goalMode = 'career'
+  goalMode = 'career',
+  options = {}
 ) {
   const bundle = this.generateBestDecks(
     inventory,
@@ -1005,7 +1541,8 @@ export function generateBestDeck(
     distance,
     style,
     surfaceOverride,
-    goalMode
+    goalMode,
+    options
   );
   return {
     ...bundle.primaryDeck,
@@ -1021,7 +1558,8 @@ export function generateMetaReferenceDeck(
   style,
   surfaceOverride = null,
   goalMode = 'career',
-  ownedCards = []
+  ownedCards = [],
+  options = {}
 ) {
   const scenario = this.repo.getScenario(scenarioId);
   const uma = this.repo.getUma(umaId);
@@ -1041,20 +1579,76 @@ export function generateMetaReferenceDeck(
     }
   });
 
+  const resolvedUmaInstance =
+    options?.umaInstance ||
+    (options?.ownedUmas || []).find((u) => u.umaId === umaId) || {
+      umaId: uma.id,
+      starUnlock: uma.baseRarity || 3,
+      potentialLevel: 5,
+    };
+
+  const opponentContext = options?.opponentContext || null;
+  const targetStats = computeTargetStatsForBuild({ scenario, distance, style, goalMode });
+  const targetStamina = options?.targetStamina ?? targetStats.Stamina;
+
   const allCards = this.repo.getAllSupportCards();
   const eligibleCards = allCards.filter(
     (c) => !(trainedUmaCharKey && getCardCharacterKeys(c).includes(trainedUmaCharKey))
   );
-  const ssrPool = eligibleCards.filter((c) => c.rarity === 'SSR');
-  const sourcePool = ssrPool.length >= 6 ? ssrPool : eligibleCards;
+  const memoCache = getEngineMemoCache(this, options?.memoCache);
 
-  const scoredPool = sourcePool.map((c) =>
+  const scoredCatalogCards = eligibleCards.map((c) =>
     this.scoreCardForBuild(
       { cardId: c.id, uncapLevel: 4 },
       c,
-      { distance, style, surface, uma, goalMode, scenarioId }
+      {
+        distance,
+        style,
+        surface,
+        uma,
+        goalMode,
+        scenarioId,
+        targetStamina,
+        opponentContext,
+        memoCache,
+      }
     )
   );
+
+  const metaInventory = {
+    ownedUmas: [resolvedUmaInstance],
+    ownedCards: eligibleCards.map((c) => ({ cardId: c.id, uncapLevel: 4 })),
+    rentalCardOverride: null,
+  };
+
+  const oppKey = opponentContext
+    ? `${opponentContext.distance || ''}:${Array.isArray(opponentContext.styles) ? opponentContext.styles.join(',') : ''}`
+    : '';
+  const profileCtxKey = `${distance}|${style}|${surface}|${goalMode}|${targetStamina}|${oppKey}`;
+  let cardProfilesById = memoCache?.cardProfilesByCtx?.get(profileCtxKey);
+  if (!cardProfilesById) {
+    cardProfilesById = new Map();
+    if (memoCache?.cardProfilesByCtx) {
+      memoCache.cardProfilesByCtx.set(profileCtxKey, cardProfilesById);
+    }
+  }
+  const umaProfile = buildUmaPortfolioProfile(uma, resolvedUmaInstance, {
+    distance,
+    style,
+    surface,
+    goalMode,
+    targetStamina,
+    opponentContext,
+  });
+  const searchContext = { targetStats, cardProfilesById, umaProfile };
+
+  const umaSuitabilityScore = calculateUmaSuitabilityBreakdown.call(
+    this,
+    resolvedUmaInstance,
+    surface,
+    distance,
+    style
+  ).totalScore;
 
   const isEndurance = distance === 'Medium' || distance === 'Long';
   const primaryRatioEntry =
@@ -1074,188 +1668,112 @@ export function generateMetaReferenceDeck(
             ? { Speed: 2, Stamina: 1, Wisdom: 2, Power: 1 }
             : { Speed: 2, Stamina: 2, Wisdom: 2 };
 
-  const linkMaster = scenario.linkCardId ? this.repo.getSupportCard(scenario.linkCardId) : null;
-  const umaCharSet = trainedUmaCharKey ? new Set([trainedUmaCharKey]) : new Set();
-  const linkEligible = Boolean(linkMaster && !cardConflictsWithUsedChars(linkMaster, umaCharSet));
+  const altAttributeRatio =
+    goalMode === 'team_trials'
+      ? distance === 'Sprint' || distance === 'Mile'
+        ? { Speed: 3, Guts: 1, Wisdom: 2 }
+        : { Speed: 2, Stamina: 2, Wisdom: 2 }
+      : distance === 'Sprint' || distance === 'Mile'
+        ? { Speed: 3, Guts: 1, Wisdom: 2 }
+        : { Speed: 3, Stamina: 2, Wisdom: 1 };
 
-  const buildRatioWithLink = (baseRatio, linkCardType) => {
-    const next = { ...baseRatio };
-    if ((next[linkCardType] || 0) >= 1) return next;
-    const trimOrder = ['Power', 'Guts', 'Wisdom', 'Speed', 'Stamina'];
-    for (const t of trimOrder) {
-      if ((next[t] || 0) > 1 || (t !== 'Speed' && t !== 'Stamina' && (next[t] || 0) >= 1)) {
-        next[t] -= 1;
-        next[linkCardType] = 1;
-        return next;
-      }
-    }
-    return { ...primaryRatio };
-  };
+  const strategyConfigs = [
+    {
+      id: 'meta_primary',
+      title: `${scenario.name} (${primaryRatioEntry?.strategy || 'Meta'})`,
+      badge: 'RECOMENDADO',
+      description: `Referência ideal de ${scenario.name} com catálogo completo em MLB.`,
+      ratio: primaryRatio,
+      rentalMode: 'auto',
+      prioritizeSkills: goalMode === 'team_trials',
+    },
+    {
+      id: 'skill_synergy',
+      title: `Foco Meta em Skills (${distance})`,
+      badge: 'SINERGIA',
+      description: `Referência ideal focada em cobertura e skills para ${distance}.`,
+      ratio: skillFocusRatio,
+      rentalMode: 'skill_ssr',
+      prioritizeSkills: true,
+    },
+    {
+      id: 'alt_balance',
+      title: isEndurance ? 'Alternativo Stamina & Power' : 'Alternativo Speed & Power',
+      badge: 'ALTERNATIVO',
+      description: 'Referência ideal alternativa com catálogo MLB.',
+      ratio: altAttributeRatio,
+      rentalMode: 'skill_ssr',
+      prioritizeSkills: false,
+    },
+  ];
 
-  const pickMetaDeck = ({ id, title, ratio, prioritizeSkills, prioritizeLink }) => {
-    const sortCards = (a, b) => {
-      if (prioritizeSkills) {
-        return b.synergyScore * 1.7 + b.trainingScore - (a.synergyScore * 1.7 + a.trainingScore);
-      }
-      return b.score - a.score;
-    };
+  const candidateDecks = strategyConfigs.map((cfg) =>
+    this.assembleDeckFromStrategy({
+      ...cfg,
+      scoredUserCards: scoredCatalogCards,
+      scoredCatalogCards,
+      scenario,
+      uma,
+      umaInstance: resolvedUmaInstance,
+      distance,
+      style,
+      surface,
+      inventory: metaInventory,
+      goalMode,
+      targetStamina,
+      opponentContext,
+      umaSuitabilityScore,
+      searchContext,
+      referenceMode: true,
+      skipAlternatives: true,
+      skipParents: true,
+    })
+  );
 
-    const selected = [];
-    const usedCardIds = new Set();
-    const usedCharKeys = new Set();
-    if (trainedUmaCharKey) usedCharKeys.add(trainedUmaCharKey);
-
-    const orderedRatioEntries = Object.entries(ratio).sort(([typeA], [typeB]) => {
-      const isSupA = typeA === 'Friend' || typeA === 'Group';
-      const isSupB = typeB === 'Friend' || typeB === 'Group';
-      if (isSupA !== isSupB) return isSupA ? -1 : 1;
-      return 0;
-    });
-
-    orderedRatioEntries.forEach(([cardType, targetCount]) => {
-      const limit = (cardType === 'Friend' || cardType === 'Group') && targetCount > 0 ? 1 : targetCount;
-      const candidates = scoredPool
-        .filter(
-          (c) =>
-            c.master.cardType === cardType &&
-            !usedCardIds.has(c.instance.cardId) &&
-            !cardConflictsWithUsedChars(c.master, usedCharKeys)
-        )
-        .sort((a, b) => {
-          if (prioritizeLink && scenario.linkCardId) {
-            const aLink = a.instance.cardId === scenario.linkCardId ? 1 : 0;
-            const bLink = b.instance.cardId === scenario.linkCardId ? 1 : 0;
-            if (aLink !== bLink) return bLink - aLink;
-          }
-          return sortCards(a, b);
-        });
-
-      for (let i = 0; i < limit && i < candidates.length && selected.length < 6; i += 1) {
-        const picked = candidates[i];
-        if (cardConflictsWithUsedChars(picked.master, usedCharKeys)) continue;
-        selected.push(picked);
-        usedCardIds.add(picked.instance.cardId);
-        markCardCharsUsed(picked.master, usedCharKeys);
-      }
-    });
-
-    if (selected.length < 6) {
-      const hasSupportType = selected.some(
-        (s) => s.master.cardType === 'Friend' || s.master.cardType === 'Group'
-      );
-      const fallback = scoredPool
-        .filter((c) => {
-          if (usedCardIds.has(c.instance.cardId)) return false;
-          if (cardConflictsWithUsedChars(c.master, usedCharKeys)) return false;
-          if (hasSupportType && (c.master.cardType === 'Friend' || c.master.cardType === 'Group')) {
-            return false;
-          }
-          return true;
-        })
-        .sort(sortCards);
-
-      while (selected.length < 6 && fallback.length > 0) {
-        const next = fallback.shift();
-        if (cardConflictsWithUsedChars(next.master, usedCharKeys)) continue;
-        selected.push(next);
-        usedCardIds.add(next.instance.cardId);
-        markCardCharsUsed(next.master, usedCharKeys);
-      }
-    }
-
-    const cards = selected.map((picked) => {
-      const ownedInstance = ownedCardsById.get(picked.instance.cardId) || null;
-      return {
-        cardId: picked.instance.cardId,
-        uncapLevel: 4,
-        master: picked.master,
-        trainingScore: picked.trainingScore,
-        cardStats: picked.cardStats,
-        synergyScore: picked.synergyScore,
-        goldTradeoff: picked.goldTradeoff,
-        goldSummary: picked.goldSummary,
-        matchedHints: (picked.matchedHints || []).map((h) => h.skillName),
-        ownedInstance,
-        isScenarioLink: scenario.linkCardId === picked.instance.cardId,
-      };
-    });
-
-    const trainingScore = cards.reduce((acc, c) => acc + (c.trainingScore || 0), 0);
-    const synergyScore = cards.reduce((acc, c) => acc + (c.synergyScore || 0), 0);
-    const deckScore = Math.round(trainingScore + synergyScore * 0.9);
-    const actualRatioCounts = {};
-    cards.forEach((c) => {
-      const t = c.master?.cardType;
-      if (t) actualRatioCounts[t] = (actualRatioCounts[t] || 0) + 1;
-    });
-    const ratioSummary = formatDeckRatio(actualRatioCounts);
-
-    return {
-      id,
-      title,
-      ratioSummary,
-      deckScore,
-      trainingScore: Math.round(trainingScore),
-      skillSynergyScore: Math.round(synergyScore),
-      ownedCount: cards.filter((c) => Boolean(c.ownedInstance)).length,
-      hasScenarioLink: Boolean(
-        scenario.linkCardId && cards.some((c) => c.cardId === scenario.linkCardId)
-      ),
-      harmonySummary: this.analyzeDeckHarmony({
-        uma,
-        umaInstance: null,
-        scenario,
-        deckCards: cards,
-        distance,
-        style,
-        surface,
-        goalMode,
-      }),
-      cards,
-    };
-  };
-
-  const candidates = linkEligible
-    ? [
-        pickMetaDeck({
-          id: 'meta_scenario',
-          title: `${scenario.name} (${primaryRatioEntry?.strategy || 'Meta'})`,
-          ratio: primaryRatio,
-          prioritizeSkills: goalMode === 'team_trials',
-          prioritizeLink: true,
-        }),
-        pickMetaDeck({
-          id: 'meta_skill_link',
-          title: `${scenario.name} · Foco em Skills + Link (${distance})`,
-          ratio: buildRatioWithLink(skillFocusRatio, linkMaster.cardType),
-          prioritizeSkills: true,
-          prioritizeLink: true,
-        }),
-      ]
-    : [
-        pickMetaDeck({
-          id: 'meta_scenario',
-          title: `${scenario.name} (${primaryRatioEntry?.strategy || 'Meta'})`,
-          ratio: primaryRatio,
-          prioritizeSkills: goalMode === 'team_trials',
-          prioritizeLink: false,
-        }),
-        pickMetaDeck({
-          id: 'meta_skill_focus',
-          title: `Foco Meta em Skills (${distance})`,
-          ratio: skillFocusRatio,
-          prioritizeSkills: true,
-          prioritizeLink: false,
-        }),
-      ];
-
-  candidates.sort((a, b) => {
-    if (linkEligible) {
-      const aLink = a.hasScenarioLink ? 1 : 0;
-      const bLink = b.hasScenarioLink ? 1 : 0;
-      if (aLink !== bLink) return bLink - aLink;
-    }
-    return b.deckScore - a.deckScore;
+  candidateDecks.sort((a, b) => {
+    if (b.deckScore !== a.deckScore) return b.deckScore - a.deckScore;
+    if (a.id === 'meta_primary') return -1;
+    if (b.id === 'meta_primary') return 1;
+    return 0;
   });
-  return candidates[0];
+
+  const bestDeck = candidateDecks[0];
+  if (!bestDeck) return null;
+
+  const cards = (bestDeck.recommendedDeck || []).map((dc) => {
+    const master = this.repo.getSupportCard(dc.cardId);
+    const ownedInstance = ownedCardsById.get(dc.cardId) || null;
+    return {
+      cardId: dc.cardId,
+      uncapLevel: 4,
+      master,
+      trainingScore: dc.trainingScore,
+      cardStats: dc.cardStats,
+      synergyScore: dc.synergyScore,
+      goldTradeoff: dc.goldTradeoff,
+      goldSummary: dc.goldSummary,
+      matchedHints: dc.matchedHints || [],
+      matchedHintDetails: dc.matchedHintDetails || [],
+      ownedInstance,
+      isScenarioLink: scenario.linkCardId === dc.cardId,
+    };
+  });
+
+  return {
+    id: bestDeck.id,
+    title: bestDeck.title,
+    sourceMode: 'app_ideal_fallback',
+    sourceLabel: 'Referência ideal do app',
+    ratioSummary: bestDeck.ratioSummary,
+    deckScore: bestDeck.deckScore,
+    trainingScore: bestDeck.trainingScore,
+    skillSynergyScore: bestDeck.skillSynergyScore,
+    ownedCount: cards.filter((c) => Boolean(c.ownedInstance)).length,
+    hasScenarioLink: Boolean(
+      scenario.linkCardId && cards.some((c) => c.cardId === scenario.linkCardId)
+    ),
+    portfolio: bestDeck.portfolio,
+    harmonySummary: bestDeck.harmonySummary,
+    cards,
+  };
 }

@@ -38,18 +38,35 @@ export function getUmaCharacterKey(uma) {
   return normalizeCharacterKey(uma?.name);
 }
 
+const CARD_CHAR_KEYS_CACHE = new WeakMap();
+
 export function getCardCharacterKeys(card) {
   if (!card) return [];
+  if (typeof card === 'object') {
+    const cached = CARD_CHAR_KEYS_CACHE.get(card);
+    if (cached) return cached;
+  }
+  let keys;
   const byId = GROUP_CARD_MEMBERS_BY_ID[card.id];
-  if (byId) return byId.map((n) => normalizeCharacterKey(n)).filter(Boolean);
-  const rawBaseName = String(card.name || '')
-    .replace(/\s*\((SSR|SR|R)\)\s*$/i, '')
-    .trim()
-    .toLowerCase();
-  const byName = GROUP_CARD_MEMBERS_BY_NAME[rawBaseName];
-  if (byName) return byName.map((n) => normalizeCharacterKey(n)).filter(Boolean);
-  const baseKey = normalizeCharacterKey(card.name);
-  return baseKey ? [baseKey] : [];
+  if (byId) {
+    keys = byId.map((n) => normalizeCharacterKey(n)).filter(Boolean);
+  } else {
+    const rawBaseName = String(card.name || '')
+      .replace(/\s*\((SSR|SR|R)\)\s*$/i, '')
+      .trim()
+      .toLowerCase();
+    const byName = GROUP_CARD_MEMBERS_BY_NAME[rawBaseName];
+    if (byName) {
+      keys = byName.map((n) => normalizeCharacterKey(n)).filter(Boolean);
+    } else {
+      const baseKey = normalizeCharacterKey(card.name);
+      keys = baseKey ? [baseKey] : [];
+    }
+  }
+  if (typeof card === 'object') {
+    CARD_CHAR_KEYS_CACHE.set(card, keys);
+  }
+  return keys;
 }
 
 export function cardConflictsWithUsedChars(card, usedCharKeys) {
@@ -93,11 +110,19 @@ export function getCardPowerBreakdown(cardInstance, distance, uma = null, option
     {};
 
   const multipliers = metaWeights.cardWeightMultipliers || {};
+  const byDistStyle = options.style
+    ? (metaWeights.statPriorityByDistanceAndStyle?.[distance] || {})[options.style]
+    : null;
   const distanceStatWeights =
-    metaWeights.statPriorityByDistance[distance] || metaWeights.statPriorityByDistance['Mile'];
+    byDistStyle ||
+    metaWeights.statPriorityByDistance[distance] ||
+    metaWeights.statPriorityByDistance['Mile'];
 
-  const isMntScenario = options.scenarioId === 'scenario_mnt';
-  const isTeamTrials = options.goalMode === 'team_trials';
+  const scenarioMultCfg =
+    (options.scenarioId && (metaWeights.scenarioMultipliersByScenario || {})[options.scenarioId]) ||
+    {};
+  const goalMultCfg =
+    (metaWeights.goalModeMultipliers || {})[options.goalMode || 'career'] || {};
 
   const stats = {
     friendshipBonus: Number(lbEffect.friendshipBonus) || 0,
@@ -120,25 +145,24 @@ export function getCardPowerBreakdown(cardInstance, distance, uma = null, option
     witFriendshipRecovery: Number(lbEffect.witFriendshipRecovery) || 0,
   };
 
-  const scenarioMults = metaWeights.scenarioMultipliers || {};
   const alignmentCfg = metaWeights.cardAlignment || {};
   const rarityMults = metaWeights.rarityMultipliers || {};
   const levelCfg = metaWeights.levelScaling || {};
 
-  const hintMult = isTeamTrials
-    ? (multipliers.hintLevelBonus || 4.2) * (scenarioMults.teamTrialsHint ?? 1.3)
-    : multipliers.hintLevelBonus || 4.2;
-  const raceMult = isMntScenario
-    ? (multipliers.raceBonus || 1.5) * (scenarioMults.mntRace ?? 1.9)
-    : isTeamTrials
-      ? (multipliers.raceBonus || 1.5) * (scenarioMults.teamTrialsRace ?? 1.2)
-      : multipliers.raceBonus || 1.5;
-  const fanMult = isMntScenario
-    ? (multipliers.fanBonus || 0.35) * (scenarioMults.mntFan ?? 1.55)
-    : multipliers.fanBonus || 0.35;
-  const spMult = isTeamTrials
-    ? (multipliers.skillPointBonus || 9.0) * (scenarioMults.teamTrialsSkillPoint ?? 1.45)
-    : multipliers.skillPointBonus || 9.0;
+  const hintMult =
+    (multipliers.hintLevelBonus || 4.2) *
+    (scenarioMultCfg.hintMultFactor ?? 1.0) *
+    (goalMultCfg.hintMultFactor ?? 1.0);
+  const raceMult =
+    (multipliers.raceBonus || 1.5) *
+    (scenarioMultCfg.raceMultFactor ?? 1.0) *
+    (goalMultCfg.raceMultFactor ?? 1.0);
+  const fanMult =
+    (multipliers.fanBonus || 0.35) * (scenarioMultCfg.fanMultFactor ?? 1.0);
+  const spMult =
+    (multipliers.skillPointBonus || 9.0) *
+    (scenarioMultCfg.spMultFactor ?? 1.0) *
+    (goalMultCfg.spMultFactor ?? 1.0);
 
   const friendshipPts = stats.friendshipBonus * (multipliers.friendshipBonus || 1.35);
   const specialtyPts = stats.specialtyRate * (multipliers.specialtyRate || 0.85);
@@ -562,7 +586,7 @@ export function evaluateCardComplete(
     { cardId, uncapLevel: effectiveUncap, cardLevel: effectiveLevel },
     distance,
     null,
-    { scenarioId, goalMode }
+    { scenarioId, goalMode, style: style === 'ALL' ? null : style }
   );
   const powerScore = powerBreakdown.powerScore;
   const skillAnalysis = analyzeCardBestSkills(master, { distance, style });
@@ -613,6 +637,14 @@ export function evaluateCardComplete(
     eventEval,
     goldTradeoff,
     overallScore,
+    explanation: {
+      breakdown: {
+        training: Math.round(powerScore * 0.55),
+        skills: Math.round(skillContribution),
+        events: Math.round(eventEval.eventEnergyScore * 1.25),
+      },
+      totalScore: overallScore,
+    },
   };
 }
 
@@ -698,26 +730,99 @@ export function rankCardsByEventsAndCondition({
 export function scoreCardForBuild(
   cardInstance,
   master,
-  { distance, style, surface, uma, goalMode = 'career', scenarioId = null }
-) {
-  const breakdown = this.getCardPowerBreakdown(cardInstance, distance, uma, {
-    scenarioId,
-    goalMode,
-  });
-  const trainingScore = breakdown.powerScore;
-  const { synergyScore, matchedHints, goldSummary } = scoreCardSkillSynergy(
-    master,
+  {
     distance,
     style,
     surface,
-    goalMode
-  );
-  const eventEval = this.evaluateCardEventsAndEnergy(master, cardInstance.uncapLevel, {
-    distance,
+    uma,
+    goalMode = 'career',
+    scenarioId = null,
+    targetStamina = null,
+    opponentContext = null,
+    memoCache = null,
+  }
+) {
+  const oppKey = opponentContext
+    ? `${opponentContext.distance || ''}:${Array.isArray(opponentContext.styles) ? opponentContext.styles.join(',') : ''}`
+    : '';
+  const lbKey = cardInstance?.uncapLevel ?? 4;
+  const lvKey = cardInstance?.cardLevel ?? 'max';
+  const umaKey = uma?.id ?? 'none';
+  const fullKey = memoCache
+    ? `${cardInstance.cardId}|${lbKey}|${lvKey}|${distance}|${style}|${surface}|${umaKey}|${goalMode}|${scenarioId ?? ''}|${targetStamina ?? ''}|${oppKey}`
+    : null;
+
+  if (fullKey && memoCache.scoreCard?.has(fullKey)) {
+    return memoCache.scoreCard.get(fullKey);
+  }
+
+  const breakdown = this.getCardPowerBreakdown(cardInstance, distance, uma, {
+    scenarioId,
+    goalMode,
     style,
   });
+  const trainingScore = breakdown.powerScore;
+
+  const synKey = memoCache
+    ? `${master.id}|${distance}|${style}|${surface}|${goalMode}|${targetStamina ?? ''}|${oppKey}`
+    : null;
+  let synergyResult = synKey ? memoCache.synergy?.get(synKey) : null;
+  if (!synergyResult) {
+    synergyResult = scoreCardSkillSynergy(
+      master,
+      distance,
+      style,
+      surface,
+      goalMode,
+      { targetStamina, opponentContext }
+    );
+    if (synKey && memoCache.synergy) {
+      memoCache.synergy.set(synKey, synergyResult);
+    }
+  }
+  const { synergyScore, matchedHints, debuffHints, goldSummary } = synergyResult;
+
+  const evKey = memoCache ? `${master.id}|${lbKey}|${distance}|${style}` : null;
+  let eventEval = evKey ? memoCache.events?.get(evKey) : null;
+  if (!eventEval) {
+    eventEval = this.evaluateCardEventsAndEnergy(master, cardInstance.uncapLevel, {
+      distance,
+      style,
+    });
+    if (evKey && memoCache.events) {
+      memoCache.events.set(evKey, eventEval);
+    }
+  }
   const eventAdj = Math.round((eventEval.eventEnergyScore - 45) * 0.35);
-  return {
+
+  // Bônus modesto quando a Uma tem lacuna B/C/D e a carta entrega hints alinhados exatos
+  const distRank = uma?.distanceAptitude?.[distance];
+  const styleRank = uma?.styleAptitude?.[style];
+  const hasUpgradeableGap =
+    distRank === 'B' ||
+    distRank === 'C' ||
+    distRank === 'D' ||
+    styleRank === 'B' ||
+    styleRank === 'C' ||
+    styleRank === 'D';
+  const maxGapBonus = metaWeights.umaSuitability?.aptitudeHintMatchBonus ?? 8;
+  const exactMatchedHints = matchedHints.filter((h) => !h.isPartialDistance);
+  const aptitudeBonus =
+    hasUpgradeableGap && exactMatchedHints.length > 0
+      ? Math.min(Math.round(maxGapBonus), exactMatchedHints.length * 2)
+      : 0;
+
+  const skillsByRole = {};
+  matchedHints.forEach((h) => {
+    const r = h.role || 'Velocidade';
+    skillsByRole[r] = (skillsByRole[r] || 0) + 1;
+  });
+
+  const goldExpected = goldSummary?.bestCompatibleGold?.expectedScore || 0;
+  const totalScore = Math.round(trainingScore + synergyScore + eventAdj + aptitudeBonus);
+
+  const result = {
+    cardId: cardInstance.cardId,
     instance: cardInstance,
     master,
     trainingScore,
@@ -727,6 +832,35 @@ export function scoreCardForBuild(
     goldTradeoff: eventEval.goldTradeoff,
     goldSummary,
     matchedHints,
-    score: Math.round(trainingScore + synergyScore + eventAdj),
+    debuffHints,
+    matchedHintDetails: matchedHints.map((h) => ({
+      skillName: h.skillName,
+      role: h.role,
+      isGold: Boolean(h.isGold || h.isEventGold),
+      isDebuff: Boolean(h.isDebuff || h.role === 'Tática / Debuff'),
+      isPartialDistance: Boolean(h.isPartialDistance),
+      groupId: h.groupId || null,
+    })),
+    aptitudeBonus,
+    score: totalScore,
+    buildScore: totalScore,
+    explanation: {
+      breakdown: {
+        training: trainingScore,
+        synergy: synergyScore,
+        goldExpected,
+        recovery: skillsByRole['Recuperação'] || 0,
+        debuff: skillsByRole['Tática / Debuff'] || 0,
+        events: eventAdj,
+        aptitude: aptitudeBonus,
+        skillsByRole,
+      },
+      topSwaps: [],
+    },
   };
+
+  if (fullKey && memoCache.scoreCard) {
+    memoCache.scoreCard.set(fullKey, result);
+  }
+  return result;
 }

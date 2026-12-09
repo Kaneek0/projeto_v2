@@ -12,6 +12,7 @@ import {
   UMA_MOE_WHITE_SKILL_FACTORS,
   buildAllWhiteSparkCatalog,
 } from '../UmaMoeParentHelper';
+import { lookupSkillMeta } from './classify';
 import { getSparkRequirement } from './recommend';
 
 export function computeBlueSparkPlan({ uma, distance, style, recommendedDeck, cardById }) {

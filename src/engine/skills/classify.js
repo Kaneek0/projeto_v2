@@ -1,21 +1,29 @@
 import { GOLD_SKILLS, SKILL_OVERRIDES } from '../../data/skillTables';
+import { evaluateSkillValue, getNeighborDistanceMatch } from './skillValue';
 
 let evolvedSkillsByName = {};
 let evolvedByUmaRawId = {};
 let skillMetaById = {};
 let skillMetaByName = {};
 let skillMetaLoadPromise = null;
+let skillMetaVersion = 0;
+
+export function getSkillMetaVersion() {
+  return skillMetaVersion;
+}
 
 export function setEvolvedSkillsData(data) {
   if (!data) return;
   evolvedSkillsByName = data.byEvolvedName || {};
   evolvedByUmaRawId = data.byUmaRawId || {};
+  skillMetaVersion += 1;
 }
 
 export function setSkillMetaData(data) {
   if (!data) return;
   skillMetaById = data.byId || {};
   skillMetaByName = data.byName || {};
+  skillMetaVersion += 1;
 }
 
 export function loadSkillMetaData() {
@@ -193,6 +201,7 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
       evoUmas: evolvedInfo?.umaNames || [],
       basePower: override.basePower + (isGold ? 6 : 0) + (isEvolved ? 8 : 0),
       reason: override.reason,
+      isOverride: true,
       effects: skillMeta?.effects || null,
       duration: skillMeta?.duration ?? null,
       condition: skillMeta?.condition || null,
@@ -338,15 +347,36 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
 
 export function evaluateSkillFit(
   skillName,
-  { distance, style, surface = 'Turf', isGoldHint = false, isEvolvedHint = false, goalMode = 'career' }
+  {
+    distance = 'Mile',
+    style = 'PaceChaser',
+    surface = 'Turf',
+    isGoldHint = false,
+    isEvolvedHint = false,
+    goalMode = 'career',
+    targetStamina = null,
+    opponentContext = null,
+    goldSkillStatus = 'none',
+    duplicateCount = 0,
+    strictDistance = false,
+    allowPartialDistance = true,
+  } = {}
 ) {
   if (!skillName || isNonSkillStatHint(skillName)) return null;
 
   const meta = classifySkill(skillName, isGoldHint, isEvolvedHint);
 
+  let distanceMatch = { exact: true, partial: false, neighborDistance: null, weight: 1.0 };
   if (meta.distances && !meta.distances.includes(distance)) {
-    return null;
+    if (strictDistance || !allowPartialDistance) {
+      return null;
+    }
+    distanceMatch = getNeighborDistanceMatch(meta.distances, distance);
+    if (!distanceMatch.partial) {
+      return null;
+    }
   }
+
   if (meta.styles && !meta.styles.includes(style)) {
     return null;
   }
@@ -354,50 +384,24 @@ export function evaluateSkillFit(
     return null;
   }
 
-  let score = meta.basePower;
-
-  // Distance + Role weighting
-  if (meta.role === 'Recuperação') {
-    if (distance === 'Sprint') return null; // Sprint doesn't need recovery skills
-    if (distance === 'Mile') score -= 24; // Low priority in Mile
-    if (distance === 'Medium') score += meta.isGold ? 6 : 2;
-    if (distance === 'Long') score += meta.isGold ? 10 : 8;
-  }
-
-  if (meta.role === 'Largada / Posição') {
-    if (style === 'FrontRunner') {
-      score += meta.isGold || skillName === 'Groundwork' ? 6 : 3;
-    } else if (style === 'EndRunner' && skillName === 'Focus') {
-      score -= 18;
-    }
-  }
-
-  if (meta.role === 'Passiva (Verde)') {
-    if (style === 'FrontRunner') score += 4; // Counts toward Groundwork
-  }
-
-  // Goal Mode weighting (Modo Carreira vs Team Trials)
-  if (goalMode === 'team_trials') {
-    if (meta.isGold) score += 8;
-    if (meta.isEvolved) score += 4;
-    if (meta.role === 'Largada / Posição') score += 6;
-    if (meta.role === 'Passiva (Verde)') {
-      score -= style === 'FrontRunner' ? 10 : 18;
-    }
-    if (meta.role === 'Tática / Debuff') score -= 12;
-  } else {
-    if (meta.role === 'Recuperação' && (distance === 'Medium' || distance === 'Long')) {
-      score += 3; // Career race safety margin
-    }
-  }
-
-  // Bonus for direct match with target distance or style
-  if (meta.distances && meta.distances.includes(distance)) score += 3;
-  if (meta.styles && meta.styles.includes(style)) score += 4;
+  const valuation = evaluateSkillValue(meta, {
+    distance,
+    style,
+    goalMode,
+    targetStamina,
+    opponentContext,
+    goldSkillStatus,
+    duplicateCount,
+    partialWeight: distanceMatch.weight,
+  });
 
   return {
     ...meta,
-    fitScore: Math.min(meta.isEvolved ? 128 : 120, Math.round(score)),
+    fitScore: valuation.fitScore,
+    isPartialDistance: distanceMatch.partial,
+    matchedNeighborDistance: distanceMatch.neighborDistance,
+    partialCompatibilityWeight: distanceMatch.weight,
+    valueBreakdown: valuation,
   };
 }
 

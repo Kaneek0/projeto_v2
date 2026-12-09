@@ -172,13 +172,13 @@ export default function ArenaSelectedGuide({
           >
             <div className="space-y-0.5">
               <div className="font-bold text-ink">
-                Comparação Rápida com a Build Meta ({selectedArenaSlot.divisionLabel})
+                Comparação Rápida com {selectedArenaSlot.metaComparison.sourceLabel || 'Referência ideal do app'} ({selectedArenaSlot.divisionLabel})
               </div>
               <div className="text-2xs text-ink-secondary">
-                Seu Deck ({selectedArenaSlot.deckScore} pts) vs Deck Meta MLB (
+                Seu Deck ({selectedArenaSlot.deckScore} pts) vs {selectedArenaSlot.metaComparison.sourceLabel || 'Referência ideal do app'} MLB (
                 {selectedArenaSlot.metaComparison.metaDeckScore} pts) ·{' '}
-                {selectedArenaSlot.metaComparison.matchedMetaCardsCount}/6 cartas do meta presentes
-                · Uma Meta referência:{' '}
+                {selectedArenaSlot.metaComparison.matchedMetaCardsCount}/6 cartas de referência presentes
+                · Uma referência:{' '}
                 <span className="text-gold-text font-bold">
                   {selectedArenaSlot.metaComparison.metaAceName}
                 </span>
@@ -187,7 +187,7 @@ export default function ArenaSelectedGuide({
             {selectedArenaSlot.metaComparison.missingMetaSkills.length > 0 && (
               <div className="flex flex-wrap items-center gap-1">
                 <span className="text-2xs text-ink-secondary font-bold mr-1">
-                  Skills Meta faltando:
+                  Skills de referência faltando:
                 </span>
                 {selectedArenaSlot.metaComparison.missingMetaSkills.slice(0, 3).map((ms) => (
                   <span
@@ -200,6 +200,107 @@ export default function ArenaSelectedGuide({
               </div>
             )}
           </Panel>
+        )}
+
+        {(selectedArenaSlot.portfolio || selectedArenaSlot.explanation) && (
+          <SectionDrawer
+            variant="inline"
+            defaultOpen={false}
+            title="Por que essa escalação & Cobertura de Papéis"
+            subtitle="Decomposição da pontuação na divisão e alternativas da reserva"
+            summary={
+              selectedArenaSlot.explanation?.breakdown?.totalScore
+                ? `${selectedArenaSlot.explanation.breakdown.totalScore.toLocaleString()} pts`
+                : null
+            }
+            accentClass="text-sky"
+          >
+            <div className="space-y-3 text-2xs">
+              {selectedArenaSlot.portfolio && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-bold uppercase text-ink-muted mr-1">Papéis do Deck:</span>
+                  {(selectedArenaSlot.portfolio.covered || []).map((r) => (
+                    <span
+                      key={`arena-cov-${r}`}
+                      className="px-2 py-0.5 rounded-chip bg-turf-bg text-turf border border-turf font-bold"
+                    >
+                      ✓ {r}
+                    </span>
+                  ))}
+                  {(selectedArenaSlot.portfolio.missing || []).map((r) => (
+                    <span
+                      key={`arena-miss-${r}`}
+                      className="px-2 py-0.5 rounded-chip bg-sakura-bg text-sakura border border-sakura font-bold"
+                    >
+                      Falta: {r}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {selectedArenaSlot.explanation?.breakdown && (
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  <Panel variant="subpanel" className="p-2">
+                    <div className="text-ink-muted font-bold">Aptidão</div>
+                    <div className="font-black text-ink tabular-nums">
+                      {selectedArenaSlot.explanation.breakdown.suitability}
+                    </div>
+                  </Panel>
+                  <Panel variant="subpanel" className="p-2">
+                    <div className="text-ink-muted font-bold">Contrib. Deck</div>
+                    <div className="font-black text-turf tabular-nums">
+                      {selectedArenaSlot.explanation.breakdown.deckContrib}
+                    </div>
+                  </Panel>
+                  <Panel variant="subpanel" className="p-2">
+                    <div className="text-ink-muted font-bold">Bônus Gold</div>
+                    <div className="font-black text-gold-text tabular-nums">
+                      {selectedArenaSlot.explanation.breakdown.goldBonus}
+                    </div>
+                  </Panel>
+                  <Panel variant="subpanel" className="p-2">
+                    <div className="text-ink-muted font-bold">Fator Estilo</div>
+                    <div className="font-black text-sky tabular-nums">
+                      ×{selectedArenaSlot.explanation.breakdown.styleFactor ?? 1}
+                    </div>
+                  </Panel>
+                  <Panel variant="subpanel" className="p-2">
+                    <div className="text-ink-muted font-bold">Cobertura</div>
+                    <div className="font-black text-ink tabular-nums">
+                      {selectedArenaSlot.explanation.breakdown.portfolioNet >= 0
+                        ? `+${selectedArenaSlot.explanation.breakdown.portfolioNet}`
+                        : selectedArenaSlot.explanation.breakdown.portfolioNet}
+                    </div>
+                  </Panel>
+                </div>
+              )}
+
+              {selectedArenaSlot.explanation?.topSwaps?.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="font-extrabold uppercase text-ink-muted">
+                    Top 3 Alternativas da Reserva para esta Vaga
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                    {selectedArenaSlot.explanation.topSwaps.slice(0, 3).map((sw) => (
+                      <Panel key={sw.umaId} variant="subpanel" className="p-2.5 space-y-0.5">
+                        <div className="flex items-center justify-between gap-1 font-bold">
+                          <span className="text-ink truncate">{sw.umaName}</span>
+                          <span
+                            className={`font-mono font-black tabular-nums ${
+                              sw.deltaPoints >= 0 ? 'text-turf' : 'text-sakura'
+                            }`}
+                          >
+                            {sw.deltaPoints >= 0 ? `+${sw.deltaPoints}` : sw.deltaPoints} pts
+                          </span>
+                        </div>
+                        <div className="text-ink-secondary">{sw.reason}</div>
+                      </Panel>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </SectionDrawer>
         )}
 
         {/* O QUE FAZER */}
@@ -318,18 +419,29 @@ export default function ArenaSelectedGuide({
                   {item.reason && (
                     <div className="text-2xs text-ink-secondary leading-snug">{item.reason}</div>
                   )}
-                  {item.matchedHints && item.matchedHints.length > 0 && (
-                    <div className="flex flex-wrap gap-1 pt-1 border-t border-line">
-                      {item.matchedHints.slice(0, 3).map((h) => (
-                        <span
-                          key={h}
-                          className="text-2xs px-1.5 py-0.5 rounded-chip bg-surface text-ink-secondary border border-line font-semibold"
-                        >
-                          {h}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  {(() => {
+                    const details =
+                      item.matchedHintDetails && item.matchedHintDetails.length > 0
+                        ? item.matchedHintDetails
+                        : (item.matchedHints || []).map((h) => ({ skillName: h, isDebuff: false }));
+                    return details.length > 0 ? (
+                      <div className="flex flex-wrap gap-1 pt-1 border-t border-line">
+                        {details.slice(0, 3).map((d) => (
+                          <span
+                            key={d.skillName}
+                            className={`text-2xs px-1.5 py-0.5 rounded-chip border font-semibold inline-flex items-center gap-1 ${
+                              d.isDebuff
+                                ? 'bg-sakura-bg text-sakura border-sakura'
+                                : 'bg-surface text-ink-secondary border-line'
+                            }`}
+                          >
+                            <span>{d.skillName}</span>
+                            {d.isDebuff && <span className="font-black">[Debuff]</span>}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null;
+                  })()}
                 </div>
               );
             })}

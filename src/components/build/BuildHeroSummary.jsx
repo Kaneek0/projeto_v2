@@ -12,8 +12,13 @@ export default function BuildHeroSummary({
   activeDeck,
   activeScenario,
   activeHarmony,
+  displayedPortfolio,
   vStyle,
 }) {
+  const portfolio = displayedPortfolio || activeHarmony?.portfolio || activeDeck?.portfolio || null;
+  const staminaMarginPct =
+    portfolio?.staminaMargin != null ? Math.round(portfolio.staminaMargin.marginRatio * 100) : null;
+
   return (
     <Panel scenarioId={buildParams.scenarioId} accent="scenario" className="p-3 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -149,6 +154,53 @@ export default function BuildHeroSummary({
                 <span className="text-gold-text">Ausente neste deck</span>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {portfolio && (
+        <div
+          data-testid="deck-portfolio-summary"
+          className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-2 text-2xs"
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-bold uppercase text-ink-muted mr-1">Papéis no Deck:</span>
+            {(portfolio.covered || []).map((role) => (
+              <span
+                key={`cov-${role}`}
+                className="px-2 py-0.5 rounded-chip bg-turf-bg text-turf border border-turf font-bold"
+              >
+                ✓ {role}
+              </span>
+            ))}
+            {(portfolio.missing || []).map((role) => (
+              <span
+                key={`miss-${role}`}
+                className="px-2 py-0.5 rounded-chip bg-sakura-bg text-sakura border border-sakura font-bold"
+              >
+                Falta: {role}
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 font-mono font-bold tabular-nums">
+            {staminaMarginPct !== null && (
+              <span
+                className={
+                  staminaMarginPct < 0
+                    ? 'text-sakura'
+                    : staminaMarginPct < 8
+                      ? 'text-gold-text'
+                      : 'text-turf'
+                }
+              >
+                Margem STA: {staminaMarginPct >= 0 ? `+${staminaMarginPct}%` : `${staminaMarginPct}%`}
+              </span>
+            )}
+            {portfolio.duplicates?.length > 0 && (
+              <span className="text-gold-text">
+                {portfolio.duplicates.length} sobreposição(ões)
+              </span>
+            )}
           </div>
         </div>
       )}

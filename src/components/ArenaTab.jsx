@@ -46,6 +46,7 @@ export default function ArenaTab({
   setArenaMetaDivKey,
   arenaStyleOverrides,
   arenaTeam,
+  isArenaOptimizing = false,
   arenaDetailRef,
   handleSetArenaUmaStyle,
   handleApplyAllArenaStyles,
@@ -125,9 +126,11 @@ export default function ArenaTab({
             variant="primary"
             size="sm"
             onClick={runArenaOptimization}
+            disabled={isArenaOptimizing}
             className="flex items-center gap-2"
           >
-            <Zap className="w-4 h-4 fill-current" /> Otimizar Time
+            <Zap className="w-4 h-4 fill-current" />{' '}
+            {isArenaOptimizing ? 'Otimizando...' : 'Otimizar Time'}
           </Button>
 
           <Panel accent="gold" className="px-4 py-1.5 text-right">
@@ -141,13 +144,32 @@ export default function ArenaTab({
         </div>
       </div>
 
-      {/* COMPARATIVO COM O META ATUAL */}
+      {isArenaOptimizing && !arenaTeam && (
+        <Panel
+          role="status"
+          aria-live="polite"
+          accent="turf"
+          className="p-5 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-extrabold text-ink">
+              Otimizando escalação do Team Trials...
+            </span>
+            <span className="text-xs font-mono font-semibold text-ink-muted">
+              Calculando 15 vagas em segundo plano
+            </span>
+          </div>
+          <div className="h-16 w-full rounded-control tracen-track-skeleton border border-line" />
+        </Panel>
+      )}
+
+      {/* COMPARATIVO COM REFERÊNCIA / META */}
       {metaBenchmark && (
         <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-3 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="text-xs font-extrabold tracen-scenario-link uppercase tracking-wide">
-                Comparativo com o Meta Atual do Team Trials (
+                Comparativo com {metaBenchmark.sourceLabel || 'Referência ideal do app'} do Team Trials (
                 {repo.getScenario(arenaScenarioId)?.name})
               </div>
               <div className="text-base font-extrabold text-ink">
@@ -165,14 +187,16 @@ export default function ArenaTab({
               <div className="text-ink-muted font-bold">vs</div>
               <div>
                 <span className="text-2xs text-ink-muted font-bold uppercase block">
-                  Meta Class 6 (MLB)
+                  {metaBenchmark.sourceMode === 'explicit_meta'
+                    ? 'Meta Class 6 (MLB)'
+                    : 'Referência ideal do app (MLB)'}
                 </span>
                 <span className="text-base font-black font-mono text-gold-text tabular-nums">
                   {metaBenchmark.metaTotalScore.toLocaleString()} pts
                 </span>
               </div>
               <div className="px-3.5 py-1.5 rounded-control bg-subsurface border border-sakura/40">
-                <span className="text-2xs text-ink-secondary font-bold block">Força vs Meta</span>
+                <span className="text-2xs text-ink-secondary font-bold block">Força vs Ref.</span>
                 <span className="text-lg font-black font-mono text-sakura tabular-nums">
                   {metaBenchmark.overallMetaPercent}%
                 </span>
@@ -183,7 +207,7 @@ export default function ArenaTab({
           <ProgressTrack
             value={metaBenchmark.overallMetaPercent}
             max={100}
-            label="Força do time vs Meta Class 6"
+            label={`Força do time vs ${metaBenchmark.sourceLabel || 'Referência ideal do app'}`}
             valueText={`${metaBenchmark.overallMetaPercent}%`}
           />
         </Panel>

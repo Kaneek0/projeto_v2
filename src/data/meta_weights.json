@@ -5,6 +5,32 @@
     "Medium": { "Speed": 1.0, "Stamina": 0.7, "Power": 0.7, "Guts": 0.5, "Wisdom": 0.6 },
     "Long": { "Speed": 0.9, "Stamina": 1.0, "Power": 0.6, "Guts": 0.5, "Wisdom": 0.6 }
   },
+  "statPriorityByDistanceAndStyle": {
+    "Sprint": {
+      "FrontRunner": { "Speed": 1.0, "Stamina": 0.22, "Power": 0.76, "Guts": 0.6, "Wisdom": 0.76 },
+      "PaceChaser": { "Speed": 1.0, "Stamina": 0.25, "Power": 0.8, "Guts": 0.6, "Wisdom": 0.7 },
+      "LateBloomer": { "Speed": 1.0, "Stamina": 0.2, "Power": 0.84, "Guts": 0.6, "Wisdom": 0.68 },
+      "EndRunner": { "Speed": 1.0, "Stamina": 0.2, "Power": 0.86, "Guts": 0.62, "Wisdom": 0.66 }
+    },
+    "Mile": {
+      "FrontRunner": { "Speed": 1.0, "Stamina": 0.4, "Power": 0.75, "Guts": 0.6, "Wisdom": 0.76 },
+      "PaceChaser": { "Speed": 1.0, "Stamina": 0.44, "Power": 0.8, "Guts": 0.6, "Wisdom": 0.7 },
+      "LateBloomer": { "Speed": 1.0, "Stamina": 0.38, "Power": 0.84, "Guts": 0.6, "Wisdom": 0.68 },
+      "EndRunner": { "Speed": 1.0, "Stamina": 0.38, "Power": 0.86, "Guts": 0.62, "Wisdom": 0.66 }
+    },
+    "Medium": {
+      "FrontRunner": { "Speed": 1.0, "Stamina": 0.7, "Power": 0.68, "Guts": 0.5, "Wisdom": 0.68 },
+      "PaceChaser": { "Speed": 1.0, "Stamina": 0.76, "Power": 0.7, "Guts": 0.5, "Wisdom": 0.6 },
+      "LateBloomer": { "Speed": 1.0, "Stamina": 0.68, "Power": 0.75, "Guts": 0.52, "Wisdom": 0.6 },
+      "EndRunner": { "Speed": 1.0, "Stamina": 0.66, "Power": 0.78, "Guts": 0.54, "Wisdom": 0.58 }
+    },
+    "Long": {
+      "FrontRunner": { "Speed": 0.9, "Stamina": 1.0, "Power": 0.58, "Guts": 0.5, "Wisdom": 0.66 },
+      "PaceChaser": { "Speed": 0.9, "Stamina": 1.06, "Power": 0.6, "Guts": 0.52, "Wisdom": 0.6 },
+      "LateBloomer": { "Speed": 0.92, "Stamina": 0.98, "Power": 0.65, "Guts": 0.52, "Wisdom": 0.58 },
+      "EndRunner": { "Speed": 0.94, "Stamina": 0.96, "Power": 0.68, "Guts": 0.54, "Wisdom": 0.58 }
+    }
+  },
   "cardWeightMultipliers": {
     "friendshipBonus": 1.35,
     "specialtyRate": 0.85,
@@ -28,6 +54,50 @@
     "teamTrialsRace": 1.2,
     "mntFan": 1.55,
     "teamTrialsSkillPoint": 1.45
+  },
+  "scenarioMultipliersByScenario": {
+    "scenario_grandmasters": {
+      "hintMultFactor": 1.0,
+      "raceMultFactor": 1.0,
+      "fanMultFactor": 1.0,
+      "spMultFactor": 1.05
+    },
+    "scenario_grand_live": {
+      "hintMultFactor": 1.02,
+      "raceMultFactor": 0.96,
+      "fanMultFactor": 1.0,
+      "spMultFactor": 1.12
+    },
+    "scenario_mnt": {
+      "hintMultFactor": 1.0,
+      "raceMultFactor": 1.9,
+      "fanMultFactor": 1.55,
+      "spMultFactor": 1.0
+    },
+    "scenario_unity_cup": {
+      "hintMultFactor": 1.05,
+      "raceMultFactor": 0.98,
+      "fanMultFactor": 1.0,
+      "spMultFactor": 1.02
+    },
+    "scenario_ura": {
+      "hintMultFactor": 1.0,
+      "raceMultFactor": 1.0,
+      "fanMultFactor": 1.05,
+      "spMultFactor": 1.0
+    }
+  },
+  "goalModeMultipliers": {
+    "career": {
+      "hintMultFactor": 1.0,
+      "raceMultFactor": 1.0,
+      "spMultFactor": 1.0
+    },
+    "team_trials": {
+      "hintMultFactor": 1.3,
+      "raceMultFactor": 1.2,
+      "spMultFactor": 1.45
+    }
   },
   "cardAlignment": {
     "friendOrGroupWeight": 0.72,
@@ -55,11 +125,259 @@
   "umaSuitability": {
     "distanceWeight": 0.58,
     "surfaceWeight": 0.42,
+    "styleWeight": 0.24,
     "starUnlockBonus": 2.5,
     "potentialLevelBonus": 1.8,
+    "aptitudeHintMatchBonus": 8.0,
     "maxScore": 100
+  },
+  "skillValue": {
+    "roleBaselines": {
+      "Velocidade": 70,
+      "Aceleração": 72,
+      "Recuperação": 74,
+      "Largada / Posição": 72,
+      "Passiva (Verde)": 64,
+      "Tática / Debuff": 56
+    },
+    "effectScaleByType": {
+      "27": { "whiteRef": 1500, "goldRef": 3500, "uniqueRef": 4500, "whiteBase": 72, "goldBase": 90, "uniqueBase": 98 },
+      "31": { "whiteRef": 2000, "goldRef": 4000, "uniqueRef": 4000, "whiteBase": 74, "goldBase": 92, "uniqueBase": 98 },
+      "21": { "whiteRef": 1500, "goldRef": 3500, "uniqueRef": 4500, "whiteBase": 74, "goldBase": 91, "uniqueBase": 98 },
+      "9": { "whiteRef": 150, "midRef": 350, "goldRef": 550, "evolvedRef": 750, "whiteBase": 72, "midBase": 80, "goldBase": 92, "evolvedBase": 98 },
+      "8": { "whiteRef": 50000, "goldRef": 100000, "whiteBase": 68, "goldBase": 82 },
+      "10": { "whiteRef": 900, "goldRef": 400, "whiteBase": 74, "goldBase": 88 },
+      "28": { "whiteRef": 2500, "goldRef": 3500, "whiteBase": 70, "goldBase": 84 },
+      "passiveStat": { "singleRef": 40, "doubleRef": 60, "goldRef": 80, "singleBase": 66, "doubleBase": 74, "goldBase": 82 }
+    },
+    "duration": {
+      "referenceSecondsByDistance": {
+        "Sprint": 2.4,
+        "Mile": 2.6,
+        "Medium": 2.8,
+        "Long": 3.0
+      },
+      "minFactor": 0.85,
+      "maxFactor": 1.22,
+      "slopeWeight": 0.3
+    },
+    "phaseMultipliersByRole": {
+      "Velocidade": { "opening": 0.9, "middle": 1.04, "late": 1.08, "any": 1.0, "passive": 0.92 },
+      "Aceleração": { "opening": 0.94, "middle": 0.88, "late": 1.1, "any": 0.98, "passive": 0.9 },
+      "Recuperação": { "opening": 0.88, "middle": 1.06, "late": 0.9, "any": 1.0, "passive": 0.9 },
+      "Largada / Posição": { "opening": 1.1, "middle": 0.96, "late": 0.88, "any": 0.98, "passive": 0.92 },
+      "Passiva (Verde)": { "opening": 1.0, "middle": 1.0, "late": 1.0, "any": 1.0, "passive": 1.0 },
+      "Tática / Debuff": { "opening": 0.95, "middle": 1.04, "late": 1.06, "any": 1.0, "passive": 0.9 }
+    },
+    "activationProbability": {
+      "baseByPosition": {
+        "unconditional": 0.96,
+        "front": 0.84,
+        "overtake": 0.82,
+        "back": 0.78,
+        "blocked": 0.62
+      },
+      "trackShapeFactor": {
+        "none": 1.0,
+        "corner": 0.96,
+        "straight": 0.96,
+        "slope": 0.88
+      },
+      "blendFloor": 0.72,
+      "blendSpan": 0.28
+    },
+    "distanceScaleByRole": {
+      "Sprint": { "Velocidade": 1.01, "Aceleração": 1.04, "Largada / Posição": 1.02, "Passiva (Verde)": 1.0 },
+      "Mile": { "Velocidade": 1.02, "Aceleração": 1.03, "Largada / Posição": 1.0, "Passiva (Verde)": 1.0 },
+      "Medium": { "Velocidade": 1.03, "Aceleração": 1.0, "Largada / Posição": 0.99, "Passiva (Verde)": 1.0 },
+      "Long": { "Velocidade": 1.02, "Aceleração": 0.98, "Largada / Posição": 0.97, "Passiva (Verde)": 0.98 }
+    },
+    "styleBonuses": {
+      "frontRunnerPositionBonus": 5,
+      "frontRunnerGreenGroundworkBonus": 4,
+      "endRunnerFocusPenalty": -14,
+      "directDistanceMatchBonus": 3,
+      "directStyleMatchBonus": 4
+    },
+    "goalMode": {
+      "team_trials": {
+        "goldBonus": 8,
+        "evolvedBonus": 4,
+        "positioningBonus": 5,
+        "greenPenaltyFront": -10,
+        "greenPenaltyOther": -18,
+        "debuffAdjustment": -6
+      },
+      "career": {
+        "recoveryEnduranceBonus": 3
+      }
+    },
+    "neighborDistanceCompatibility": {
+      "enabled": true,
+      "weight": 0.32,
+      "maxFitScore": 58,
+      "synergyDiscount": 0.45
+    },
+    "synergyContribution": {
+      "tier92": 22,
+      "tier82": 15,
+      "tier72": 9,
+      "tier58": 4,
+      "debuffTier65": 9,
+      "debuffBase": 5,
+      "goldTier96": 38,
+      "goldTier88": 30,
+      "goldTier78": 22,
+      "goldBase": 14,
+      "maxSynergyScore": 185,
+      "maxMatchedHints": 6
+    },
+    "minFitScore": 18,
+    "maxFitScore": 120,
+    "maxEvolvedFitScore": 128
+  },
+  "goldEvents": {
+    "eventProbabilities": {
+      "guaranteed": 1.0,
+      "rng_skill": 0.68,
+      "rng_chain_and_skill": 0.54,
+      "none": 1.0
+    },
+    "guaranteedMultiplier": 1.0,
+    "duplicateGroupDecay": [1.0, 0.45, 0.2, 0.1]
+  },
+  "staminaModel": {
+    "styleCoefficients": {
+      "FrontRunner": 0.95,
+      "PaceChaser": 0.89,
+      "LateBloomer": 1.0,
+      "EndRunner": 0.995
+    },
+    "representativeDistanceMeters": {
+      "Sprint": 1200,
+      "Mile": 1600,
+      "Medium": 2200,
+      "Long": 3000
+    },
+    "requiredHpFactorByDistance": {
+      "Sprint": 1.14,
+      "Mile": 1.18,
+      "Medium": 1.19,
+      "Long": 1.17
+    },
+    "careerSafetyBuffer": 1.04,
+    "teamTrialsSafetyBuffer": 1.0,
+    "defaultTargetStaminaByDistance": {
+      "Sprint": 600,
+      "Mile": 630,
+      "Medium": 860,
+      "Long": 1000
+    },
+    "marginThresholds": {
+      "deficit": 0.0,
+      "tight": 0.06,
+      "comfortable": 0.14
+    },
+    "recoveryMultiplierByMargin": {
+      "severeDeficit": 1.24,
+      "mildDeficit": 1.14,
+      "tight": 1.03,
+      "comfortable": 0.68,
+      "surplus": 0.34
+    }
+  },
+  "debuffModel": {
+    "neutralMultiplier": 0.9,
+    "goalModeMultiplier": {
+      "career": 0.95,
+      "team_trials": 0.84
+    },
+    "distanceMultiplier": {
+      "Sprint": 0.78,
+      "Mile": 0.92,
+      "Medium": 1.06,
+      "Long": 1.12
+    },
+    "opponentStyleAffinityBonus": 0.25,
+    "opponentDistanceMismatchFactor": 0.65,
+    "opponentStyleMismatchFactor": 0.7,
+    "defaultHintWeight": 0.72
+  },
+  "deckPortfolio": {
+    "requiredRoles": ["Velocidade", "Aceleração", "Recuperação", "Largada / Posição", "Tática / Debuff"],
+    "recoveryMarginThreshold": 0.06,
+    "coverageBonuses": {
+      "Velocidade": 16,
+      "Aceleração": 20,
+      "Recuperação": 26,
+      "Largada / Posição": 20,
+      "Tática / Debuff": 10
+    },
+    "missingPenalties": {
+      "Velocidade": -18,
+      "Aceleração": -22,
+      "Recuperação": -34,
+      "Largada / Posição": -24,
+      "Tática / Debuff": -8
+    },
+    "duplicatePenaltyPerExtra": -16,
+    "duplicateWhiteMultiplier": 0.125
   },
   "deckStrategy": {
     "prioritizeSkillsSynergyWeight": 1.7
+  },
+  "deckSearch": {
+    "topNPerType": 8,
+    "beamWidth": 14,
+    "maxRatioFlexDelta": 1,
+    "maxSupportCards": 1,
+    "synergyDeckWeight": 0.9,
+    "umaSuitabilityWeight": 0.25,
+    "strategyProfiles": {
+      "meta_primary": {
+        "trainingWeight": 1.0,
+        "synergyWeight": 0.9,
+        "coverageWeight": 0.85,
+        "suitabilityWeight": 0.25,
+        "ratioAdherenceBonus": 24
+      },
+      "skill_synergy": {
+        "trainingWeight": 0.88,
+        "synergyWeight": 1.45,
+        "coverageWeight": 1.0,
+        "suitabilityWeight": 0.25,
+        "ratioAdherenceBonus": 6
+      },
+      "alt_balance": {
+        "trainingWeight": 1.04,
+        "synergyWeight": 0.88,
+        "coverageWeight": 1.05,
+        "suitabilityWeight": 0.25,
+        "ratioAdherenceBonus": 4
+      }
+    }
+  },
+  "teamTrials": {
+    "suitabilityScoreWeight": 115,
+    "deckScoreWeight": 1.4,
+    "goldSkillScoreBonus": 350,
+    "styleScoreWeightByRank": {
+      "S": 1.03,
+      "A": 1.0,
+      "B": 0.94,
+      "C": 0.87,
+      "D": 0.78,
+      "E": 0.72,
+      "F": 0.65,
+      "G": 0.6
+    },
+    "styleDiversityMultipliers": [1.0, 0.93, 0.85],
+    "tierViolationPenalty": 4500,
+    "metaComparisonMinSuitability": 40,
+    "deckSearchOverrides": {
+      "topNPerType": 5,
+      "beamWidth": 5,
+      "maxRatioFlexDelta": 0
+    }
   }
 }

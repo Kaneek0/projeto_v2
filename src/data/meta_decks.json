@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "source": "",
+  "description": "Schema explícito para decks de referência do meta externo por cenário/distância/estilo/goalMode. Quando entries estiver vazio, o motor usa fallback honesto rotulado como 'Referência ideal do app'.",
+  "entries": []
+}

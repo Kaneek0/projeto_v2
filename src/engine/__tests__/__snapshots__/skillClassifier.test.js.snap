@@ -4,15 +4,30 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
 [
   {
     "classified": {
-      "basePower": 104,
+      "basePower": 90,
       "baseSkillName": null,
+      "condition": {
+        "phase": "any",
+        "position": null,
+        "raw": "all_corner_random==1",
+        "trackShape": "corner",
+      },
+      "cost": 180,
       "distances": null,
+      "duration": 2.4,
+      "effects": [
+        {
+          "type": 27,
+          "value": 3500,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20033",
       "isEvolved": false,
       "isGold": true,
-      "reason": "Velocidade em curva de altíssima eficiência em qualquer distância e estratégia.",
+      "reason": "Skill de velocidade compatível com a build.",
       "role": "Velocidade",
       "skillName": "Professor of Curvature",
       "styles": null,
@@ -28,15 +43,31 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 104,
       "baseSkillName": null,
+      "condition": {
+        "phase": "middle",
+        "position": null,
+        "raw": "phase==1&corner!=0",
+        "trackShape": "corner",
+      },
+      "cost": 170,
       "distances": [
         "Medium",
         "Long",
       ],
+      "duration": null,
+      "effects": [
+        {
+          "type": 9,
+          "value": 550,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20035",
       "isEvolved": false,
       "isGold": true,
+      "isOverride": true,
       "reason": "Melhor recuperação Gold do jogo; essencial para garantir fôlego em Medium e Long.",
       "role": "Recuperação",
       "skillName": "Swinging Maestro",
@@ -53,12 +84,28 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 95,
       "baseSkillName": null,
+      "condition": {
+        "phase": "opening",
+        "position": null,
+        "raw": "activate_count_start>=3",
+        "trackShape": null,
+      },
+      "cost": 100,
       "distances": null,
+      "duration": 3,
+      "effects": [
+        {
+          "type": 31,
+          "value": 2000,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20160",
       "isEvolved": false,
       "isGold": false,
+      "isOverride": true,
       "reason": "Skill-chave obrigatória para Front Runners tomarem a ponta logo na largada.",
       "role": "Largada / Posição",
       "skillName": "Groundwork",
@@ -77,12 +124,28 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 98,
       "baseSkillName": null,
+      "condition": {
+        "phase": "opening",
+        "position": null,
+        "raw": "always==1",
+        "trackShape": null,
+      },
+      "cost": 140,
       "distances": null,
+      "duration": null,
+      "effects": [
+        {
+          "type": 10,
+          "value": 4000,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20043",
       "isEvolved": false,
       "isGold": true,
+      "isOverride": true,
       "reason": "Reduz risco de largada atrasada e ativa Groundwork com consistência.",
       "role": "Largada / Posição",
       "skillName": "Concentration",
@@ -100,18 +163,30 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 105,
+      "basePower": 92,
       "baseSkillName": null,
-      "distances": [
-        "Medium",
-        "Long",
+      "condition": {
+        "phase": "late",
+        "position": null,
+        "raw": "running_style==4&is_lastspurt==1&corner==0",
+        "trackShape": "straight",
+      },
+      "cost": 180,
+      "distances": null,
+      "duration": 0.9,
+      "effects": [
+        {
+          "type": 31,
+          "value": 4000,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20064",
       "isEvolved": false,
       "isGold": true,
-      "reason": "Versão Gold de Straightaway Spurt; define vitórias de End Closer.",
+      "reason": "Impulsiona a aceleração na transição para o sprint final.",
       "role": "Aceleração",
       "skillName": "Encroaching Shadow",
       "styles": [
@@ -131,12 +206,32 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 102,
       "baseSkillName": null,
+      "condition": {
+        "phase": "late",
+        "position": null,
+        "raw": "infront_near_lane_time>=1&is_lastspurt==1&hp_per>=1",
+        "trackShape": null,
+      },
+      "cost": 150,
       "distances": null,
+      "duration": 3,
+      "effects": [
+        {
+          "type": 31,
+          "value": 4000,
+        },
+        {
+          "type": 28,
+          "value": 250,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20049",
       "isEvolved": false,
       "isGold": true,
+      "isOverride": true,
       "reason": "Aceleração explosiva na entrada da reta final ao alcançar o pelotão.",
       "role": "Aceleração",
       "skillName": "No Stopping Me!",
@@ -155,22 +250,35 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 102,
+      "basePower": 92,
       "baseSkillName": null,
+      "condition": {
+        "phase": "late",
+        "position": "back",
+        "raw": "distance_type==2&phase_random==2&order_rate>50",
+        "trackShape": null,
+      },
+      "cost": 160,
       "distances": [
         "Mile",
+      ],
+      "duration": 3,
+      "effects": [
+        {
+          "type": 31,
+          "value": 4000,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20070",
       "isEvolved": false,
       "isGold": true,
-      "reason": "Aceleração Gold explosiva para Late Surgers em corridas Mile.",
+      "reason": "Impulsiona a aceleração na transição para o sprint final.",
       "role": "Aceleração",
       "skillName": "Furious Feat",
-      "styles": [
-        "LateBloomer",
-      ],
+      "styles": null,
       "surface": null,
     },
     "distance": [
@@ -183,23 +291,35 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 98,
+      "basePower": 90,
       "baseSkillName": null,
+      "condition": {
+        "phase": "middle",
+        "position": "front",
+        "raw": "distance_type==3&phase_random==1&order_rate<=50",
+        "trackShape": null,
+      },
+      "cost": 160,
       "distances": [
         "Medium",
+      ],
+      "duration": 2.4,
+      "effects": [
+        {
+          "type": 27,
+          "value": 3500,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20072",
       "isEvolved": false,
       "isGold": true,
-      "reason": "Versão Gold de Up-Tempo; excelente no meio de corridas Medium.",
+      "reason": "Skill de velocidade compatível com a build.",
       "role": "Velocidade",
       "skillName": "Killer Tunes",
-      "styles": [
-        "FrontRunner",
-        "PaceChaser",
-      ],
+      "styles": null,
       "surface": null,
     },
     "distance": [
@@ -212,17 +332,32 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 100,
+      "basePower": 92,
       "baseSkillName": null,
+      "condition": {
+        "phase": "middle",
+        "position": null,
+        "raw": "distance_type==4&phase_random==1",
+        "trackShape": null,
+      },
+      "cost": 160,
       "distances": [
         "Long",
+      ],
+      "duration": null,
+      "effects": [
+        {
+          "type": 9,
+          "value": 550,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20074",
       "isEvolved": false,
       "isGold": true,
-      "reason": "Recuperação Gold exclusiva de corridas Long para fechar o requisito de Stamina.",
+      "reason": "Ajuda a estabilizar o consumo de Stamina até a reta final.",
       "role": "Recuperação",
       "skillName": "Cooldown",
       "styles": null,
@@ -238,17 +373,32 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 99,
+      "basePower": 92,
       "baseSkillName": null,
+      "condition": {
+        "phase": "late",
+        "position": null,
+        "raw": "distance_type==1&phase_random==2",
+        "trackShape": null,
+      },
+      "cost": 160,
       "distances": [
         "Sprint",
+      ],
+      "duration": 3,
+      "effects": [
+        {
+          "type": 31,
+          "value": 4000,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20065",
       "isEvolved": false,
       "isGold": true,
-      "reason": "Aceleração Gold para Sprint.",
+      "reason": "Impulsiona a aceleração na transição para o sprint final.",
       "role": "Aceleração",
       "skillName": "Turbo Sprint",
       "styles": null,
@@ -264,15 +414,30 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 87,
+      "basePower": 93,
       "baseSkillName": null,
+      "condition": {
+        "phase": "any",
+        "position": null,
+        "raw": "running_style==1&all_corner_random==1",
+        "trackShape": "corner",
+      },
+      "cost": 130,
       "distances": null,
+      "duration": 3,
+      "effects": [
+        {
+          "type": 27,
+          "value": 1500,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20125",
       "isEvolved": false,
       "isGold": false,
-      "reason": "Velocidade em curva de baixo custo para Front Runners.",
+      "reason": "Skill de velocidade compatível com a build.",
       "role": "Velocidade",
       "skillName": "Front Runner Corners ○",
       "styles": [
@@ -290,15 +455,30 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 85,
+      "basePower": 93,
       "baseSkillName": null,
+      "condition": {
+        "phase": "any",
+        "position": null,
+        "raw": "running_style==2&straight_random==1",
+        "trackShape": "straight",
+      },
+      "cost": 130,
       "distances": null,
+      "duration": 3,
+      "effects": [
+        {
+          "type": 27,
+          "value": 1500,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20131",
       "isEvolved": false,
       "isGold": false,
-      "reason": "Velocidade em reta eficiente para Pace Chasers.",
+      "reason": "Skill de velocidade compatível com a build.",
       "role": "Velocidade",
       "skillName": "Pace Chaser Straightaways ○",
       "styles": [
@@ -316,15 +496,34 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 75,
+      "basePower": 65,
       "baseSkillName": null,
+      "condition": {
+        "phase": "passive",
+        "position": null,
+        "raw": "running_style==3",
+        "trackShape": null,
+      },
+      "cost": 110,
       "distances": null,
+      "duration": -1,
+      "effects": [
+        {
+          "type": 5,
+          "value": 400000,
+        },
+        {
+          "type": 8,
+          "value": 50000,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20154",
       "isEvolved": false,
       "isGold": false,
-      "reason": "Melhora Wit efetivo para ativar skills de Late Surger.",
+      "reason": "Passiva barata para complementar atributos de pista e ativar Groundwork.",
       "role": "Passiva (Verde)",
       "skillName": "Late Surger Savvy ○",
       "styles": [
@@ -342,15 +541,30 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 87,
+      "basePower": 93,
       "baseSkillName": null,
+      "condition": {
+        "phase": "any",
+        "position": null,
+        "raw": "running_style==4&all_corner_random==1",
+        "trackShape": "corner",
+      },
+      "cost": 130,
       "distances": null,
+      "duration": 3,
+      "effects": [
+        {
+          "type": 27,
+          "value": 1500,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20146",
       "isEvolved": false,
       "isGold": false,
-      "reason": "Velocidade em curva de excelente custo para End Closers.",
+      "reason": "Skill de velocidade compatível com a build.",
       "role": "Velocidade",
       "skillName": "End Closer Corners ○",
       "styles": [
@@ -370,10 +584,25 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 65,
       "baseSkillName": null,
+      "condition": {
+        "phase": "passive",
+        "position": null,
+        "raw": "rotation==1",
+        "trackShape": null,
+      },
+      "cost": 90,
       "distances": null,
+      "duration": -1,
+      "effects": [
+        {
+          "type": 1,
+          "value": 400000,
+        },
+      ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20001",
       "isEvolved": false,
       "isGold": false,
       "reason": "Passiva barata para complementar atributos de pista e ativar Groundwork.",
@@ -392,12 +621,28 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 68,
       "baseSkillName": null,
+      "condition": {
+        "phase": "middle",
+        "position": "blocked",
+        "raw": "distance_type==3&phase==1&blocked_front_continuetime>=1",
+        "trackShape": null,
+      },
+      "cost": 160,
       "distances": [
         "Medium",
+      ],
+      "duration": null,
+      "effects": [
+        {
+          "target": 9,
+          "type": 9,
+          "value": -300,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20116",
       "isEvolved": false,
       "isGold": true,
       "reason": "Skill tática situacional para reduzir o ritmo de adversárias.",
@@ -418,12 +663,32 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 48,
       "baseSkillName": null,
+      "condition": {
+        "phase": "middle",
+        "position": "back",
+        "raw": "distance_type==4&phase_random==1&order>=5",
+        "trackShape": null,
+      },
+      "cost": 160,
       "distances": [
         "Long",
+      ],
+      "duration": null,
+      "effects": [
+        {
+          "target": 9,
+          "type": 9,
+          "value": -50,
+        },
+        {
+          "type": 9,
+          "value": 150,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20122",
       "isEvolved": false,
       "isGold": false,
       "reason": "Skill tática situacional para reduzir o ritmo de adversárias.",
@@ -444,10 +709,15 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 68,
       "baseSkillName": null,
+      "condition": null,
+      "cost": null,
       "distances": null,
+      "duration": null,
+      "effects": null,
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": null,
       "isEvolved": false,
       "isGold": false,
       "reason": "Skill de velocidade compatível com a build.",
@@ -466,10 +736,15 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
     "classified": {
       "basePower": 65,
       "baseSkillName": null,
+      "condition": null,
+      "cost": null,
       "distances": null,
+      "duration": null,
+      "effects": null,
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": null,
       "isEvolved": false,
       "isGold": false,
       "reason": "Passiva barata para complementar atributos de pista e ativar Groundwork.",
@@ -486,17 +761,32 @@ exports[`SkillRecommender classificadores por nome (caracterização) > classifi
   },
   {
     "classified": {
-      "basePower": 87,
+      "basePower": 93,
       "baseSkillName": null,
+      "condition": {
+        "phase": "any",
+        "position": null,
+        "raw": "distance_type==1&straight_random==1",
+        "trackShape": "straight",
+      },
+      "cost": 100,
       "distances": [
         "Sprint",
+      ],
+      "duration": 3,
+      "effects": [
+        {
+          "type": 27,
+          "value": 1500,
+        },
       ],
       "evoConditions": null,
       "evoDesc": null,
       "evoUmas": [],
+      "groupId": "20096",
       "isEvolved": false,
       "isGold": false,
-      "reason": "Velocidade em reta dedicada a provas Sprint.",
+      "reason": "Skill de velocidade compatível com a build.",
       "role": "Velocidade",
       "skillName": "Sprint Straightaways ○",
       "styles": null,

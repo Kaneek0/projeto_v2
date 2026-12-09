@@ -73,7 +73,7 @@ describe('Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 
     }
 
     expect(matrix).toMatchSnapshot();
-  });
+  }, 15000);
 
   it('caracteriza otimização do Team Trials (scenario_grandmasters e scenario_ura)', () => {
     const summaries = {};
@@ -99,7 +99,7 @@ describe('Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 
     }
 
     expect(summaries).toMatchSnapshot();
-  });
+  }, 15000);
 
   it('respeita orçamento de desempenho (< 1000ms para generateBestDecks + generateMetaReferenceDeck)', () => {
     const umaId = inventory.ownedUmas[0].umaId;

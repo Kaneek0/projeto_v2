@@ -20,6 +20,7 @@ import { useRepository } from '../hooks/useRepository';
 import { useTheme } from '../hooks/useTheme';
 import { useArenaOverrides } from '../hooks/useArenaOverrides';
 import { useInventory } from '../hooks/useInventory';
+import { useTeamTrialsOptimizer } from '../hooks/useTeamTrialsOptimizer';
 
 import {
   InventoryTabIcon,
@@ -333,29 +334,33 @@ export default function AppUI() {
     ui.activeTab === 'arena' || (ui.activeTab === 'compare' && ui.compare.mode === 'priority');
   const needsUpgradeGuide = ui.activeTab === 'compare' && ui.compare.mode === 'priority';
 
-  const arenaTeam = useMemo(() => {
-    if (!needsArenaData) return null;
-    return engine.optimizeTeamTrials(
-      {
-        ownedUmas: inventory.ownedUmas,
-        ownedCards: inventory.ownedCards,
-        ownedParents: inventory.ownedParents,
-      },
-      ui.arena.scenarioId,
-      arenaStyleOverrides
-    );
-  }, [
-    needsArenaData,
-    engine,
-    inventory.ownedUmas,
-    inventory.ownedCards,
-    inventory.ownedParents,
-    ui.arena.scenarioId,
-    arenaStyleOverrides,
-  ]);
+  const handleArenaOptimized = useCallback(
+    (result) => {
+      const score = result?.totalTeamScore || 0;
+      setStatusBanner({
+        type: 'success',
+        text: `Time do Team Trials otimizado: ${score.toLocaleString()} pts estimados com suas ${inventory.ownedUmas.length} cavalinhas e ${inventory.ownedCards.length} cartas.`,
+      });
+    },
+    [inventory.ownedUmas.length, inventory.ownedCards.length]
+  );
+
+  const { arenaTeam, isArenaOptimizing, optimizeNow: runArenaOptimization } =
+    useTeamTrialsOptimizer({
+      enabled: needsArenaData,
+      isRepoReady,
+      repo,
+      engine,
+      ownedUmas: inventory.ownedUmas,
+      ownedCards: inventory.ownedCards,
+      ownedParents: inventory.ownedParents,
+      scenarioId: ui.arena.scenarioId,
+      styleOverrides: arenaStyleOverrides,
+      onOptimized: handleArenaOptimized,
+    });
 
   const upgradeGuide = useMemo(() => {
-    if (!needsUpgradeGuide) return null;
+    if (!needsUpgradeGuide || !arenaTeam) return null;
     return engine.generateUpgradeGuide(
       { ownedUmas: inventory.ownedUmas, ownedCards: inventory.ownedCards },
       arenaTeam,
@@ -369,14 +374,6 @@ export default function AppUI() {
     arenaTeam,
     ui.arena.scenarioId,
   ]);
-
-  const runArenaOptimization = () => {
-    const score = arenaTeam?.totalTeamScore || 0;
-    setStatusBanner({
-      type: 'success',
-      text: `Time do Team Trials otimizado: ${score.toLocaleString()} pts estimados com suas ${inventory.ownedUmas.length} cavalinhas e ${inventory.ownedCards.length} cartas.`,
-    });
-  };
 
   const handleSelectBuildUma = (umaId, sourceModeOverride = null) => {
     const master = repo.getUma(umaId);
@@ -708,6 +705,7 @@ export default function AppUI() {
             setArenaMetaDivKey={setArenaField('metaDivKey')}
             arenaStyleOverrides={arenaStyleOverrides}
             arenaTeam={arenaTeam}
+            isArenaOptimizing={isArenaOptimizing}
             arenaDetailRef={arenaDetailRef}
             handleSetArenaUmaStyle={handleSetArenaUmaStyle}
             handleApplyAllArenaStyles={(style) =>

@@ -37,3 +37,12 @@ export {
 } from './skills/parents';
 
 export { buildTeamTrialsUmaGuide } from './skills/teamTrialsGuide';
+
+export {
+  computeEffectBaseScore,
+  evaluateSkillValue,
+  getDuplicateDecayFactor,
+  getGoldEventExpectedMultiplier,
+  getNeighborDistanceMatch,
+  staminaMargin,
+} from './skills/skillValue';

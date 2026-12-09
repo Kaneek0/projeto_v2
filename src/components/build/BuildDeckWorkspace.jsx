@@ -28,6 +28,7 @@ export default function BuildDeckWorkspace({
   displayedTotalTraining,
   displayedTotalSynergy,
   displayedDeckScore,
+  displayedPortfolio,
   hasSlotOverrides,
   activeDeckCardIdSet,
   expandedSwapSlot,
@@ -36,6 +37,7 @@ export default function BuildDeckWorkspace({
   handleResetSlotCard,
   handleResetAllSlots,
   metaReferenceDeck,
+  metaComparison,
 }) {
   const swapTitleRef = useRef(null);
   const swapTriggerRefs = useRef({});
@@ -155,19 +157,20 @@ export default function BuildDeckWorkspace({
             <span className="font-bold uppercase tracking-wide">
               Opções de Deck ({decks.length})
             </span>
-            <span title="Fórmula do score do deck: soma de Treino + Sinergia de Skills × 0,9">
+            <span title="Fórmula do score do deck: soma de Treino + Sinergia de Skills × 0,9 + Cobertura de papéis">
               {activeBuildBundle?.rankingRule ||
-                'Ordenado pelo Score Total (Treino + Sinergia ×0,9)'}
+                'Ordenado pelo Score Total (Treino + Sinergia ×0,9 + Cobertura)'}
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
             {decks.map((deckOpt, idx) => {
               const isSelected = idx === selectedDeckIndex;
+              const optCoverage = deckOpt.portfolio?.netAdjustment || 0;
               return (
                 <button
                   key={deckOpt.id || deckOpt.title}
                   type="button"
-                  title={`Score Total ${deckOpt.deckScore} = Treino ${deckOpt.trainingScore || 0} + Sinergia ${deckOpt.skillSynergyScore || 0} × 0,9`}
+                  title={`Score Total ${deckOpt.deckScore} = Treino ${deckOpt.trainingScore || 0} + Sinergia ${deckOpt.skillSynergyScore || 0} × 0,9 + Cobertura ${optCoverage}`}
                   onClick={() => {
                     setSelectedDeckIndex(idx);
                     setExpandedSwapSlot(null);
@@ -203,7 +206,8 @@ export default function BuildDeckWorkspace({
                   </div>
                   <div className="text-2xs font-semibold text-ink-muted tabular-nums">
                     Treino {deckOpt.trainingScore || 0} · Sinergia{' '}
-                    {deckOpt.skillSynergyScore || 0}
+                    {deckOpt.skillSynergyScore || 0} · Cob.{' '}
+                    {optCoverage >= 0 ? `+${optCoverage}` : optCoverage}
                   </div>
                 </button>
               );
@@ -217,7 +221,10 @@ export default function BuildDeckWorkspace({
             <span className="font-bold text-turf font-mono tabular-nums break-words min-w-0">
               {activeDeck.ratioSummary} · {displayedDeckScore} pts (Treino{' '}
               {Math.round(displayedTotalTraining)} + Sinergia{' '}
-              {Math.round(displayedTotalSynergy)}×0,9)
+              {Math.round(displayedTotalSynergy)}×0,9{' '}
+              {(displayedPortfolio?.netAdjustment || 0) >= 0
+                ? `+ ${displayedPortfolio?.netAdjustment || 0}`
+                : `− ${Math.abs(displayedPortfolio?.netAdjustment || 0)}`})
             </span>
           </Panel>
         </div>
@@ -475,13 +482,27 @@ export default function BuildDeckWorkspace({
 
                 {/* HINTS COMPATÍVEIS */}
                 {(() => {
-                  const extraHints = (item.matchedHints || []).filter(
-                    (h) => h !== item.goldSummary?.bestCompatibleGold?.skillName
-                  );
-                  return extraHints.length > 0 ? (
-                    <div className="text-2xs text-ink-secondary line-clamp-2 break-words">
-                      <span className="font-bold text-ink-muted">Hints: </span>
-                      {extraHints.slice(0, 3).join(' · ')}
+                  const goldName = item.goldSummary?.bestCompatibleGold?.skillName;
+                  const hintDetails =
+                    item.matchedHintDetails && item.matchedHintDetails.length > 0
+                      ? item.matchedHintDetails.filter((d) => d.skillName !== goldName)
+                      : (item.matchedHints || [])
+                          .filter((h) => h !== goldName)
+                          .map((h) => ({ skillName: h, isDebuff: false }));
+                  return hintDetails.length > 0 ? (
+                    <div className="text-2xs text-ink-secondary line-clamp-2 break-words flex flex-wrap items-center gap-1">
+                      <span className="font-bold text-ink-muted">Hints:</span>
+                      {hintDetails.slice(0, 3).map((d, hIdx) => (
+                        <span key={`${d.skillName}-${hIdx}`} className="inline-flex items-center gap-1">
+                          {hIdx > 0 && <span aria-hidden="true">·</span>}
+                          <span>{d.skillName}</span>
+                          {d.isDebuff && (
+                            <span className="px-1 py-0.5 rounded-chip bg-sakura-bg text-sakura border border-sakura font-black">
+                              Debuff
+                            </span>
+                          )}
+                        </span>
+                      ))}
                     </div>
                   ) : null;
                 })()}
@@ -646,14 +667,197 @@ export default function BuildDeckWorkspace({
         })}
       </div>
 
+      {/* EXPLICAÇÃO DO DECK & TOP 3 TROCAS */}
+      {activeDeck.explanation && (
+        <SectionDrawer
+          variant="inline"
+          defaultOpen={false}
+          title="Por que este Deck & Top 3 Trocas"
+          subtitle="Decomposição transparente do score do deck e maiores ganhos de troca"
+          summary={`${displayedDeckScore} pts · ${(activeDeck.explanation.topSwaps || []).length} troca(s)`}
+          accentClass="text-sky"
+        >
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-2xs">
+              <Panel variant="subpanel" className="p-2.5">
+                <div className="text-ink-muted font-bold">Treino</div>
+                <div className="font-black text-ink tabular-nums">
+                  {Math.round(displayedTotalTraining)}
+                </div>
+              </Panel>
+              <Panel variant="subpanel" className="p-2.5">
+                <div className="text-ink-muted font-bold">Sinergia (×0,9)</div>
+                <div className="font-black text-turf tabular-nums">
+                  {Math.round(displayedTotalSynergy * 0.9)}
+                </div>
+              </Panel>
+              <Panel variant="subpanel" className="p-2.5">
+                <div className="text-ink-muted font-bold">Cobertura</div>
+                <div className="font-black text-turf tabular-nums">
+                  +{displayedPortfolio?.coverageScore ?? activeDeck.explanation.breakdown.coverage}
+                </div>
+              </Panel>
+              <Panel variant="subpanel" className="p-2.5">
+                <div className="text-ink-muted font-bold">Lacunas / Duplic.</div>
+                <div className="font-black text-sakura tabular-nums">
+                  {(displayedPortfolio?.missingPenalty ?? activeDeck.explanation.breakdown.missingPenalty) +
+                    (displayedPortfolio?.duplicatePenalty ?? activeDeck.explanation.breakdown.duplicatePenalty)}
+                </div>
+              </Panel>
+              <Panel variant="subpanel" className="p-2.5">
+                <div className="text-ink-muted font-bold">Aptidão Uma</div>
+                <div className="font-black text-sky tabular-nums">
+                  {activeDeck.explanation.breakdown.aptitude}
+                </div>
+              </Panel>
+              <Panel variant="subpanel" className="p-2.5">
+                <div className="text-ink-muted font-bold">Recovery / Debuff</div>
+                <div className="font-black text-gold-text tabular-nums">
+                  {displayedPortfolio?.roleCounts?.['Recuperação'] ?? activeDeck.explanation.breakdown.recovery} /{' '}
+                  {displayedPortfolio?.roleCounts?.['Tática / Debuff'] ?? activeDeck.explanation.breakdown.debuff}
+                </div>
+              </Panel>
+            </div>
+
+            {activeDeck.explanation.topSwaps?.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="text-2xs font-extrabold uppercase text-ink-muted">
+                  Top 3 Trocas que Mais Alteram o Score do Deck
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                  {activeDeck.explanation.topSwaps.slice(0, 3).map((sw, swIdx) => (
+                    <Panel key={`${sw.slotIndex}-${sw.candidateCardId}-${swIdx}`} variant="subpanel" className="p-2.5 space-y-1 text-2xs">
+                      <div className="flex items-center justify-between gap-1 font-bold">
+                        <span className="text-ink-muted">Baia {sw.slotIndex}</span>
+                        <span
+                          className={`font-mono font-black tabular-nums ${
+                            sw.deltaPoints >= 0 ? 'text-turf' : 'text-sakura'
+                          }`}
+                        >
+                          {sw.deltaPoints >= 0 ? `+${sw.deltaPoints}` : sw.deltaPoints} pts
+                        </span>
+                      </div>
+                      <div className="font-extrabold text-ink truncate">
+                        {sw.currentCardName} → {sw.candidateCardName}
+                      </div>
+                      <div className="text-ink-secondary leading-snug">{sw.reason}</div>
+                    </Panel>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </SectionDrawer>
+      )}
+
+      {/* LACUNAS VS META */}
+      {metaComparison && (() => {
+        const distancePts = Math.max(
+          0,
+          (metaComparison.referenceDeckScore || 0) - (metaComparison.userDeckScore || 0)
+        );
+        const isExplicitAbove =
+          metaComparison.sourceMode === 'explicit_meta' && metaComparison.scoreDelta > 0;
+        const deltaSummaryText = isExplicitAbove
+          ? `+${metaComparison.scoreDelta} pts acima da ref. · ${metaComparison.metaPercent}% da ref.`
+          : distancePts === 0 && (metaComparison.missingKeyCards?.length || 0) === 0
+            ? `0 pts da ref. · ${metaComparison.metaPercent}% da ref.`
+            : `-${distancePts} pts da ref. · ${metaComparison.metaPercent}% da ref.`;
+        return (
+        <SectionDrawer
+          variant="inline"
+          defaultOpen={false}
+          title={`Lacunas vs meta (${metaComparison.sourceLabel})`}
+          subtitle={metaComparison.summaryText}
+          summary={deltaSummaryText}
+          accentClass="text-sakura"
+        >
+          <div className="space-y-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-subsurface border border-line rounded-control px-3 py-2">
+              <span className="font-bold text-ink">
+                Fonte: <span className="text-gold-text">{metaComparison.sourceLabel}</span> ·{' '}
+                {metaComparison.sourceMeta?.title}
+              </span>
+              <span className="font-mono font-bold tabular-nums text-ink-secondary">
+                Seu Deck {metaComparison.userDeckScore} vs {metaComparison.referenceDeckScore} pts (
+                {isExplicitAbove
+                  ? `+${metaComparison.scoreDelta} pts acima da ref.`
+                  : `-${distancePts} pts até a ref. · ${metaComparison.metaPercent}% da ref.`}
+                )
+              </span>
+            </div>
+
+            {metaComparison.missingKeyCards?.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="text-2xs font-extrabold uppercase text-ink-muted">
+                  Cartas-chave ausentes &amp; alternativas no inventário
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {metaComparison.missingKeyCards.map((mc) => (
+                    <Panel key={mc.cardId} variant="subpanel" className="p-2.5 space-y-1 text-2xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-extrabold text-ink truncate">{mc.name}</span>
+                        <span className="px-1.5 py-0.5 rounded-chip bg-gold-bg text-gold-text border border-gold-solid font-bold shrink-0">
+                          {formatStatLabel(mc.cardType)}
+                        </span>
+                      </div>
+                      <div className="text-ink-secondary">{mc.suggestionText}</div>
+                    </Panel>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(metaComparison.missingRoles?.length > 0 ||
+              metaComparison.missingKeySkills?.length > 0) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-2xs">
+                {metaComparison.missingRoles?.length > 0 && (
+                  <div className="bg-sakura-bg border border-sakura rounded-control p-2.5 space-y-1">
+                    <div className="font-extrabold text-sakura uppercase">Papéis em falta</div>
+                    <div className="flex flex-wrap gap-1">
+                      {metaComparison.missingRoles.map((r) => (
+                        <span
+                          key={r}
+                          className="px-2 py-0.5 rounded-chip bg-surface border border-sakura text-sakura font-bold"
+                        >
+                          {r}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {metaComparison.missingKeySkills?.length > 0 && (
+                  <div className="bg-gold-bg border border-gold-solid rounded-control p-2.5 space-y-1">
+                    <div className="font-extrabold text-gold-text uppercase">
+                      Skills de referência ausentes
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {metaComparison.missingKeySkills.slice(0, 6).map((sk) => (
+                        <span
+                          key={sk.skillName}
+                          className="px-2 py-0.5 rounded-chip bg-surface border border-gold-solid text-gold-text font-bold"
+                        >
+                          {sk.skillName}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </SectionDrawer>
+        );
+      })()}
+
       {/* BANDEJA: MELHOR DECK COM BASE NO META (6 SLOTS MLB) */}
       {metaReferenceDeck && (
         <SectionDrawer
           variant="inline"
           defaultOpen={false}
           icon={<Trophy className="w-4 h-4 text-gold-text" />}
-          title="Melhor Deck com Base no Meta (6 Slots MLB)"
-          subtitle="Referência ideal do Meta Global no MLB com carta Link do cenário"
+          title={`Melhor Deck (${metaComparison?.sourceLabel || metaReferenceDeck.sourceLabel || 'Referência ideal do app'} · 6 Slots MLB)`}
+          subtitle={`${metaComparison?.sourceLabel || metaReferenceDeck.sourceLabel || 'Referência ideal do app'} no MLB com carta Link do cenário`}
           summary={`${metaReferenceDeck.ratioSummary} · ${metaReferenceDeck.deckScore} pts · ${metaReferenceDeck.ownedCount}/6 no inventário`}
           accentClass="text-gold-text"
         >
@@ -663,7 +867,9 @@ export default function BuildDeckWorkspace({
               className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-black text-gold-text">META MLB</span>
+                <span className="font-black text-gold-text">
+                  {(metaComparison?.sourceLabel || metaReferenceDeck.sourceLabel || 'REFERÊNCIA IDEAL DO APP').toUpperCase()}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span className="font-bold text-ink">{metaReferenceDeck.title}</span>
                 <span className="text-ink-secondary">({metaReferenceDeck.ratioSummary})</span>
@@ -672,13 +878,11 @@ export default function BuildDeckWorkspace({
                 <span className="text-gold-text">Meta: {metaReferenceDeck.deckScore} pts</span>
                 <span className="text-turf">
                   Seu Deck: {displayedDeckScore} pts (
-                  {metaReferenceDeck.deckScore > 0
-                    ? Math.min(
-                        100,
-                        Math.round((displayedDeckScore / metaReferenceDeck.deckScore) * 100)
-                      )
-                    : 100}
-                  %)
+                  {metaComparison?.metaPercent ??
+                    (metaReferenceDeck.deckScore > 0
+                      ? Math.round((displayedDeckScore / metaReferenceDeck.deckScore) * 100)
+                      : 100)}
+                  % da ref.)
                 </span>
               </div>
             </Panel>

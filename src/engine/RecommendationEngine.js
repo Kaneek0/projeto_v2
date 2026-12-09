@@ -14,15 +14,20 @@ import {
   generateBestDecks,
   generateMetaReferenceDeck,
 } from './deckBuilder';
+import { analyzeDeckPortfolio } from './deckPortfolio';
+import { compareToMeta } from './metaCompare';
 import {
   buildArenaGuideSlotForUma,
   buildTeamTrialsMetaBenchmark,
   optimizeTeamTrials,
 } from './teamTrials';
-import { calculateUmaSuitability } from './umaSuitability';
+import {
+  calculateUmaSuitability,
+  calculateUmaSuitabilityBreakdown,
+} from './umaSuitability';
 import { generateUpgradeGuide } from './upgradeGuide';
 
-export { cardConflictsWithUsedChars };
+export { cardConflictsWithUsedChars, analyzeDeckPortfolio, compareToMeta };
 
 export class RecommendationEngine {
   constructor(repo) {
@@ -61,6 +66,14 @@ export class RecommendationEngine {
     return analyzeDeckHarmony.call(this, params);
   }
 
+  analyzeDeckPortfolio(params) {
+    return analyzeDeckPortfolio(params);
+  }
+
+  compareToMeta(deck, explicitMetaOrContext = null, options = {}) {
+    return compareToMeta.call(this, deck, explicitMetaOrContext, options);
+  }
+
   generateBestDecks(...args) {
     return generateBestDecks.call(this, ...args);
   }
@@ -73,8 +86,18 @@ export class RecommendationEngine {
     return generateMetaReferenceDeck.call(this, ...args);
   }
 
-  calculateUmaSuitability(umaInstance, surface, distance) {
-    return calculateUmaSuitability.call(this, umaInstance, surface, distance);
+  calculateUmaSuitability(umaInstance, surface, distance, styleOrOptions = null) {
+    return calculateUmaSuitability.call(this, umaInstance, surface, distance, styleOrOptions);
+  }
+
+  calculateUmaSuitabilityBreakdown(umaInstance, surface, distance, styleOrOptions = null) {
+    return calculateUmaSuitabilityBreakdown.call(
+      this,
+      umaInstance,
+      surface,
+      distance,
+      styleOrOptions
+    );
   }
 
   optimizeTeamTrials(inventory, scenarioId = 'scenario_grandmasters', styleOverrides = {}) {

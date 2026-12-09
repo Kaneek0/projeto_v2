@@ -9,6 +9,8 @@ import BuildDeckWorkspace from './build/BuildDeckWorkspace';
 import BuildSkillsWorkspace from './build/BuildSkillsWorkspace';
 import BuildUmaWorkspace from './build/BuildUmaWorkspace';
 
+const EMPTY_SLOTS = {};
+
 const VERDICT_STYLES = {
   excellent: {
     box: 'bg-turf-bg border-turf',
@@ -235,7 +237,8 @@ export default function BuildTab({
             buildParams.style,
             buildParams.surface,
             buildParams.goalMode || 'career',
-            ownedCards
+            ownedCards,
+            { umaInstance: effectiveInstance }
           )
         : null,
     [
@@ -248,35 +251,40 @@ export default function BuildTab({
       buildParams.surface,
       buildParams.goalMode,
       ownedCards,
+      effectiveInstance,
     ]
   );
 
   const deckContextKey = `${activeUmaId || ''}|${buildParams.scenarioId}|${buildParams.surface}|${buildParams.distance}|${buildParams.style}|${buildParams.goalMode || 'career'}|${selectedDeckIndex}`;
   const [slotOverrideState, setSlotOverrideState] = useState({ key: '', slots: {} });
   const activeSlotOverrides =
-    slotOverrideState.key === deckContextKey ? slotOverrideState.slots : {};
+    slotOverrideState.key === deckContextKey ? slotOverrideState.slots : EMPTY_SLOTS;
   const hasSlotOverrides = Object.keys(activeSlotOverrides).length > 0;
 
-  const displayedDeck = activeDeck
-    ? (activeDeck.recommendedDeck || []).map((origItem, idx) => {
-        const overrideAlt = activeSlotOverrides[idx];
-        const baseItem = overrideAlt
-          ? {
-              ...origItem,
-              ...overrideAlt,
-              isRental: origItem.isRental,
-              isSwapped: true,
-              originalCardId: origItem.cardId,
-              originalTrainingScore: origItem.trainingScore,
-              alternatives: origItem.alternatives || [],
-            }
-          : origItem;
-        return {
-          ...baseItem,
-          sourceIndex: idx,
-        };
-      })
-    : [];
+  const displayedDeck = useMemo(
+    () =>
+      activeDeck
+        ? (activeDeck.recommendedDeck || []).map((origItem, idx) => {
+            const overrideAlt = activeSlotOverrides[idx];
+            const baseItem = overrideAlt
+              ? {
+                  ...origItem,
+                  ...overrideAlt,
+                  isRental: origItem.isRental,
+                  isSwapped: true,
+                  originalCardId: origItem.cardId,
+                  originalTrainingScore: origItem.trainingScore,
+                  alternatives: origItem.alternatives || [],
+                }
+              : origItem;
+            return {
+              ...baseItem,
+              sourceIndex: idx,
+            };
+          })
+        : [],
+    [activeDeck, activeSlotOverrides]
+  );
 
   const ownedDisplayedCards = displayedDeck.filter((c) => !c.isRental);
   const rentalDisplayedCard = displayedDeck.find((c) => c.isRental) || null;
@@ -292,29 +300,50 @@ export default function BuildTab({
       : { isEmpty: true, isRental: true, bayNumber: 6 },
   ];
 
+  const activeHarmony = useMemo(
+    () =>
+      hasSlotOverrides && targetMaster && activeScenario
+        ? engine.analyzeDeckHarmony({
+            uma: targetMaster,
+            umaInstance: effectiveInstance,
+            scenario: activeScenario,
+            deckCards: displayedDeck.map((c) => ({
+              ...c,
+              master: repo.getSupportCard(c.cardId),
+            })),
+            distance: buildParams.distance,
+            style: buildParams.style,
+            surface: buildParams.surface,
+            goalMode: buildParams.goalMode || 'career',
+          })
+        : activeDeck?.harmonySummary || null,
+    [
+      hasSlotOverrides,
+      targetMaster,
+      activeScenario,
+      engine,
+      effectiveInstance,
+      displayedDeck,
+      repo,
+      buildParams.distance,
+      buildParams.style,
+      buildParams.surface,
+      buildParams.goalMode,
+      activeDeck,
+    ]
+  );
+
+  const displayedPortfolio = activeHarmony?.portfolio || activeDeck?.portfolio || null;
   const displayedTotalTraining = displayedDeck.reduce((acc, c) => acc + (c.trainingScore || 0), 0);
   const displayedTotalSynergy = displayedDeck.reduce((acc, c) => acc + (c.synergyScore || 0), 0);
   const displayedDeckScore = hasSlotOverrides
-    ? Math.round(displayedTotalTraining + displayedTotalSynergy * 0.9)
+    ? Math.round(
+        displayedTotalTraining +
+          displayedTotalSynergy * 0.9 +
+          (displayedPortfolio?.netAdjustment || 0)
+      )
     : activeDeck?.deckScore || 0;
   const activeDeckCardIdSet = new Set(displayedDeck.map((c) => c.cardId));
-
-  const activeHarmony =
-    hasSlotOverrides && targetMaster && activeScenario
-      ? engine.analyzeDeckHarmony({
-          uma: targetMaster,
-          umaInstance: effectiveInstance,
-          scenario: activeScenario,
-          deckCards: displayedDeck.map((c) => ({
-            ...c,
-            master: repo.getSupportCard(c.cardId),
-          })),
-          distance: buildParams.distance,
-          style: buildParams.style,
-          surface: buildParams.surface,
-          goalMode: buildParams.goalMode || 'career',
-        })
-      : activeDeck?.harmonySummary || null;
 
   const handleSwapSlotCard = (slotIndex, altCard) => {
     const targetSlot = activeDeck?.recommendedDeck?.[slotIndex];
@@ -343,21 +372,35 @@ export default function BuildTab({
 
   const vStyle = activeAnalysis ? VERDICT_STYLES[activeAnalysis.verdict.level] : VERDICT_STYLES.good;
 
-  const allSkills =
-    hasSlotOverrides && targetMaster
-      ? recommendSkillsForBuild({
-          uma: targetMaster,
-          umaInstance: effectiveInstance,
-          deckCards: displayedDeck.map((c) => ({
-            ...c,
-            master: repo.getSupportCard(c.cardId),
-          })),
-          distance: buildParams.distance,
-          style: buildParams.style,
-          surface: buildParams.surface,
-          goalMode: buildParams.goalMode || 'career',
-        }).prioritySkills
-      : activeDeck?.prioritySkills || [];
+  const allSkills = useMemo(
+    () =>
+      hasSlotOverrides && targetMaster
+        ? recommendSkillsForBuild({
+            uma: targetMaster,
+            umaInstance: effectiveInstance,
+            deckCards: displayedDeck.map((c) => ({
+              ...c,
+              master: repo.getSupportCard(c.cardId),
+            })),
+            distance: buildParams.distance,
+            style: buildParams.style,
+            surface: buildParams.surface,
+            goalMode: buildParams.goalMode || 'career',
+          }).prioritySkills
+        : activeDeck?.prioritySkills || [],
+    [
+      hasSlotOverrides,
+      targetMaster,
+      effectiveInstance,
+      displayedDeck,
+      repo,
+      buildParams.distance,
+      buildParams.style,
+      buildParams.surface,
+      buildParams.goalMode,
+      activeDeck,
+    ]
+  );
   const filteredSkills =
     skillRoleFilter === 'ALL'
       ? allSkills
@@ -369,7 +412,48 @@ export default function BuildTab({
     'Recuperação',
     'Largada / Posição',
     'Passiva (Verde)',
+    'Tática / Debuff',
   ].filter((role) => role === 'ALL' || allSkills.some((sk) => sk.role === role));
+
+  const metaComparison = useMemo(() => {
+    if (!activeDeck) return null;
+    const deckToCompare = hasSlotOverrides
+      ? {
+          ...activeDeck,
+          deckScore: displayedDeckScore,
+          recommendedDeck: displayedDeck,
+          portfolio: displayedPortfolio,
+          prioritySkills: allSkills,
+        }
+      : activeDeck;
+    return engine.compareToMeta(deckToCompare, metaReferenceDeck, {
+      umaId: activeUmaId,
+      umaInstance: effectiveInstance,
+      scenarioId: buildParams.scenarioId,
+      distance: buildParams.distance,
+      style: buildParams.style,
+      surface: buildParams.surface,
+      goalMode: buildParams.goalMode || 'career',
+      ownedCards,
+    });
+  }, [
+    activeDeck,
+    hasSlotOverrides,
+    displayedDeckScore,
+    displayedDeck,
+    displayedPortfolio,
+    allSkills,
+    engine,
+    metaReferenceDeck,
+    activeUmaId,
+    effectiveInstance,
+    buildParams.scenarioId,
+    buildParams.distance,
+    buildParams.style,
+    buildParams.surface,
+    buildParams.goalMode,
+    ownedCards,
+  ]);
 
   const isAlreadyBestFit = Boolean(
     activeAnalysis &&
@@ -412,6 +496,7 @@ export default function BuildTab({
             activeDeck={activeDeck}
             activeScenario={activeScenario}
             activeHarmony={activeHarmony}
+            displayedPortfolio={displayedPortfolio}
             vStyle={vStyle}
           />
 
@@ -466,6 +551,7 @@ export default function BuildTab({
                 displayedTotalTraining={displayedTotalTraining}
                 displayedTotalSynergy={displayedTotalSynergy}
                 displayedDeckScore={displayedDeckScore}
+                displayedPortfolio={displayedPortfolio}
                 hasSlotOverrides={hasSlotOverrides}
                 activeDeckCardIdSet={activeDeckCardIdSet}
                 expandedSwapSlot={expandedSwapSlot}
@@ -474,6 +560,7 @@ export default function BuildTab({
                 handleResetSlotCard={handleResetSlotCard}
                 handleResetAllSlots={handleResetAllSlots}
                 metaReferenceDeck={metaReferenceDeck}
+                metaComparison={metaComparison}
               />
             )}
 

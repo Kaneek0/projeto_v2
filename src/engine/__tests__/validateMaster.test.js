@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import gameMasterData from '../../data/game_master.json';
+import skillMetaData from '../../data/skill_meta.json';
 import {
   DEFAULT_ASSET_BASE,
   getCharacterImageUrl,
@@ -12,8 +13,12 @@ import {
   getUnknownEffectReport,
   resetUnknownEffectTracker,
 } from '../UmaToolsMapper.js';
-import skillMetaData from '../../data/skill_meta.json';
-import { assertValidMaster, validateMaster, validateSkillMeta } from '../validateMaster.js';
+import {
+  assertValidMaster,
+  assertValidSkillMeta,
+  validateMaster,
+  validateSkillMeta,
+} from '../validateMaster.js';
 
 describe('validateMaster', () => {
   it('valida com sucesso o src/data/game_master.json embutido', () => {
@@ -56,6 +61,45 @@ describe('validateMaster', () => {
     );
     expect(result.errors.some((e) => e.id === 'card_broken' && e.field === 'cardType')).toBe(true);
     expect(() => assertValidMaster(broken)).toThrow(/uma_broken/);
+  });
+});
+
+describe('validateSkillMeta (Fase 1)', () => {
+  it('valida com sucesso o src/data/skill_meta.json v2 com effects, duration, condition, cost e groupId', () => {
+    const result = validateSkillMeta(skillMetaData);
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+    expect(skillMetaData.meta?.schemaVersion).toBe(2);
+
+    const sample = Object.values(skillMetaData.byId).find(
+      (s) => Array.isArray(s.effects) && s.effects.length > 0 && s.condition
+    );
+    expect(sample).toBeTruthy();
+    expect(typeof sample.groupId).toBe('string');
+  });
+
+  it('falha quando skill_meta possui papel inválido ou efeito malformado', () => {
+    const brokenMeta = {
+      byId: {
+        '999991': {
+          id: '999991',
+          name: 'Broken Skill',
+          role: 'PapelInvalido',
+          rarity: 'white',
+          isEvolved: false,
+          effects: [{ type: 'bad', value: 100 }],
+          condition: { phase: 'invalid_phase' },
+        },
+      },
+      byName: { 'broken skill': '999991' },
+    };
+
+    const result = validateSkillMeta(brokenMeta);
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((e) => e.field === 'role')).toBe(true);
+    expect(result.errors.some((e) => e.field === 'effects')).toBe(true);
+    expect(result.errors.some((e) => e.field === 'condition.phase')).toBe(true);
+    expect(() => assertValidSkillMeta(brokenMeta)).toThrow(/Validação do skill_meta falhou/);
   });
 });
 

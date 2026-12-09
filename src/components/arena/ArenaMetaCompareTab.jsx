@@ -53,11 +53,11 @@ export default function ArenaMetaCompareTab({
       <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-3 sm:p-5 space-y-4">
         <div>
           <h3 className="text-base font-extrabold text-ink">
-            Meu Deck &amp; Build vs Build Meta do Team Trials (por Divisão)
+            Meu Deck &amp; Build vs {activeMetaDiv?.sourceLabel || 'Referência ideal do app'} (por Divisão)
           </h3>
           <p className="text-xs text-ink-secondary">
-            Compare suas cavalinhas, deck de cartas que você possui e skills contra a build Meta
-            atual (SSR MLB) em cada uma das 5 divisões.
+            Compare suas cavalinhas, deck de cartas que você possui e skills contra a build de
+            referência (SSR MLB) em cada uma das 5 divisões.
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export default function ArenaMetaCompareTab({
               <div className="bg-gold-bg border border-gold-solid rounded-card p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-black text-gold-text uppercase">
-                    Build Meta Class 6 ({activeMetaDiv.label})
+                    {activeMetaDiv.sourceLabel || 'Referência ideal do app'} ({activeMetaDiv.label})
                   </span>
                   <span className="text-xs font-black text-gold-text tabular-nums">
                     {activeMetaDiv.metaDivScore.toLocaleString()} pts · Deck{' '}

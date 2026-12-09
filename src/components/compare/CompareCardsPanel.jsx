@@ -99,6 +99,103 @@ export default function CompareCardsPanel({
     ownedCards,
   });
 
+  const effectiveStyleForMeta = compareStyle === 'ALL' ? 'PaceChaser' : compareStyle;
+  const compareMetaSummary = React.useMemo(() => {
+    const firstUmaId = repo.getAllUmas?.()?.[0]?.id || null;
+    if (!firstUmaId || !cardA || !cardB) return null;
+    const comp = engine.compareToMeta(
+      {
+        targetUmaId: firstUmaId,
+        targetDistance: distanceForPower,
+        targetStyle: effectiveStyleForMeta,
+        deckScore: overallCompareA + overallCompareB,
+        recommendedDeck: [
+          {
+            cardId: compareCard1,
+            uncapLevel: evalA?.effectiveUncap ?? 4,
+            trainingScore: evalA?.powerScore || 0,
+            master: cardA,
+            matchedHints: (analysisA?.rankedSkills || []).slice(0, 6).map((s) => s.skillName),
+          },
+          {
+            cardId: compareCard2,
+            uncapLevel: evalB?.effectiveUncap ?? 4,
+            trainingScore: evalB?.powerScore || 0,
+            master: cardB,
+            matchedHints: (analysisB?.rankedSkills || []).slice(0, 6).map((s) => s.skillName),
+          },
+        ],
+      },
+      null,
+      {
+        umaId: firstUmaId,
+        distance: distanceForPower,
+        style: effectiveStyleForMeta,
+        ownedCards,
+      }
+    );
+
+    const findBestTypeBenchmark = (targetCard, targetEval) => {
+      if (!targetCard || !targetEval) return null;
+      const sameTypeCards = (allMasterCards || [])
+        .filter((c) => c.cardType === targetCard.cardType && c.rarity === 'SSR')
+        .map((c) => {
+          const pow = engine.calculateCardPowerScore(
+            { cardId: c.id, uncapLevel: 4 },
+            distanceForPower,
+            null,
+            { style: effectiveStyleForMeta }
+          );
+          return { card: c, powerScore: pow };
+        })
+        .sort((a, b) => b.powerScore - a.powerScore);
+      const topBench = sameTypeCards[0] || null;
+      if (!topBench) return null;
+      const rawGap = Math.round(targetEval.powerScore - topBench.powerScore);
+      const isTopRef = topBench.card.id === targetCard.id && targetEval.effectiveUncap === 4;
+      const powerGap = Math.min(0, rawGap);
+      const powerPercent =
+        topBench.powerScore > 0
+          ? isTopRef
+            ? 100
+            : Math.min(99, Math.round((targetEval.powerScore / topBench.powerScore) * 100))
+          : 100;
+      return {
+        benchName: topBench.card.name,
+        benchPower: topBench.powerScore,
+        powerGap,
+        powerPercent,
+        isTopRef,
+      };
+    };
+
+    return {
+      sourceLabel: comp.sourceLabel,
+      hasExplicitMeta: comp.hasExplicitMeta,
+      missingKeyCards: comp.missingKeyCards.slice(0, 4),
+      missingRoles: comp.missingRoles,
+      benchA: findBestTypeBenchmark(cardA, evalA),
+      benchB: findBestTypeBenchmark(cardB, evalB),
+    };
+  }, [
+    repo,
+    engine,
+    cardA,
+    cardB,
+    compareCard1,
+    compareCard2,
+    distanceForPower,
+    effectiveStyleForMeta,
+    ownedCards,
+    allMasterCards,
+    evalA,
+    evalB,
+    analysisA,
+    analysisB,
+    overallCompareA,
+    overallCompareB,
+  ]);
+
   return (
     <div className="space-y-6">
       {evalA && evalB && (
@@ -363,6 +460,68 @@ export default function CompareCardsPanel({
             );
           })()}
         </Panel>
+      )}
+
+      {compareMetaSummary && (
+        <SectionDrawer
+          variant="panel"
+          defaultOpen={false}
+          title={`Lacunas vs meta (${compareMetaSummary.sourceLabel})`}
+          subtitle="Distância das cartas selecionadas até a referência do mesmo tipo e lacunas de build"
+          summary={`${compareMetaSummary.missingRoles?.length || 0} papel(is) em falta · ${compareMetaSummary.missingKeyCards?.length || 0} carta(s) da ref.`}
+          accentClass="text-gold-text"
+        >
+          <div className="space-y-3 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {[
+                { label: 'Carta A', card: cardA, bench: compareMetaSummary.benchA, accent: 'text-sakura' },
+                { label: 'Carta B', card: cardB, bench: compareMetaSummary.benchB, accent: 'text-sky' },
+              ].map((entry) => (
+                <Panel key={entry.label} variant="subpanel" className="p-3 space-y-1 text-2xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`font-black uppercase ${entry.accent}`}>
+                      {entry.label}: {entry.card?.name}
+                    </span>
+                    {entry.bench && (
+                      <span
+                        className={`font-mono font-black tabular-nums ${
+                          entry.bench.isTopRef ? 'text-turf' : 'text-gold-text'
+                        }`}
+                      >
+                        {entry.bench.isTopRef || entry.bench.powerGap === 0
+                          ? `0 pts da ref. (${entry.bench.powerPercent}% do topo ${entry.card?.cardType})`
+                          : `-${Math.abs(entry.bench.powerGap)} pts da ref. · ${entry.bench.powerPercent}%`}
+                      </span>
+                    )}
+                  </div>
+                  {entry.bench && (
+                    <div className="text-ink-secondary">
+                      {entry.bench.isTopRef
+                        ? `Já é a principal referência MLB de ${entry.card?.cardType} (${entry.bench.benchPower} pts).`
+                        : `Referência ${entry.card?.cardType} MLB: ${entry.bench.benchName} (${entry.bench.benchPower} pts).`}
+                    </div>
+                  )}
+                </Panel>
+              ))}
+            </div>
+
+            {compareMetaSummary.missingKeyCards?.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+                <span className="font-bold text-ink-muted mr-1">
+                  Cartas de referência ({distanceLabel}):
+                </span>
+                {compareMetaSummary.missingKeyCards.map((mc) => (
+                  <span
+                    key={mc.cardId}
+                    className="px-2 py-0.5 rounded-chip bg-gold-bg text-gold-text border border-gold-solid font-bold"
+                  >
+                    {mc.name} ({mc.cardType})
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </SectionDrawer>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

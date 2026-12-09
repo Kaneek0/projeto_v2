@@ -1,3 +1,4 @@
+import metaWeights from '../data/meta_weights.json';
 import { buildTeamTrialsUmaGuide } from './SkillRecommender';
 import {
   RANK_SCORES,
@@ -5,18 +6,114 @@ import {
   getUmaCharacterKey,
   normalizeCharacterKey,
 } from './cardScoring';
+import { solveMaxWeightAssignment } from './hungarian';
+import { findExplicitMetaEntry } from './metaCompare';
+
+const VALID_STYLES = ['FrontRunner', 'PaceChaser', 'LateBloomer', 'EndRunner'];
+
+function buildOpponentContextForDivision(distance) {
+  return {
+    distance,
+    styles: ['FrontRunner', 'PaceChaser', 'LateBloomer', 'EndRunner'],
+  };
+}
+
+function scoreSkillForArena(sk) {
+  let score = sk.fitScore || 75;
+  if (sk.sourceType === 'unique') score += 8;
+  if (sk.isGold) score += 10;
+  if (sk.hasEvolution && sk.unlocked) score += 5;
+  if (sk.role === 'Passiva (Verde)') score -= 18;
+  if (sk.role === 'Tática / Debuff') score -= 8;
+  return Math.round(score);
+}
+
+/**
+ * Escolhe o estilo ótimo para um grupo de até 3 Umas numa mesma divisão,
+ * maximizando aptidão de estilo + bônus de diversidade de posição no Team Trials.
+ */
+function assignOptimalStylesForDivision(profiles, styleOverrides, styleRankWeights) {
+  const usedStyles = new Set();
+  const ordered = profiles
+    .slice()
+    .sort((a, b) => {
+      // Umas com styleOverride ou apenas 1 estilo forte escolhem primeiro
+      const aHasOv = Boolean(styleOverrides?.[a.umaInstance.umaId] && styleOverrides[a.umaInstance.umaId] !== 'AUTO');
+      const bHasOv = Boolean(styleOverrides?.[b.umaInstance.umaId] && styleOverrides[b.umaInstance.umaId] !== 'AUTO');
+      if (aHasOv !== bHasOv) return aHasOv ? -1 : 1;
+      const aStrongCount = VALID_STYLES.filter(
+        (st) => (RANK_SCORES[a.master.styleAptitude?.[st]] || 0) >= 90
+      ).length;
+      const bStrongCount = VALID_STYLES.filter(
+        (st) => (RANK_SCORES[b.master.styleAptitude?.[st]] || 0) >= 90
+      ).length;
+      return aStrongCount - bStrongCount;
+    });
+
+  const chosenMap = new Map();
+  ordered.forEach((prof) => {
+    const ov = styleOverrides?.[prof.umaInstance.umaId];
+    const validOv = ov && ov !== 'AUTO' && VALID_STYLES.includes(ov) ? ov : null;
+    if (validOv) {
+      chosenMap.set(prof.umaInstance.umaId, { style: validOv, isOverridden: true });
+      usedStyles.add(validOv);
+      return;
+    }
+
+    const candidates = VALID_STYLES.map((st) => {
+      const rank = prof.master.styleAptitude?.[st] || 'G';
+      const baseRankScore = RANK_SCORES[rank] || 10;
+      const weight = styleRankWeights[rank] ?? 0.78;
+      const diversityBonus = !usedStyles.has(st) && baseRankScore >= 90 ? 12 : !usedStyles.has(st) ? 4 : 0;
+      return {
+        st,
+        rank,
+        priority: baseRankScore * weight + diversityBonus,
+      };
+    }).sort((a, b) => b.priority - a.priority);
+
+    const bestSt = candidates[0]?.st || 'FrontRunner';
+    chosenMap.set(prof.umaInstance.umaId, { style: bestSt, isOverridden: false });
+    usedStyles.add(bestSt);
+  });
+
+  return chosenMap;
+}
 
 export function optimizeTeamTrials(
   inventory,
   scenarioId = 'scenario_grandmasters',
   styleOverrides = {}
 ) {
-  const availableUmas = [...(inventory.ownedUmas || [])];
+  const ttCfg = metaWeights.teamTrials || {};
+  const suitWeight = ttCfg.suitabilityScoreWeight ?? 115;
+  const deckWeight = ttCfg.deckScoreWeight ?? 1.4;
+  const goldBonus = ttCfg.goldSkillScoreBonus ?? 350;
+  const styleRankWeights = ttCfg.styleScoreWeightByRank || {
+    S: 1.03,
+    A: 1.0,
+    B: 0.94,
+    C: 0.87,
+    D: 0.78,
+    E: 0.72,
+    F: 0.65,
+    G: 0.6,
+  };
+  const tierViolationPenalty = ttCfg.tierViolationPenalty ?? 4500;
+  const searchOverrides = ttCfg.deckSearchOverrides || null;
+  const memoCache = {
+    scoreCard: new Map(),
+    synergy: new Map(),
+    events: new Map(),
+    cardProfilesByCtx: new Map(),
+    deckBuild: new Map(),
+  };
+
+  const rawOwnedUmas = [...(inventory.ownedUmas || [])];
   const ownedCards = [...(inventory.ownedCards || [])];
   const allUmas = this.repo.getAllUmas();
   const allCards = this.repo.getAllSupportCards();
   const scenario = this.repo.getScenario(scenarioId);
-  const validStyles = new Set(['FrontRunner', 'PaceChaser', 'LateBloomer', 'EndRunner']);
 
   const divisions = {
     turfShort: [],
@@ -27,30 +124,114 @@ export function optimizeTeamTrials(
   };
 
   const categories = [
-    { key: 'dirt', label: 'Dirt · Mile', surface: 'Dirt', distance: 'Mile' },
     { key: 'turfShort', label: 'Turf · Sprint', surface: 'Turf', distance: 'Sprint' },
     { key: 'turfMile', label: 'Turf · Mile', surface: 'Turf', distance: 'Mile' },
     { key: 'turfMedium', label: 'Turf · Medium', surface: 'Turf', distance: 'Medium' },
     { key: 'turfLong', label: 'Turf · Long', surface: 'Turf', distance: 'Long' },
+    { key: 'dirt', label: 'Dirt · Mile', surface: 'Dirt', distance: 'Mile' },
   ];
 
-  // Order divisions by scarcity of qualified owned Umas (fewest A/S candidates pick first)
-  const categoriesByScarcity = [...categories].sort((a, b) => {
-    const countA = availableUmas.filter(
-      (u) => this.calculateUmaSuitability(u, a.surface, a.distance) >= 80
-    ).length;
-    const countB = availableUmas.filter(
-      (u) => this.calculateUmaSuitability(u, b.surface, b.distance) >= 80
-    ).length;
-    return countA - countB;
+  // Deduplica Umas da mesma personagem mantendo a variante de maior aptidão/estrelas
+  const bestByName = new Map();
+  rawOwnedUmas.forEach((u) => {
+    const master = this.repo.getUma(u.umaId);
+    if (!master) return;
+    const bestSuit = Math.max(
+      ...categories.map((cat) => {
+        const bestSt = VALID_STYLES.slice().sort(
+          (a, b) =>
+            (RANK_SCORES[master.styleAptitude?.[b]] || 0) -
+            (RANK_SCORES[master.styleAptitude?.[a]] || 0)
+        )[0];
+        return this.calculateUmaSuitability(u, cat.surface, cat.distance, bestSt);
+      })
+    );
+    const key = normalizeCharacterKey(master.name) || master.id;
+    const prev = bestByName.get(key);
+    const quality = bestSuit * 10 + (u.starUnlock || 1) * 3 + (u.potentialLevel || 1);
+    if (!prev || quality > prev.quality) {
+      bestByName.set(key, { umaInstance: u, master, quality });
+    }
+  });
+
+  const uniqueOwnedProfiles = Array.from(bestByName.values()).map(({ umaInstance, master }) => {
+    const ov = styleOverrides?.[umaInstance.umaId];
+    const validOv = ov && ov !== 'AUTO' && VALID_STYLES.includes(ov) ? ov : null;
+    const bestStyleEntry =
+      validOv ||
+      VALID_STYLES.slice().sort(
+        (a, b) =>
+          (RANK_SCORES[master.styleAptitude?.[b]] || 0) -
+          (RANK_SCORES[master.styleAptitude?.[a]] || 0)
+      )[0];
+
+    const suitByCat = {};
+    let bestOverallSuit = 0;
+    let strongDivCount = 0;
+    categories.forEach((cat) => {
+      const suit = this.calculateUmaSuitability(umaInstance, cat.surface, cat.distance, bestStyleEntry);
+      suitByCat[cat.key] = suit;
+      if (suit > bestOverallSuit) bestOverallSuit = suit;
+      if (suit >= 80) strongDivCount += 1;
+    });
+
+    return {
+      umaInstance,
+      master,
+      bestStyle: bestStyleEntry,
+      bestStyleRank: master.styleAptitude?.[bestStyleEntry] || 'G',
+      suitByCat,
+      bestOverallSuit,
+      strongDivCount,
+    };
+  });
+
+  // Monta os 15 slots (5 divisões × 3 vagas) e matriz de pesos para pareamento bipartido ótimo (Húngaro)
+  const slots = [];
+  categories.forEach((cat) => {
+    for (let slotIdx = 0; slotIdx < 3; slotIdx += 1) {
+      slots.push({ cat, slotIdx });
+    }
+  });
+
+  const computeCellWeight = (profile, cat) => {
+    const suit = profile.suitByCat[cat.key] || 0;
+    const styleMult = styleRankWeights[profile.bestStyleRank] ?? 0.85;
+    let weight = suit * suitWeight * styleMult;
+
+    // Penaliza fortemente tirar uma Uma especialista de sua divisão ótima para divisão D/E (mantém invariante A3)
+    const diffFromBest = profile.bestOverallSuit - suit;
+    if (profile.bestOverallSuit >= 80 && suit < 80) {
+      weight -= tierViolationPenalty * 2;
+    } else if (diffFromBest >= 15) {
+      weight -= tierViolationPenalty;
+    }
+
+    // Desempate leve favorecendo especialistas em suas divisões fortes
+    if (suit === profile.bestOverallSuit) {
+      weight += 120;
+    }
+    return Math.round(weight);
+  };
+
+  const weightMatrix = uniqueOwnedProfiles.map((prof) =>
+    slots.map(({ cat }) => computeCellWeight(prof, cat))
+  );
+
+  const { assignments } = solveMaxWeightAssignment(weightMatrix, { forbidNonPositive: true });
+
+  // Agrupa Umas selecionadas por divisão
+  const selectedByDiv = new Map(categories.map((cat) => [cat.key, []]));
+  assignments.forEach(({ row, col }) => {
+    const profile = uniqueOwnedProfiles[row];
+    const { cat } = slots[col];
+    selectedByDiv.get(cat.key).push(profile);
   });
 
   const assignedUmaIds = new Set();
-  const assignedUmaNames = new Set();
-  let totalScore = 0;
-
   const cardUsageMap = new Map();
   const skillUsageMap = new Map();
+  let totalScore = 0;
 
   const recordCardUsage = (cardEntry, cat, umaName) => {
     if (!cardEntry || cardEntry.isRental) return;
@@ -79,301 +260,249 @@ export function optimizeTeamTrials(
     (cardEntry.matchedHints || []).forEach((h) => rec.matchedHints.add(h));
   };
 
-  const scoreSkillForArena = (sk) => {
-    let score = sk.fitScore || 75;
-    if (sk.sourceType === 'unique') score += 8;
-    if (sk.isGold) score += 10;
-    if (sk.hasEvolution && sk.unlocked) score += 5;
-    if (sk.role === 'Passiva (Verde)') score -= 18; // Green passives don't grant activation bonus pts in Team Trials
-    if (sk.role === 'Tática / Debuff') score -= 14;
-    return Math.round(score);
-  };
-
-  // Precompute suitability of every owned Uma across all 5 divisions
-  const umaProfileById = new Map();
-  availableUmas.forEach((u) => {
-    const master = this.repo.getUma(u.umaId);
-    if (!master) return;
-    const suitByCat = {};
-    let strongDivCount = 0;
-    let bestSuitability = 0;
-    categories.forEach((cat) => {
-      const s = this.calculateUmaSuitability(u, cat.surface, cat.distance);
-      suitByCat[cat.key] = s;
-      if (s >= 80) strongDivCount += 1;
-      if (s > bestSuitability) bestSuitability = s;
-    });
-    const bestStyleScore = Math.max(
-      ...Object.values(master.styleAptitude || {}).map((r) => RANK_SCORES[r] || 10)
+  categories.forEach((cat) => {
+    const divProfiles = selectedByDiv.get(cat.key) || [];
+    const optimalStyles = assignOptimalStylesForDivision(
+      divProfiles,
+      styleOverrides,
+      styleRankWeights
     );
-    umaProfileById.set(u.umaId, {
-      umaInstance: u,
-      master,
-      suitByCat,
-      strongDivCount,
-      bestSuitability,
-      bestStyleScore,
-    });
-  });
+    const opponentContext = buildOpponentContextForDivision(cat.distance);
 
-  const usedStylesByDivision = new Map(categories.map((cat) => [cat.key, new Set()]));
-
-  const assignUmaToCategory = (cat, profile) => {
-    const { umaInstance, master } = profile;
-    const suitability = profile.suitByCat[cat.key] || 0;
-    const usedStylesInDivision = usedStylesByDivision.get(cat.key);
-    const slotsFilled = divisions[cat.key].length;
-
-    const styleEntries = Object.entries(master.styleAptitude || {}).sort((a, b) => {
-      const rankDiff = (RANK_SCORES[b[1]] || 0) - (RANK_SCORES[a[1]] || 0);
-      if (rankDiff !== 0) return rankDiff;
-      return (usedStylesInDivision.has(a[0]) ? 1 : 0) - (usedStylesInDivision.has(b[0]) ? 1 : 0);
-    });
-
-    const overrideStyle = styleOverrides?.[umaInstance.umaId];
-    const validOverride =
-      overrideStyle && overrideStyle !== 'AUTO' && validStyles.has(overrideStyle)
-        ? overrideStyle
-        : null;
-
-    // Prefer an A/S style not yet used in this division for Team Trials positioning points
-    const diverseOptimal = styleEntries.find(
-      ([stKey, rank]) => (RANK_SCORES[rank] || 0) >= 90 && !usedStylesInDivision.has(stKey)
-    );
-    const preferredStyle =
-      validOverride || (diverseOptimal || styleEntries[0] || ['FrontRunner'])[0];
-    usedStylesInDivision.add(preferredStyle);
-
-    const buildBundle = this.generateBestDecks(
-      inventory,
-      umaInstance.umaId,
-      scenarioId,
-      cat.distance,
-      preferredStyle,
-      cat.surface,
-      'team_trials'
-    );
-    const primaryDeck = buildBundle.primaryDeck;
-
-    (primaryDeck.recommendedDeck || []).forEach((c) => recordCardUsage(c, cat, master.name));
-
-    const arenaSkills = [...(primaryDeck.prioritySkills || [])]
-      .map((sk) => ({
-        ...sk,
-        arenaScore: scoreSkillForArena(sk),
-      }))
-      .sort((a, b) => b.arenaScore - a.arenaScore);
-
-    arenaSkills.forEach((sk) => {
-      if (sk.sourceType === 'unique') return;
-      let sRec = skillUsageMap.get(sk.skillName);
-      if (!sRec) {
-        sRec = {
-          skillName: sk.skillName,
-          role: sk.role,
-          isGold: sk.isGold,
-          hasEvolution: Boolean(sk.hasEvolution),
-          evolvedSkill: sk.evolvedSkill || null,
-          arenaScore: sk.arenaScore,
-          reason: sk.reason,
-          divisions: new Set(),
-          umaSources: new Set(),
-          cardSources: new Set(),
+    divProfiles
+      .sort((a, b) => (b.suitByCat[cat.key] || 0) - (a.suitByCat[cat.key] || 0))
+      .forEach((profile, idx) => {
+        const { umaInstance, master } = profile;
+        const styleInfo = optimalStyles.get(umaInstance.umaId) || {
+          style: profile.bestStyle,
+          isOverridden: false,
         };
-        skillUsageMap.set(sk.skillName, sRec);
-      } else {
-        if (sk.arenaScore > sRec.arenaScore) sRec.arenaScore = sk.arenaScore;
-        if (sk.hasEvolution && !sRec.hasEvolution) {
-          sRec.hasEvolution = true;
-          sRec.evolvedSkill = sk.evolvedSkill;
-        }
-      }
-      sRec.divisions.add(cat.label);
-      const isNonCardOrigin = (label) =>
-        /^(Awakening\s+Lv\d+|Nativa\s+da\s+Uma|Skill\s+Única\s+da\s+Uma)/i.test(
-          String(label || '').trim()
+        const preferredStyle = styleInfo.style;
+        const suitability = this.calculateUmaSuitability(
+          umaInstance,
+          cat.surface,
+          cat.distance,
+          preferredStyle
         );
-      const rawUmaOrigins = Array.isArray(sk.umaSources)
-        ? sk.umaSources
-        : (sk.sources || []).filter((s) => isNonCardOrigin(s));
-      const rawCardOrigins = Array.isArray(sk.cardSources)
-        ? sk.cardSources.filter((s) => !isNonCardOrigin(s))
-        : sk.sourceType === 'card'
-          ? (sk.sources || []).filter((s) => !isNonCardOrigin(s))
-          : [];
 
-      if (
-        rawUmaOrigins.length > 0 ||
-        sk.sourceType === 'awakening' ||
-        sk.sourceType === 'innate'
-      ) {
-        const awakeningTag = rawUmaOrigins.find((s) => /^Awakening\s+Lv\d+/i.test(s));
-        sRec.umaSources.add(awakeningTag ? `${master.name} (${awakeningTag})` : master.name);
-      }
-      rawCardOrigins.forEach((srcName) => {
-        if (srcName && !isNonCardOrigin(srcName)) {
-          sRec.cardSources.add(srcName);
+        const buildKey = `${umaInstance.umaId}|${cat.distance}|${preferredStyle}|${cat.surface}`;
+        let buildBundle = memoCache.deckBuild.get(buildKey);
+        if (!buildBundle) {
+          buildBundle = this.generateBestDecks(
+            inventory,
+            umaInstance.umaId,
+            scenarioId,
+            cat.distance,
+            preferredStyle,
+            cat.surface,
+            'team_trials',
+            {
+              opponentContext,
+              memoCache,
+              searchOverrides,
+              skipAlternatives: true,
+              skipParents: true,
+            }
+          );
+          memoCache.deckBuild.set(buildKey, buildBundle);
         }
-      });
-    });
+        const primaryDeck = buildBundle.primaryDeck;
 
-    const goldCount = arenaSkills.filter((s) => s.isGold).length;
-    const deckContrib = Math.round((primaryDeck.deckScore || 0) * 1.4);
-    const chosenStyleRank = master.styleAptitude?.[preferredStyle] || 'G';
-    const styleScoreWeight =
-      chosenStyleRank === 'S'
-        ? 1.03
-        : chosenStyleRank === 'A'
-          ? 1
-          : chosenStyleRank === 'B'
-            ? 0.94
-            : chosenStyleRank === 'C'
-              ? 0.87
-              : 0.78;
-    const estimatedScore = Math.round(
-      (suitability * 115 + deckContrib + goldCount * 350) * styleScoreWeight
-    );
+        (primaryDeck.recommendedDeck || []).forEach((c) => recordCardUsage(c, cat, master.name));
 
-    const guide = buildTeamTrialsUmaGuide({
-      uma: master,
-      umaInstance,
-      scenario,
-      divisionLabel: cat.label,
-      surface: cat.surface,
-      distance: cat.distance,
-      style: preferredStyle,
-      recommendedDeck: primaryDeck.recommendedDeck,
-      targetStats: primaryDeck.targetStats,
-      prioritySkills: arenaSkills,
-      allUmas,
-      ownedUmas: availableUmas,
-      ownedParents: inventory?.ownedParents || [],
-      allCards,
-    });
+        const arenaSkills = [...(primaryDeck.prioritySkills || [])]
+          .map((sk) => ({
+            ...sk,
+            arenaScore: scoreSkillForArena(sk),
+          }))
+          .sort((a, b) => b.arenaScore - a.arenaScore);
 
-    const slotAssignment = {
-      slotIndex: slotsFilled + 1,
-      divisionKey: cat.key,
-      divisionLabel: cat.label,
-      surface: cat.surface,
-      distance: cat.distance,
-      umaInstance,
-      assignedStyle: preferredStyle,
-      isStyleOverridden: Boolean(validOverride),
-      surfaceRank: master.surfaceAptitude?.[cat.surface] || 'G',
-      distanceRank: master.distanceAptitude?.[cat.distance] || 'G',
-      styleRank: chosenStyleRank,
-      estimatedScore,
-      suitabilityScore: suitability,
-      recommendedDeck: primaryDeck.recommendedDeck,
-      deckScore: primaryDeck.deckScore,
-      ratioSummary: primaryDeck.ratioSummary,
-      targetStats: primaryDeck.targetStats,
-      inheritanceTips: primaryDeck.inheritanceTips,
-      prioritySkills: arenaSkills,
-      guide,
-    };
+        arenaSkills.forEach((sk) => {
+          if (sk.sourceType === 'unique') return;
+          let sRec = skillUsageMap.get(sk.skillName);
+          if (!sRec) {
+            sRec = {
+              skillName: sk.skillName,
+              role: sk.role,
+              isGold: sk.isGold,
+              hasEvolution: Boolean(sk.hasEvolution),
+              evolvedSkill: sk.evolvedSkill || null,
+              arenaScore: sk.arenaScore,
+              reason: sk.reason,
+              divisions: new Set(),
+              umaSources: new Set(),
+              cardSources: new Set(),
+            };
+            skillUsageMap.set(sk.skillName, sRec);
+          } else {
+            if (sk.arenaScore > sRec.arenaScore) sRec.arenaScore = sk.arenaScore;
+            if (sk.hasEvolution && !sRec.hasEvolution) {
+              sRec.hasEvolution = true;
+              sRec.evolvedSkill = sk.evolvedSkill;
+            }
+          }
+          sRec.divisions.add(cat.label);
+          const isNonCardOrigin = (label) =>
+            /^(Awakening\s+Lv\d+|Nativa\s+da\s+Uma|Skill\s+Única\s+da\s+Uma)/i.test(
+              String(label || '').trim()
+            );
+          const rawUmaOrigins = Array.isArray(sk.umaSources)
+            ? sk.umaSources
+            : (sk.sources || []).filter((s) => isNonCardOrigin(s));
+          const rawCardOrigins = Array.isArray(sk.cardSources)
+            ? sk.cardSources.filter((s) => !isNonCardOrigin(s))
+            : sk.sourceType === 'card'
+              ? (sk.sources || []).filter((s) => !isNonCardOrigin(s))
+              : [];
 
-    divisions[cat.key].push(slotAssignment);
-    assignedUmaIds.add(umaInstance.umaId);
-    assignedUmaNames.add(master.name);
-    totalScore += slotAssignment.estimatedScore;
-  };
-
-  const getBestOpenSuitability = (profile) => {
-    let best = 0;
-    categories.forEach((cat) => {
-      if (divisions[cat.key].length < 3) {
-        const s = profile.suitByCat[cat.key] || 0;
-        if (s > best) best = s;
-      }
-    });
-    return best;
-  };
-
-  // Pass 1: Allocate strong A/S fits (>= 80) in division scarcity order, preferring specialists
-  // Pass 2: Allocate solid B fits (>= 65) only when the Uma doesn't have a stronger open division
-  [80, 65].forEach((minSuitability) => {
-    categoriesByScarcity.forEach((cat) => {
-      while (divisions[cat.key].length < 3) {
-        const candidates = availableUmas
-          .filter((u) => !assignedUmaIds.has(u.umaId))
-          .map((u) => umaProfileById.get(u.umaId))
-          .filter((p) => {
-            if (!p || assignedUmaNames.has(p.master.name)) return false;
-            const suit = p.suitByCat[cat.key] || 0;
-            if (suit < minSuitability) return false;
-            const bestOpen = getBestOpenSuitability(p);
-            // Never steal an Uma from a strictly better tier in an open division
-            if (bestOpen >= 80 && suit < 80) return false;
-            if (bestOpen - suit >= 15) return false;
-            return true;
-          })
-          .sort((a, b) => {
-            const suitA = a.suitByCat[cat.key] || 0;
-            const suitB = b.suitByCat[cat.key] || 0;
-            const isBestA = suitA >= getBestOpenSuitability(a) ? 1 : 0;
-            const isBestB = suitB >= getBestOpenSuitability(b) ? 1 : 0;
-            if (isBestA !== isBestB) return isBestB - isBestA;
-            if (a.strongDivCount !== b.strongDivCount) return a.strongDivCount - b.strongDivCount;
-            const combA = suitA * 0.85 + a.bestStyleScore * 0.15;
-            const combB = suitB * 0.85 + b.bestStyleScore * 0.15;
-            return combB - combA;
+          if (
+            rawUmaOrigins.length > 0 ||
+            sk.sourceType === 'awakening' ||
+            sk.sourceType === 'innate'
+          ) {
+            const awakeningTag = rawUmaOrigins.find((s) => /^Awakening\s+Lv\d+/i.test(s));
+            sRec.umaSources.add(awakeningTag ? `${master.name} (${awakeningTag})` : master.name);
+          }
+          rawCardOrigins.forEach((srcName) => {
+            if (srcName && !isNonCardOrigin(srcName)) {
+              sRec.cardSources.add(srcName);
+            }
           });
+        });
 
-        if (candidates.length === 0) break;
-        assignUmaToCategory(cat, candidates[0]);
-      }
+        const goldCount = arenaSkills.filter((s) => s.isGold).length;
+        const deckContrib = Math.round((primaryDeck.deckScore || 0) * deckWeight);
+        const chosenStyleRank = master.styleAptitude?.[preferredStyle] || 'G';
+        const styleFactor = styleRankWeights[chosenStyleRank] ?? 0.78;
+        const suitabilityPts = Math.round(suitability * suitWeight);
+        const goldPts = goldCount * goldBonus;
+        const estimatedScore = Math.round((suitabilityPts + deckContrib + goldPts) * styleFactor);
+
+        const guide = buildTeamTrialsUmaGuide({
+          uma: master,
+          umaInstance,
+          scenario,
+          divisionLabel: cat.label,
+          surface: cat.surface,
+          distance: cat.distance,
+          style: preferredStyle,
+          recommendedDeck: primaryDeck.recommendedDeck,
+          targetStats: primaryDeck.targetStats,
+          prioritySkills: arenaSkills,
+          allUmas,
+          ownedUmas: rawOwnedUmas,
+          ownedParents: inventory?.ownedParents || [],
+          allCards,
+        });
+
+        const slotAssignment = {
+          slotIndex: idx + 1,
+          divisionKey: cat.key,
+          divisionLabel: cat.label,
+          surface: cat.surface,
+          distance: cat.distance,
+          umaInstance,
+          assignedStyle: preferredStyle,
+          isStyleOverridden: styleInfo.isOverridden,
+          surfaceRank: master.surfaceAptitude?.[cat.surface] || 'G',
+          distanceRank: master.distanceAptitude?.[cat.distance] || 'G',
+          styleRank: chosenStyleRank,
+          estimatedScore,
+          suitabilityScore: suitability,
+          recommendedDeck: primaryDeck.recommendedDeck,
+          deckScore: primaryDeck.deckScore,
+          ratioSummary: primaryDeck.ratioSummary,
+          targetStats: primaryDeck.targetStats,
+          inheritanceTips: primaryDeck.inheritanceTips,
+          prioritySkills: arenaSkills,
+          portfolio: primaryDeck.portfolio,
+          deckExplanation: primaryDeck.explanation,
+          explanation: {
+            breakdown: {
+              suitability: suitabilityPts,
+              deckContrib,
+              goldBonus: goldPts,
+              styleFactor,
+              portfolioNet: primaryDeck.portfolio?.netAdjustment || 0,
+              totalScore: estimatedScore,
+            },
+            topSwaps: [],
+          },
+          guide,
+        };
+
+        divisions[cat.key].push(slotAssignment);
+        assignedUmaIds.add(umaInstance.umaId);
+        totalScore += estimatedScore;
+      });
+  });
+
+  // Preenche topSwaps (até 3 Umas alternativas do inventário para cada vaga das divisões)
+  const reserveProfiles = uniqueOwnedProfiles.filter(
+    (p) => !assignedUmaIds.has(p.umaInstance.umaId)
+  );
+
+  categories.forEach((cat) => {
+    const slotsInDiv = divisions[cat.key] || [];
+    slotsInDiv.forEach((slot) => {
+      const candidateAlts = reserveProfiles
+        .map((resProf) => {
+          const altSuit = this.calculateUmaSuitability(
+            resProf.umaInstance,
+            cat.surface,
+            cat.distance,
+            resProf.bestStyle
+          );
+          const styleFactor = styleRankWeights[resProf.bestStyleRank] ?? 0.85;
+          const approxAltScore = Math.round(
+            (altSuit * suitWeight + (slot.deckScore || 0) * deckWeight) * styleFactor
+          );
+          return {
+            umaId: resProf.umaInstance.umaId,
+            umaName: resProf.master.name,
+            suitabilityScore: altSuit,
+            assignedStyle: resProf.bestStyle,
+            deltaPoints: approxAltScore - slot.estimatedScore,
+            reason: `Reserva com Fit ${altSuit}% em ${cat.label}`,
+          };
+        })
+        .sort((a, b) => b.deltaPoints - a.deltaPoints)
+        .slice(0, 3);
+
+      slot.explanation.topSwaps = candidateAlts;
     });
   });
 
-  // Pass 3: Fallback — place remaining unassigned Umas into their own best open division
-  const remainingProfiles = availableUmas
-    .filter((u) => !assignedUmaIds.has(u.umaId))
-    .map((u) => umaProfileById.get(u.umaId))
-    .filter((p) => p && !assignedUmaNames.has(p.master.name))
-    .sort((a, b) => getBestOpenSuitability(b) - getBestOpenSuitability(a));
-
-  remainingProfiles.forEach((profile) => {
-    if (assignedUmaIds.has(profile.umaInstance.umaId) || assignedUmaNames.has(profile.master.name)) {
-      return;
-    }
-    const openCats = categoriesByScarcity.filter((cat) => divisions[cat.key].length < 3);
-    if (openCats.length === 0) return;
-    openCats.sort((a, b) => (profile.suitByCat[b.key] || 0) - (profile.suitByCat[a.key] || 0));
-    assignUmaToCategory(openCats[0], profile);
-  });
-
-  // Global Best Umas Ranking across all owned Umas
+  // Ranking global de Umas possuídas
   const assignedSlotByUmaId = new Map();
-  Object.values(divisions).forEach((slots) => {
-    slots.forEach((sl) => assignedSlotByUmaId.set(sl.umaInstance.umaId, sl));
+  Object.values(divisions).forEach((slotsArr) => {
+    slotsArr.forEach((sl) => assignedSlotByUmaId.set(sl.umaInstance.umaId, sl));
   });
 
-  const bestUmasRanking = availableUmas
+  const bestUmasRanking = rawOwnedUmas
     .map((u) => {
       const master = this.repo.getUma(u.umaId);
       if (!master) return null;
       const assignedSlot = assignedSlotByUmaId.get(u.umaId) || null;
-      const bestCat = categories
-        .map((cat) => ({
-          ...cat,
-          suitability: this.calculateUmaSuitability(u, cat.surface, cat.distance),
-        }))
-        .sort((a, b) => b.suitability - a.suitability)[0];
-
       const bestStyleEntry = Object.entries(master.styleAptitude || {}).sort(
         (a, b) => (RANK_SCORES[b[1]] || 0) - (RANK_SCORES[a[1]] || 0)
       )[0] || ['FrontRunner', 'A'];
 
       const overrideStyle = styleOverrides?.[u.umaId];
       const validOverride =
-        overrideStyle && overrideStyle !== 'AUTO' && validStyles.has(overrideStyle)
+        overrideStyle && overrideStyle !== 'AUTO' && VALID_STYLES.includes(overrideStyle)
           ? overrideStyle
           : null;
       const effectiveStyle = assignedSlot
         ? assignedSlot.assignedStyle
         : validOverride || bestStyleEntry[0];
+
+      const bestCat = categories
+        .map((cat) => ({
+          ...cat,
+          suitability: this.calculateUmaSuitability(u, cat.surface, cat.distance, effectiveStyle),
+        }))
+        .sort((a, b) => b.suitability - a.suitability)[0];
 
       return {
         umaInstance: u,
@@ -385,14 +514,13 @@ export function optimizeTeamTrials(
         effectiveStyle,
         effectiveStyleRank: master.styleAptitude?.[effectiveStyle] || 'G',
         isStyleOverridden: Boolean(validOverride),
-        score: assignedSlot ? assignedSlot.estimatedScore : bestCat.suitability * 115,
+        score: assignedSlot ? assignedSlot.estimatedScore : bestCat.suitability * suitWeight,
         suitability: assignedSlot ? assignedSlot.suitabilityScore : bestCat.suitability,
       };
     })
     .filter(Boolean)
     .sort((a, b) => b.score - a.score);
 
-  // Global Best Owned Cards Ranking for Team Trials
   const bestCardsRanking = ownedCards
     .map((c) => {
       const master = this.repo.getSupportCard(c.cardId);
@@ -403,9 +531,10 @@ export function optimizeTeamTrials(
         goalMode: 'team_trials',
       });
       const divisionsCount = usage ? usage.divisionKeys.size : 0;
-      const avgSynergy = usage && usage.synergyScores.length
-        ? Math.round(usage.synergyScores.reduce((s, v) => s + v, 0) / usage.synergyScores.length)
-        : 0;
+      const avgSynergy =
+        usage && usage.synergyScores.length
+          ? Math.round(usage.synergyScores.reduce((s, v) => s + v, 0) / usage.synergyScores.length)
+          : 0;
       const arenaCardScore = Math.round(basePower + divisionsCount * 55 + avgSynergy * 0.8);
       return {
         cardId: c.cardId,
@@ -425,7 +554,6 @@ export function optimizeTeamTrials(
     .filter(Boolean)
     .sort((a, b) => b.arenaCardScore - a.arenaCardScore);
 
-  // Global Best Skills Ranking from owned Umas + Cards
   const bestSkillsRanking = Array.from(skillUsageMap.values())
     .map((s) => ({
       ...s,
@@ -441,11 +569,10 @@ export function optimizeTeamTrials(
       return a.skillName.localeCompare(b.skillName);
     });
 
-  // Dynamic recommendations based on actual user roster
   const recommendations = [];
   const weakDivisions = categories.filter((cat) => {
-    const slots = divisions[cat.key];
-    return slots.length < 3 || slots.some((s) => s.suitabilityScore < 75);
+    const slotsArr = divisions[cat.key];
+    return slotsArr.length < 3 || slotsArr.some((s) => s.suitabilityScore < 75);
   });
   if (weakDivisions.length > 0) {
     recommendations.push(
@@ -472,6 +599,16 @@ export function optimizeTeamTrials(
     );
   }
 
+  const categoriesByScarcity = [...categories].sort((a, b) => {
+    const countA = rawOwnedUmas.filter(
+      (u) => this.calculateUmaSuitability(u, a.surface, a.distance) >= 80
+    ).length;
+    const countB = rawOwnedUmas.filter(
+      (u) => this.calculateUmaSuitability(u, b.surface, b.distance) >= 80
+    ).length;
+    return countA - countB;
+  });
+
   const metaBenchmark = this.buildTeamTrialsMetaBenchmark({
     inventory,
     scenarioId,
@@ -480,11 +617,14 @@ export function optimizeTeamTrials(
     divisions,
     totalUserScore: Math.round(totalScore),
     scoreSkillForArena,
+    memoCache,
+    searchOverrides,
   });
 
   return {
     totalTeamScore: Math.round(totalScore),
     scenarioId,
+    assignmentAlgorithm: 'hungarian_bipartite_optimal',
     divisions,
     bestUmasRanking,
     bestCardsRanking,
@@ -502,14 +642,19 @@ export function buildTeamTrialsMetaBenchmark({
   divisions,
   totalUserScore,
   scoreSkillForArena,
+  memoCache = null,
+  searchOverrides = null,
 }) {
+  const ttCfg = metaWeights.teamTrials || {};
+  const suitWeight = ttCfg.suitabilityScoreWeight ?? 115;
+  const deckWeight = ttCfg.deckScoreWeight ?? 1.4;
+  const goldBonus = ttCfg.goldSkillScoreBonus ?? 350;
+
   const allCards = this.repo.getAllSupportCards();
   const allUmas = this.repo.getAllUmas();
   const ownedCardMap = new Map((inventory.ownedCards || []).map((c) => [c.cardId, c]));
-
   const getCardCharKey = (m) => normalizeCharacterKey(m?.name);
 
-  // Build focused top Global MLB SSR pool (top 8 per stat type + all Friend/Group SSRs)
   const metaPoolMap = new Map();
   const ssrCards = allCards.filter((c) => c.rarity === 'SSR');
   ['Speed', 'Stamina', 'Power', 'Guts', 'Wisdom'].forEach((type) => {
@@ -535,16 +680,22 @@ export function buildTeamTrialsMetaBenchmark({
   const metaDivisionsMap = new Map();
   const metaCardUsageMap = new Map();
   let metaTotalScore = 0;
+  let usesExplicitMeta = false;
 
   categoriesByScarcity.forEach((cat) => {
     const metaUmaCandidates = allUmas
       .filter((u) => !usedMetaUmaNames.has(u.name))
       .map((u) => {
         const fakeInst = { umaId: u.id, starUnlock: 5, potentialLevel: 5 };
-        const suitability = this.calculateUmaSuitability(fakeInst, cat.surface, cat.distance);
         const bestStyleEntry = Object.entries(u.styleAptitude || {}).sort(
           (a, b) => (RANK_SCORES[b[1]] || 0) - (RANK_SCORES[a[1]] || 0)
         )[0] || ['FrontRunner', 'A'];
+        const suitability = this.calculateUmaSuitability(
+          fakeInst,
+          cat.surface,
+          cat.distance,
+          bestStyleEntry[0]
+        );
         const styleScore = RANK_SCORES[bestStyleEntry[1]] || 10;
         return {
           uma: u,
@@ -579,6 +730,16 @@ export function buildTeamTrialsMetaBenchmark({
     }
 
     const ace = metaUmas[0];
+    const explicitMeta = ace
+      ? findExplicitMetaEntry({
+          scenarioId,
+          distance: cat.distance,
+          style: ace.assignedStyle,
+          goalMode: 'team_trials',
+        })
+      : null;
+    if (explicitMeta) usesExplicitMeta = true;
+
     const metaInventory = {
       ownedUmas: metaUmas.map((m) => m.umaInstance),
       ownedCards: metaOwnedCards,
@@ -591,7 +752,14 @@ export function buildTeamTrialsMetaBenchmark({
           cat.distance,
           ace.assignedStyle,
           cat.surface,
-          'team_trials'
+          'team_trials',
+          {
+            opponentContext: buildOpponentContextForDivision(cat.distance),
+            memoCache,
+            searchOverrides,
+            skipAlternatives: true,
+            skipParents: true,
+          }
         )
       : null;
     const metaDeck = metaBundle?.primaryDeck || null;
@@ -599,10 +767,10 @@ export function buildTeamTrialsMetaBenchmark({
       .map((sk) => ({ ...sk, arenaScore: scoreSkillForArena(sk) }))
       .sort((a, b) => b.arenaScore - a.arenaScore);
     const metaGoldCount = metaSkills.filter((s) => s.isGold).length;
-    const metaDeckContrib = Math.round((metaDeck?.deckScore || 0) * 1.4);
+    const metaDeckContrib = Math.round((metaDeck?.deckScore || 0) * deckWeight);
 
     const metaDivScore = metaUmas.reduce(
-      (sum, m) => sum + Math.round(m.suitability * 115 + metaDeckContrib + metaGoldCount * 350),
+      (sum, m) => sum + Math.round(m.suitability * suitWeight + metaDeckContrib + metaGoldCount * goldBonus),
       0
     );
     metaTotalScore += metaDivScore;
@@ -633,10 +801,11 @@ export function buildTeamTrialsMetaBenchmark({
       metaDeck,
       metaSkills,
       metaDivScore,
+      sourceMode: explicitMeta ? 'explicit_meta' : 'app_ideal_fallback',
+      sourceLabel: explicitMeta ? 'Meta de referência' : 'Referência ideal do app',
     });
   });
 
-  // Build Meta Cards Comparison (Owned Cards vs Meta SSR Cards)
   const ownedByType = new Map();
   const ownedByCharKey = new Map();
   (inventory.ownedCards || []).forEach((oc) => {
@@ -700,9 +869,10 @@ export function buildTeamTrialsMetaBenchmark({
         bestOwnedAlternative: bestAltSameType,
         sameCharAlternative: sameCharAlt,
         yourBestPower: yourCard ? yourCard.powerScore : 0,
-        powerPercent: metaPowerScore > 0
-          ? Math.min(100, Math.round(((yourCard ? yourCard.powerScore : 0) / metaPowerScore) * 100))
-          : 100,
+        powerPercent:
+          metaPowerScore > 0
+            ? Math.min(100, Math.round(((yourCard ? yourCard.powerScore : 0) / metaPowerScore) * 100))
+            : 100,
       };
     })
     .sort((a, b) => {
@@ -710,7 +880,6 @@ export function buildTeamTrialsMetaBenchmark({
       return b.metaPowerScore - a.metaPowerScore;
     });
 
-  // Attach slot-level Meta Comparison to every user Team Trials slot
   categories.forEach((cat) => {
     const metaDiv = metaDivisionsMap.get(cat.key);
     const userSlots = divisions[cat.key] || [];
@@ -752,8 +921,6 @@ export function buildTeamTrialsMetaBenchmark({
           matchStatus = 'owned_not_used';
         }
 
-        // Score metaCard in the exact same Uma/division context as myCard so identical
-        // card + LB produces the exact same trainingScore on both sides (B4).
         const contextualMetaScore = metaMaster
           ? this.scoreCardForBuild(
               { cardId: metaCard.cardId, uncapLevel: 4 },
@@ -765,6 +932,8 @@ export function buildTeamTrialsMetaBenchmark({
                 uma: slotUmaMaster,
                 goalMode: 'team_trials',
                 scenarioId,
+                opponentContext: buildOpponentContextForDivision(cat.distance),
+                memoCache,
               }
             )
           : null;
@@ -794,6 +963,8 @@ export function buildTeamTrialsMetaBenchmark({
       const metaAce = metaDiv.metaUmas[0];
 
       slot.metaComparison = {
+        sourceMode: metaDiv.sourceMode,
+        sourceLabel: metaDiv.sourceLabel,
         metaDeckScore,
         myDeckScore,
         deckMetaPercent,
@@ -825,6 +996,8 @@ export function buildTeamTrialsMetaBenchmark({
       label: cat.label,
       surface: cat.surface,
       distance: cat.distance,
+      sourceMode: metaDiv?.sourceMode || 'app_ideal_fallback',
+      sourceLabel: metaDiv?.sourceLabel || 'Referência ideal do app',
       slotsCount: userSlots.length,
       myDivScore,
       metaDivScore,
@@ -842,20 +1015,21 @@ export function buildTeamTrialsMetaBenchmark({
     };
   });
 
-  const overallMetaPercent = metaTotalScore > 0
-    ? Math.min(100, Math.round((totalUserScore / metaTotalScore) * 100))
-    : 0;
+  const overallMetaPercent =
+    metaTotalScore > 0 ? Math.min(100, Math.round((totalUserScore / metaTotalScore) * 100)) : 0;
 
   let tierProjection = 'Base Inicial (Foco em Completar 15 Umas & Cartas MLB)';
   if (overallMetaPercent >= 88) {
-    tierProjection = 'Class 6 Elite (Competitivo contra o Meta Global)';
+    tierProjection = 'Class 6 Elite (Competitivo contra referência MLB)';
   } else if (overallMetaPercent >= 74) {
     tierProjection = 'Class 6 / Class 5 Forte (Faltam ajustes finos de LB/Skills)';
   } else if (overallMetaPercent >= 55) {
-    tierProjection = 'Class 5 em Evolução (Priorize Cartas Meta & Empréstimos)';
+    tierProjection = 'Class 5 em Evolução (Priorize Cartas de Referência & Empréstimos)';
   }
 
   return {
+    sourceMode: usesExplicitMeta ? 'explicit_meta' : 'app_ideal_fallback',
+    sourceLabel: usesExplicitMeta ? 'Meta de referência' : 'Referência ideal do app',
     metaTotalScore,
     totalUserScore,
     overallMetaPercent,
@@ -870,6 +1044,11 @@ export function buildArenaGuideSlotForUma(
   umaId,
   { divisionKey = null, styleOverride = null, scenarioId = 'scenario_grandmasters' } = {}
 ) {
+  const ttCfg = metaWeights.teamTrials || {};
+  const suitWeight = ttCfg.suitabilityScoreWeight ?? 115;
+  const deckWeight = ttCfg.deckScoreWeight ?? 1.4;
+  const goldBonus = ttCfg.goldSkillScoreBonus ?? 350;
+
   const umaInstance = (inventory.ownedUmas || []).find((u) => u.umaId === umaId);
   const master = this.repo.getUma(umaId);
   if (!umaInstance || !master) return null;
@@ -882,24 +1061,23 @@ export function buildArenaGuideSlotForUma(
     { key: 'dirt', label: 'Dirt · Mile', surface: 'Dirt', distance: 'Mile' },
   ];
 
+  const bestStyleEntry = Object.entries(master.styleAptitude || {}).sort(
+    (a, b) => (RANK_SCORES[b[1]] || 0) - (RANK_SCORES[a[1]] || 0)
+  )[0] || ['FrontRunner', 'A'];
+
+  const chosenStyle =
+    styleOverride && styleOverride !== 'AUTO' && VALID_STYLES.includes(styleOverride)
+      ? styleOverride
+      : bestStyleEntry[0];
+
   const bestCat =
     categories.find((c) => c.key === divisionKey) ||
     categories
       .map((cat) => ({
         ...cat,
-        suitability: this.calculateUmaSuitability(umaInstance, cat.surface, cat.distance),
+        suitability: this.calculateUmaSuitability(umaInstance, cat.surface, cat.distance, chosenStyle),
       }))
       .sort((a, b) => b.suitability - a.suitability)[0];
-
-  const bestStyleEntry = Object.entries(master.styleAptitude || {}).sort(
-    (a, b) => (RANK_SCORES[b[1]] || 0) - (RANK_SCORES[a[1]] || 0)
-  )[0] || ['FrontRunner', 'A'];
-
-  const validStyles = new Set(['FrontRunner', 'PaceChaser', 'LateBloomer', 'EndRunner']);
-  const chosenStyle =
-    styleOverride && styleOverride !== 'AUTO' && validStyles.has(styleOverride)
-      ? styleOverride
-      : bestStyleEntry[0];
 
   const buildBundle = this.generateBestDecks(
     inventory,
@@ -908,19 +1086,10 @@ export function buildArenaGuideSlotForUma(
     bestCat.distance,
     chosenStyle,
     bestCat.surface,
-    'team_trials'
+    'team_trials',
+    { opponentContext: buildOpponentContextForDivision(bestCat.distance) }
   );
   const primaryDeck = buildBundle.primaryDeck;
-
-  const scoreSkillForArena = (sk) => {
-    let score = sk.fitScore || 75;
-    if (sk.sourceType === 'unique') score += 8;
-    if (sk.isGold) score += 10;
-    if (sk.hasEvolution && sk.unlocked) score += 5;
-    if (sk.role === 'Passiva (Verde)') score -= 18;
-    if (sk.role === 'Tática / Debuff') score -= 14;
-    return Math.round(score);
-  };
 
   const arenaSkills = [...(primaryDeck.prioritySkills || [])]
     .map((sk) => ({ ...sk, arenaScore: scoreSkillForArena(sk) }))
@@ -929,11 +1098,12 @@ export function buildArenaGuideSlotForUma(
   const suitabilityScore = this.calculateUmaSuitability(
     umaInstance,
     bestCat.surface,
-    bestCat.distance
+    bestCat.distance,
+    chosenStyle
   );
   const goldCount = arenaSkills.filter((s) => s.isGold).length;
-  const deckContrib = Math.round((primaryDeck.deckScore || 0) * 1.4);
-  const estimatedScore = Math.round(suitabilityScore * 115 + deckContrib + goldCount * 350);
+  const deckContrib = Math.round((primaryDeck.deckScore || 0) * deckWeight);
+  const estimatedScore = Math.round(suitabilityScore * suitWeight + deckContrib + goldCount * goldBonus);
 
   const guide = buildTeamTrialsUmaGuide({
     uma: master,
@@ -973,6 +1143,17 @@ export function buildArenaGuideSlotForUma(
     targetStats: primaryDeck.targetStats,
     inheritanceTips: primaryDeck.inheritanceTips,
     prioritySkills: arenaSkills,
+    portfolio: primaryDeck.portfolio,
+    explanation: {
+      breakdown: {
+        suitability: Math.round(suitabilityScore * suitWeight),
+        deckContrib,
+        goldBonus: goldCount * goldBonus,
+        portfolioNet: primaryDeck.portfolio?.netAdjustment || 0,
+        totalScore: estimatedScore,
+      },
+      topSwaps: [],
+    },
     metaComparison: null,
     guide,
   };

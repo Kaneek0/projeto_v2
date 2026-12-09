@@ -1,3 +1,4 @@
+import metaWeights from '../../data/meta_weights.json';
 import {
   APTITUDE_RANK_VALUE,
   DISTANCE_LABELS,
@@ -7,13 +8,26 @@ import {
   classifySkill,
   evaluateSkillFit,
   getEvolvedSkillsForUma,
+  getSkillMetaVersion,
   getSkillTier,
   isNonSkillStatHint,
 } from './classify';
+import {
+  getDuplicateDecayFactor,
+  getGoldEventExpectedMultiplier,
+} from './skillValue';
 
 export function evaluateCardGoldSkillsForBuild(
   card,
-  { distance, style, surface = 'Turf', goalMode = 'career' } = {}
+  {
+    distance,
+    style,
+    surface = 'Turf',
+    goalMode = 'career',
+    targetStamina = null,
+    opponentContext = null,
+    duplicateCount = 0,
+  } = {}
 ) {
   const goldSkills = Array.from(new Set(card?.goldSkillInfo?.goldSkills || [])).filter(
     (g) => g && !isNonSkillStatHint(g)
@@ -22,6 +36,7 @@ export function evaluateCardGoldSkillsForBuild(
   const isGuaranteed = goldSkillStatus === 'guaranteed';
   const isRng =
     goldSkillStatus === 'rng_skill' || goldSkillStatus === 'rng_chain_and_skill';
+  const goldMult = getGoldEventExpectedMultiplier(goldSkillStatus, duplicateCount);
 
   const evaluatedGolds = goldSkills
     .map((skillName) => {
@@ -31,6 +46,9 @@ export function evaluateCardGoldSkillsForBuild(
         surface,
         isGoldHint: true,
         goalMode,
+        targetStamina,
+        opponentContext,
+        strictDistance: true,
       });
       const metaCtx = evaluateSkillInMetaContext(skillName, {
         distance: 'ALL',
@@ -39,13 +57,19 @@ export function evaluateCardGoldSkillsForBuild(
       });
       const compatible = Boolean(fit);
       const fitScore = fit?.fitScore || 0;
+      const expectedScore = compatible
+        ? Math.round(fitScore * goldMult.expectedMultiplier)
+        : 0;
       const tier = compatible ? getSkillTier(fitScore) : metaCtx?.tier || 'B';
       return {
         skillName,
         compatible,
         fitScore,
+        expectedScore,
+        eventProbability: goldMult.probability,
         tier,
         role: fit?.role || metaCtx?.role || 'Velocidade',
+        groupId: fit?.groupId || null,
         reason: fit?.reason || metaCtx?.reason || '',
         distancesLabel: metaCtx?.distancesLabel || 'Todas',
         stylesLabel: metaCtx?.stylesLabel || 'Todas',
@@ -56,11 +80,12 @@ export function evaluateCardGoldSkillsForBuild(
     })
     .sort((a, b) => {
       if (a.compatible !== b.compatible) return a.compatible ? -1 : 1;
-      return b.fitScore - a.fitScore;
+      return b.expectedScore - a.expectedScore || b.fitScore - a.fitScore;
     });
 
   return {
     goldSkillStatus,
+    eventProbability: goldMult.probability,
     isGuaranteed,
     isRng,
     allGolds: evaluatedGolds,
@@ -69,33 +94,119 @@ export function evaluateCardGoldSkillsForBuild(
   };
 }
 
+const CARD_SYNERGY_CACHE = new WeakMap();
+
 export function scoreCardSkillSynergy(
   card,
   distance,
   style,
   surface = 'Turf',
-  goalMode = 'career'
+  goalMode = 'career',
+  options = {}
 ) {
+  const {
+    targetStamina = null,
+    opponentContext = null,
+    existingSkillCounts = null,
+    existingGroupCounts = null,
+  } = options || {};
+
+  const canCache =
+    card && typeof card === 'object' && !existingSkillCounts && !existingGroupCounts;
+  let cacheKey = null;
+  let cardBucket = null;
+  if (canCache) {
+    const oppKey = opponentContext
+      ? `${opponentContext.distance || ''}:${Array.isArray(opponentContext.styles) ? opponentContext.styles.join(',') : ''}`
+      : '';
+    cacheKey = `${getSkillMetaVersion()}|${distance}|${style}|${surface}|${goalMode}|${targetStamina ?? ''}|${oppKey}`;
+    cardBucket = CARD_SYNERGY_CACHE.get(card);
+    if (cardBucket) {
+      const hit = cardBucket.get(cacheKey);
+      if (hit) {
+        return {
+          synergyScore: hit.synergyScore,
+          matchedHints: [...hit.matchedHints],
+          debuffHints: [...hit.debuffHints],
+          goldSummary: hit.goldSummary,
+        };
+      }
+    } else {
+      cardBucket = new Map();
+      CARD_SYNERGY_CACHE.set(card, cardBucket);
+    }
+  }
+
+  const synCfg = metaWeights.skillValue?.synergyContribution || {};
+  const partialCfg = metaWeights.skillValue?.neighborDistanceCompatibility || {};
+  const partialDiscount = partialCfg.synergyDiscount ?? 0.45;
+  const maxSynergy = synCfg.maxSynergyScore ?? 185;
+  const maxMatchedHints = synCfg.maxMatchedHints ?? 6;
+
   const hints = card?.hints || [];
   const goldSkills = card?.goldSkillInfo?.goldSkills || [];
   const goldStatus = card?.goldSkillInfo?.goldSkillStatus || 'none';
   const hintSet = new Set(hints);
   let synergy = 0;
   const matchedHints = [];
+  const debuffHints = [];
+
+  const localSkillCounts = new Map(existingSkillCounts || []);
+  const localGroupCounts = new Map(existingGroupCounts || []);
+
+  const nextDuplicateCount = (skillName, groupId) => {
+    const skKey = String(skillName || '').trim().toLowerCase();
+    const skCount = localSkillCounts.get(skKey) || 0;
+    const grpCount = groupId ? localGroupCounts.get(groupId) || 0 : 0;
+    localSkillCounts.set(skKey, skCount + 1);
+    if (groupId) localGroupCounts.set(groupId, grpCount + 1);
+    return Math.max(skCount, grpCount);
+  };
 
   hints.forEach((hintName) => {
-    const evaluated = evaluateSkillFit(hintName, { distance, style, surface, goalMode });
+    const evaluated = evaluateSkillFit(hintName, {
+      distance,
+      style,
+      surface,
+      goalMode,
+      targetStamina,
+      opponentContext,
+    });
     if (!evaluated) return;
 
+    const dupCount = nextDuplicateCount(evaluated.skillName, evaluated.groupId);
+    const dupDecay = getDuplicateDecayFactor(dupCount);
+
     let contribution = 0;
-    if (evaluated.fitScore >= 92) contribution = 22;
-    else if (evaluated.fitScore >= 82) contribution = 15;
-    else if (evaluated.fitScore >= 72) contribution = 9;
-    else if (evaluated.role !== 'Tática / Debuff') contribution = 4;
+    if (evaluated.role === 'Tática / Debuff') {
+      contribution =
+        evaluated.fitScore >= 65
+          ? synCfg.debuffTier65 ?? 9
+          : synCfg.debuffBase ?? 5;
+    } else if (evaluated.fitScore >= 92) {
+      contribution = synCfg.tier92 ?? 22;
+    } else if (evaluated.fitScore >= 82) {
+      contribution = synCfg.tier82 ?? 15;
+    } else if (evaluated.fitScore >= 72) {
+      contribution = synCfg.tier72 ?? 9;
+    } else {
+      contribution = synCfg.tier58 ?? 4;
+    }
+
+    if (evaluated.isPartialDistance) {
+      contribution *= partialDiscount;
+    }
+    contribution *= dupDecay;
 
     synergy += contribution;
-    if (evaluated.role !== 'Tática / Debuff') {
-      matchedHints.push(evaluated);
+    const hintEntry = {
+      ...evaluated,
+      isDebuff: evaluated.role === 'Tática / Debuff',
+      duplicateDecay: dupDecay,
+    };
+    matchedHints.push(hintEntry);
+    if (hintEntry.isDebuff) {
+      debuffHints.push(hintEntry);
     }
   });
 
@@ -104,6 +215,8 @@ export function scoreCardSkillSynergy(
     style,
     surface,
     goalMode,
+    targetStamina,
+    opponentContext,
   });
 
   goldSkills.forEach((goldName) => {
@@ -114,43 +227,67 @@ export function scoreCardSkillSynergy(
       surface,
       isGoldHint: true,
       goalMode,
+      targetStamina,
+      opponentContext,
     });
     if (!evaluated) return;
 
-    let baseContrib = 14;
-    if (evaluated.fitScore >= 96) baseContrib = 38;
-    else if (evaluated.fitScore >= 88) baseContrib = 30;
-    else if (evaluated.fitScore >= 78) baseContrib = 22;
+    const dupCount = nextDuplicateCount(evaluated.skillName, evaluated.groupId);
+    const goldMult = getGoldEventExpectedMultiplier(goldStatus, dupCount);
 
-    let reliability = 1.0;
-    if (goldStatus === 'guaranteed') {
-      reliability = 1.2;
-    } else if (goldStatus === 'rng_skill') {
-      reliability = evaluated.fitScore >= 94 ? 0.88 : 0.72;
-    } else if (goldStatus === 'rng_chain_and_skill') {
-      reliability = evaluated.fitScore >= 94 ? 0.74 : 0.58;
+    let baseContrib = synCfg.goldBase ?? 14;
+    if (evaluated.fitScore >= 96) baseContrib = synCfg.goldTier96 ?? 38;
+    else if (evaluated.fitScore >= 88) baseContrib = synCfg.goldTier88 ?? 30;
+    else if (evaluated.fitScore >= 78) baseContrib = synCfg.goldTier78 ?? 22;
+
+    if (evaluated.isPartialDistance) {
+      baseContrib *= partialDiscount;
     }
 
-    synergy += baseContrib * reliability;
-    if (evaluated.role !== 'Tática / Debuff') {
-      matchedHints.push({
-        ...evaluated,
-        isEventGold: true,
-        goldSkillStatus: goldStatus,
-      });
+    synergy += baseContrib * goldMult.expectedMultiplier;
+    const goldEntry = {
+      ...evaluated,
+      isEventGold: true,
+      isDebuff: evaluated.role === 'Tática / Debuff',
+      goldSkillStatus: goldStatus,
+      eventProbability: goldMult.probability,
+      duplicateDecay: goldMult.duplicateFactor,
+    };
+    matchedHints.push(goldEntry);
+    if (goldEntry.isDebuff) {
+      debuffHints.push(goldEntry);
     }
   });
 
   matchedHints.sort((a, b) => {
     if (Boolean(a.isEventGold) !== Boolean(b.isEventGold)) return a.isEventGold ? -1 : 1;
+    if (Boolean(a.isDebuff) !== Boolean(b.isDebuff)) return a.isDebuff ? 1 : -1;
     return b.fitScore - a.fitScore;
   });
 
-  return {
-    synergyScore: Math.min(Math.round(synergy), 185),
-    matchedHints: matchedHints.slice(0, 5),
+  // Garante visibilidade de ao menos 1 debuff quando a carta entrega debuff relevante
+  const topHints = matchedHints.slice(0, maxMatchedHints);
+  if (debuffHints.length > 0 && !topHints.some((h) => h.isDebuff)) {
+    const bestDebuff = debuffHints.slice().sort((a, b) => b.fitScore - a.fitScore)[0];
+    if (topHints.length >= maxMatchedHints) {
+      topHints[topHints.length - 1] = bestDebuff;
+    } else {
+      topHints.push(bestDebuff);
+    }
+  }
+
+  const result = {
+    synergyScore: Math.min(Math.round(synergy), maxSynergy),
+    matchedHints: topHints,
+    debuffHints,
     goldSummary: goldEval,
   };
+
+  if (canCache && cardBucket && cacheKey) {
+    cardBucket.set(cacheKey, result);
+  }
+
+  return result;
 }
 
 export function recommendSkillsForBuild({
@@ -161,6 +298,8 @@ export function recommendSkillsForBuild({
   style,
   surface: surfaceOverride,
   goalMode = 'career',
+  targetStamina = null,
+  opponentContext = null,
 }) {
   const surface =
     surfaceOverride ||
@@ -202,7 +341,6 @@ export function recommendSkillsForBuild({
       collected.set(entry.skillName, normalizedEntry);
       return;
     }
-    // Prefer unlocked or higher score source, while keeping Uma and Card sources separated
     const mergedSources = Array.from(new Set([...existing.sources, ...normalizedEntry.sources]));
     const mergedUmaSources = Array.from(
       new Set([...(existing.umaSources || []), ...normalizedEntry.umaSources])
@@ -231,10 +369,14 @@ export function recommendSkillsForBuild({
   };
 
   const withGoalNote = (fit) => {
-    if (goalMode === 'team_trials' && fit.role === 'Passiva (Verde)') {
-      return `${fit.reason} (Em Team Trials, passivas verdes não geram bônus de ativação.)`;
+    let base = fit.reason;
+    if (fit.isPartialDistance && fit.matchedNeighborDistance) {
+      base = `${base} (Compatibilidade parcial via ${fit.matchedNeighborDistance}).`;
     }
-    return fit.reason;
+    if (goalMode === 'team_trials' && fit.role === 'Passiva (Verde)') {
+      return `${base} (Em Team Trials, passivas verdes não geram bônus de ativação.)`;
+    }
+    return base;
   };
 
   // 1. Unique skill
@@ -268,6 +410,8 @@ export function recommendSkillsForBuild({
       surface,
       isGoldHint: sk.isGold,
       goalMode,
+      targetStamina,
+      opponentContext,
     });
     const evoFit = primaryEvolution
       ? evaluateSkillFit(primaryEvolution.name, {
@@ -277,6 +421,8 @@ export function recommendSkillsForBuild({
           isGoldHint: true,
           isEvolvedHint: true,
           goalMode,
+          targetStamina,
+          opponentContext,
         })
       : null;
     const bestFit = evoFit || fit;
@@ -294,6 +440,7 @@ export function recommendSkillsForBuild({
       skillName: sk.skillName,
       role: bestFit.role,
       isGold: sk.isGold,
+      groupId: bestFit.groupId || null,
       hasEvolution,
       evolvedSkill: primaryEvolution,
       evolvedSkills: matchedEvos,
@@ -310,12 +457,20 @@ export function recommendSkillsForBuild({
 
   // 3. Innate skills
   (uma?.innateSkills || []).forEach((skName) => {
-    const fit = evaluateSkillFit(skName, { distance, style, surface, goalMode });
+    const fit = evaluateSkillFit(skName, {
+      distance,
+      style,
+      surface,
+      goalMode,
+      targetStamina,
+      opponentContext,
+    });
     if (!fit) return;
     upsertSkill({
       skillName: skName,
       role: fit.role,
       isGold: fit.isGold,
+      groupId: fit.groupId || null,
       fitScore: fit.fitScore + 2,
       sourceType: 'innate',
       sources: ['Nativa da Uma'],
@@ -330,14 +485,24 @@ export function recommendSkillsForBuild({
     if (!card) return;
     const hintSet = new Set(card.hints || []);
     const goldStatus = card.goldSkillInfo?.goldSkillStatus || 'none';
+    const goldProbs = metaWeights.goldEvents?.eventProbabilities || {};
+    const goldProb = goldProbs[goldStatus] ?? 1.0;
 
     (card.hints || []).forEach((hintName) => {
-      const fit = evaluateSkillFit(hintName, { distance, style, surface, goalMode });
+      const fit = evaluateSkillFit(hintName, {
+        distance,
+        style,
+        surface,
+        goalMode,
+        targetStamina,
+        opponentContext,
+      });
       if (!fit) return;
       upsertSkill({
         skillName: hintName,
         role: fit.role,
         isGold: fit.isGold,
+        groupId: fit.groupId || null,
         fitScore: fit.fitScore + (deckItem.isRental ? 2 : 0),
         sourceType: 'card',
         sources: [card.name],
@@ -354,27 +519,23 @@ export function recommendSkillsForBuild({
         surface,
         isGoldHint: true,
         goalMode,
+        targetStamina,
+        opponentContext,
       });
       if (!fit) return;
-      const rngAdj =
-        goldStatus === 'guaranteed'
-          ? 4
-          : goldStatus === 'rng_skill'
-            ? -2
-            : goldStatus === 'rng_chain_and_skill'
-              ? -5
-              : 0;
+      const expectedGoldScore = Math.round(fit.fitScore * goldProb) + (deckItem.isRental ? 2 : 0);
       const goldNote =
         goldStatus === 'guaranteed'
           ? ' (Evento Gold garantido da carta.)'
           : goldStatus === 'rng_skill' || goldStatus === 'rng_chain_and_skill'
-            ? ' (Evento Gold da carta · via RNG, alto valor quando ativa.)'
+            ? ` (Evento Gold da carta · prob. ~${Math.round(goldProb * 100)}%, alto valor quando ativa.)`
             : '';
       upsertSkill({
         skillName: goldName,
         role: fit.role,
         isGold: true,
-        fitScore: fit.fitScore + rngAdj + (deckItem.isRental ? 2 : 0),
+        groupId: fit.groupId || null,
+        fitScore: expectedGoldScore,
         sourceType: 'card',
         sources: [card.name],
         unlocked: true,
@@ -399,9 +560,9 @@ export function recommendSkillsForBuild({
       };
     });
 
-  // Keep a well-balanced top selection (avoid flooding with 15 green/debuff skills)
+  // Mantém seleção equilibrada sem inundar de verdes/debuffs, mas garantindo espaço para debuffs úteis
   const coreSkills = ranked.filter((s) => s.role !== 'Tática / Debuff').slice(0, 16);
-  const tacticalSkills = ranked.filter((s) => s.role === 'Tática / Debuff').slice(0, 2);
+  const tacticalSkills = ranked.filter((s) => s.role === 'Tática / Debuff').slice(0, 3);
   const finalSkills = [...coreSkills, ...tacticalSkills];
 
   // Build inheritance / spark tips tailored to distance, style & goalMode
@@ -574,6 +735,7 @@ export function analyzeUmaForRace({ uma, umaInstance, surface = 'Turf', distance
       style,
       surface,
       isGoldHint: sk.isGold,
+      strictDistance: true,
     });
     const evoFit = primaryEvolution
       ? evaluateSkillFit(primaryEvolution.name, {
@@ -582,6 +744,7 @@ export function analyzeUmaForRace({ uma, umaInstance, surface = 'Turf', distance
           surface,
           isGoldHint: true,
           isEvolvedHint: true,
+          strictDistance: true,
         })
       : null;
     const activeFit = evoFit || fit;
@@ -605,7 +768,12 @@ export function analyzeUmaForRace({ uma, umaInstance, surface = 'Turf', distance
 
   const innateSkills = (uma.innateSkills || []).map((skillName) => {
     const meta = classifySkill(skillName, false);
-    const fit = evaluateSkillFit(skillName, { distance, style, surface });
+    const fit = evaluateSkillFit(skillName, {
+      distance,
+      style,
+      surface,
+      strictDistance: true,
+    });
     return {
       skillName,
       role: meta.role,
@@ -784,6 +952,7 @@ export function evaluateSkillInMetaContext(
         surface: meta.surface || 'Turf',
         isGoldHint: meta.isGold || isGoldHint,
         isEvolvedHint: meta.isEvolved,
+        strictDistance: true,
       });
       if (fit) {
         compatible = true;
