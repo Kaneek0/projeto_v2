@@ -36,9 +36,9 @@ export function CompareTab(props) {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap justify-between items-start gap-4">
-        <div>
+    <div className="space-y-6 min-w-0">
+      <div className="flex flex-wrap justify-between items-start gap-4 min-w-0">
+        <div className="min-w-0">
           <h2 className="text-2xl font-display font-extrabold text-ink">
             Cartas, Meta &amp; Guia de Upgrades
           </h2>
@@ -57,7 +57,7 @@ export function CompareTab(props) {
       </div>
 
       {compareMode !== 'upgrades' && (
-        <Panel accent="none" className="p-4 flex flex-wrap items-center gap-3">
+        <Panel accent="none" className="p-3 sm:p-4 flex flex-wrap items-center gap-3">
           <div className="text-xs font-extrabold text-ink-secondary uppercase mr-1">
             Filtro de Corrida (Meta):
           </div>

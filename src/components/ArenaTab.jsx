@@ -143,7 +143,7 @@ export default function ArenaTab({
 
       {/* COMPARATIVO COM O META ATUAL */}
       {metaBenchmark && (
-        <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-4 sm:p-5 space-y-3">
+        <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-3 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="text-xs font-extrabold tracen-scenario-link uppercase tracking-wide">
@@ -155,7 +155,7 @@ export default function ArenaTab({
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-right">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-left sm:text-right">
               <div>
                 <span className="text-2xs text-ink-muted font-bold uppercase block">Seu Time</span>
                 <span className="text-base font-black font-mono text-ink tabular-nums">

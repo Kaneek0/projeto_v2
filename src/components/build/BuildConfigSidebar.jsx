@@ -25,8 +25,8 @@ export default function BuildConfigSidebar({
   setExpandedSwapSlot,
 }) {
   return (
-    <Panel accent="scenario" className="p-5 space-y-4 h-fit">
-      <div className="flex items-center justify-between tracen-scenario-underline pb-3">
+    <Panel accent="scenario" className="p-3 sm:p-5 space-y-4 h-fit min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 tracen-scenario-underline pb-3">
         <div>
           <h3 className="font-display font-extrabold text-lg text-ink">
             Configuração da Build
@@ -88,7 +88,11 @@ export default function BuildConfigSidebar({
             accentClass="text-sakura"
           >
             <div className="space-y-3">
-              <UmaStarStatsBar master={targetMaster} starLevel={effectiveInstance.starUnlock} />
+              <UmaStarStatsBar
+                master={targetMaster}
+                starLevel={effectiveInstance.starUnlock}
+                layout="rows"
+              />
               <UmaAptitudesPanel
                 master={targetMaster}
                 highlightDistance={buildParams.distance}

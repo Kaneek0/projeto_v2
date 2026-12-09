@@ -460,6 +460,15 @@
   .tracen-scroll-fade-left {
     background: linear-gradient(to right, var(--subsurface) 15%, transparent);
   }
+
+  .tracen-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .tracen-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

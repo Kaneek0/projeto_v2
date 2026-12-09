@@ -200,3 +200,120 @@ export function assertValidMaster(master) {
   }
   return result;
 }
+
+const VALID_SKILL_ROLES = new Set([
+  'Velocidade',
+  'Aceleração',
+  'Recuperação',
+  'Largada / Posição',
+  'Passiva (Verde)',
+  'Tática / Debuff',
+]);
+const VALID_SKILL_RARITIES = new Set(['white', 'gold', 'unique']);
+const VALID_SKILL_DISTANCES = new Set(['Sprint', 'Mile', 'Medium', 'Long']);
+const VALID_SKILL_STYLES = new Set(['FrontRunner', 'PaceChaser', 'LateBloomer', 'EndRunner']);
+const VALID_SKILL_SURFACES = new Set(['Turf', 'Dirt']);
+const VALID_CONDITION_PHASES = new Set(['opening', 'middle', 'late', 'passive', 'any']);
+
+/**
+ * Valida skill_meta.json mantendo retrocompatibilidade com o formato v1
+ * (apenas role/distances/styles/surface/rarity/isEvolved) e validando os campos aditivos v2.
+ */
+export function validateSkillMeta(skillMeta) {
+  const errors = [];
+
+  if (!skillMeta || typeof skillMeta !== 'object') {
+    pushError(errors, 'skillMeta', 'root', 'root', 'Objeto skill_meta inválido.');
+    return { valid: false, errors };
+  }
+
+  if (!skillMeta.byId || typeof skillMeta.byId !== 'object' || Object.keys(skillMeta.byId).length === 0) {
+    pushError(errors, 'skillMeta', 'byId', 'byId', 'Mapa byId ausente ou vazio.');
+  } else {
+    for (const [key, entry] of Object.entries(skillMeta.byId)) {
+      const id = entry?.id || key;
+      if (!entry || typeof entry !== 'object') {
+        pushError(errors, 'skill', id, 'entry', 'Entrada de skill inválida.');
+        continue;
+      }
+      if (typeof entry.id !== 'string' || !entry.id.trim()) {
+        pushError(errors, 'skill', id, 'id', 'ID da skill ausente.');
+      }
+      if (typeof entry.name !== 'string') {
+        pushError(errors, 'skill', id, 'name', 'Nome da skill inválido.');
+      }
+      if (!VALID_SKILL_ROLES.has(entry.role)) {
+        pushError(errors, 'skill', id, 'role', `Papel inválido: ${entry.role}`);
+      }
+      if (!VALID_SKILL_RARITIES.has(entry.rarity)) {
+        pushError(errors, 'skill', id, 'rarity', `Raridade inválida: ${entry.rarity}`);
+      }
+      if (typeof entry.isEvolved !== 'boolean') {
+        pushError(errors, 'skill', id, 'isEvolved', 'isEvolved deve ser booleano.');
+      }
+      if (entry.distances !== null && entry.distances !== undefined) {
+        if (!Array.isArray(entry.distances) || entry.distances.some((d) => !VALID_SKILL_DISTANCES.has(d))) {
+          pushError(errors, 'skill', id, 'distances', 'distances contém valor inválido.');
+        }
+      }
+      if (entry.styles !== null && entry.styles !== undefined) {
+        if (!Array.isArray(entry.styles) || entry.styles.some((s) => !VALID_SKILL_STYLES.has(s))) {
+          pushError(errors, 'skill', id, 'styles', 'styles contém valor inválido.');
+        }
+      }
+      if (entry.surface !== null && entry.surface !== undefined && !VALID_SKILL_SURFACES.has(entry.surface)) {
+        pushError(errors, 'skill', id, 'surface', `surface inválida: ${entry.surface}`);
+      }
+
+      // Campos aditivos v2 (opcionais para compatibilidade v1)
+      if (entry.effects !== undefined) {
+        if (!Array.isArray(entry.effects)) {
+          pushError(errors, 'skill', id, 'effects', 'effects deve ser um array.');
+        } else {
+          for (const eff of entry.effects) {
+            if (!eff || !isFiniteNumber(eff.type) || !isFiniteNumber(eff.value)) {
+              pushError(errors, 'skill', id, 'effects', 'Efeito inválido (type/value numérico obrigatório).');
+              break;
+            }
+          }
+        }
+      }
+      if (entry.duration !== undefined && entry.duration !== null && !isFiniteNumber(entry.duration)) {
+        pushError(errors, 'skill', id, 'duration', 'duration deve ser número ou null.');
+      }
+      if (entry.cost !== undefined && entry.cost !== null && !isFiniteNumber(entry.cost)) {
+        pushError(errors, 'skill', id, 'cost', 'cost deve ser número ou null.');
+      }
+      if (entry.groupId !== undefined && entry.groupId !== null && typeof entry.groupId !== 'string') {
+        pushError(errors, 'skill', id, 'groupId', 'groupId deve ser string.');
+      }
+      if (entry.condition !== undefined && entry.condition !== null) {
+        if (typeof entry.condition !== 'object' || !VALID_CONDITION_PHASES.has(entry.condition.phase)) {
+          pushError(errors, 'skill', id, 'condition.phase', 'condition.phase inválido.');
+        }
+      }
+    }
+  }
+
+  if (!skillMeta.byName || typeof skillMeta.byName !== 'object' || Object.keys(skillMeta.byName).length === 0) {
+    pushError(errors, 'skillMeta', 'byName', 'byName', 'Índice byName ausente ou vazio.');
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+  };
+}
+
+export function assertValidSkillMeta(skillMeta) {
+  const result = validateSkillMeta(skillMeta);
+  if (!result.valid) {
+    const preview = result.errors
+      .slice(0, 20)
+      .map((e) => `[${e.entity}:${e.id}] ${e.field}: ${e.message}`)
+      .join('\n');
+    throw new Error(`Validação do skill_meta falhou (${result.errors.length} erro(s)):\n${preview}`);
+  }
+  return result;
+}
+

@@ -271,7 +271,7 @@ export default function UmaMoeParentsPanel({
                           {sp.source === 'friend' ? 'Empréstimo' : 'Meu Legado'}
                         </span>
                       </div>
-                      <div className="text-2xs text-ink-secondary truncate">
+                      <div className="text-2xs text-ink-secondary break-words">
                         Ult: {sp.uniqueSkillName} · Afinidade +{sp.aff2ToTarget}
                         {sp.lineageAffinity?.grandparentBonus > 0
                           ? ` (+${sp.lineageAffinity.grandparentBonus} Avós)`
@@ -364,7 +364,7 @@ export default function UmaMoeParentsPanel({
                 )}
 
                 {sp.note && (
-                  <div className="text-2xs text-ink-secondary truncate">
+                  <div className="text-2xs text-ink-secondary break-words">
                     {sp.note}
                   </div>
                 )}
@@ -394,7 +394,7 @@ export default function UmaMoeParentsPanel({
                   <div className="font-bold text-ink truncate">
                     {bp.uma.name}
                   </div>
-                  <div className="text-2xs text-ink-secondary truncate">
+                  <div className="text-2xs text-ink-secondary break-words">
                     Apt {bp.affinityScore}% · {bp.uniqueSkillName}
                   </div>
                 </div>

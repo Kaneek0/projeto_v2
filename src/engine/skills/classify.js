@@ -184,7 +184,7 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
       role: override.role,
       distances: override.distances,
       styles: override.styles,
-      surface: override.surface || null,
+      surface: override.surface || skillMeta?.surface || null,
       isGold,
       isEvolved,
       baseSkillName: evolvedInfo?.baseSkillName || null,
@@ -193,6 +193,11 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
       evoUmas: evolvedInfo?.umaNames || [],
       basePower: override.basePower + (isGold ? 6 : 0) + (isEvolved ? 8 : 0),
       reason: override.reason,
+      effects: skillMeta?.effects || null,
+      duration: skillMeta?.duration ?? null,
+      condition: skillMeta?.condition || null,
+      cost: skillMeta?.cost ?? null,
+      groupId: skillMeta?.groupId || null,
     };
   }
 
@@ -246,6 +251,11 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
       evoUmas: evolvedInfo.umaNames || [],
       basePower,
       reason,
+      effects: skillMeta?.effects || baseSkillMeta?.effects || null,
+      duration: skillMeta?.duration ?? baseSkillMeta?.duration ?? null,
+      condition: skillMeta?.condition || baseSkillMeta?.condition || null,
+      cost: skillMeta?.cost ?? baseSkillMeta?.cost ?? null,
+      groupId: skillMeta?.groupId || baseSkillMeta?.groupId || null,
     };
   }
 
@@ -273,6 +283,19 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
   if (role === 'Passiva (Verde)') basePower = isGold ? 78 : 65;
   if (role === 'Tática / Debuff') basePower = isGold ? 68 : 48;
 
+  // Ajuste preliminar pela magnitude real em skill_meta.json quando disponível (Fase 1; substituído por skillValue em Fase 2)
+  if (skillMeta?.effects?.length > 0) {
+    const primaryEffect = skillMeta.effects[0];
+    if (role === 'Velocidade' && primaryEffect.type === 27) {
+      const durFactor = skillMeta.duration > 0 ? Math.min(1.25, skillMeta.duration / 2.4) : 1;
+      basePower = Math.round(Math.min(104, (primaryEffect.value >= 3500 ? 90 : 74) * Math.max(0.85, durFactor)));
+    } else if (role === 'Aceleração' && primaryEffect.type === 31) {
+      basePower = primaryEffect.value >= 3500 ? 92 : 76;
+    } else if (role === 'Recuperação' && primaryEffect.type === 9 && primaryEffect.value > 0) {
+      basePower = primaryEffect.value >= 500 ? 92 : 74;
+    }
+  }
+
   let reason = `Skill de ${role.toLowerCase()} compatível com a build.`;
   if (role === 'Passiva (Verde)') {
     reason = isGold
@@ -284,6 +307,11 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
     reason = 'Ajuda a estabilizar o consumo de Stamina até a reta final.';
   } else if (role === 'Aceleração') {
     reason = 'Impulsiona a aceleração na transição para o sprint final.';
+  } else if (role === 'Largada / Posição') {
+    reason =
+      skillMeta?.effects?.some((e) => e.type === 8)
+        ? 'Skill ativa de campo de visão e posicionamento (evita bloqueios; não é passiva verde).'
+        : 'Melhora largada, troca de faixa ou posicionamento na corrida.';
   }
 
   return {
@@ -300,6 +328,11 @@ export function classifySkill(skillName, isGoldHint = false, isEvolvedHint = fal
     evoUmas: [],
     basePower,
     reason,
+    effects: skillMeta?.effects || null,
+    duration: skillMeta?.duration ?? null,
+    condition: skillMeta?.condition || null,
+    cost: skillMeta?.cost ?? null,
+    groupId: skillMeta?.groupId || null,
   };
 }
 

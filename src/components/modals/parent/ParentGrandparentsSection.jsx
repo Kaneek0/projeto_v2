@@ -145,7 +145,7 @@ export default function ParentGrandparentsSection({
                       <div className="text-xs font-extrabold text-ink truncate">
                         {gpMaster.name}
                       </div>
-                      <div className="text-2xs text-ink-secondary truncate">
+                      <div className="text-2xs text-ink-secondary break-words">
                         {gpMaster.title ? `[${gpMaster.title}]` : ''}
                         {gpMaster.uniqueSkillName ? ` · Ult: ${gpMaster.uniqueSkillName}` : ''}
                       </div>

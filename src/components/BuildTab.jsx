@@ -402,7 +402,7 @@ export default function BuildTab({
       />
 
       {targetMaster && activeAnalysis && activeDeck ? (
-        <div className="lg:col-span-2 space-y-5">
+        <div className="lg:col-span-2 min-w-0 space-y-5">
           <BuildHeroSummary
             buildParams={buildParams}
             targetMaster={targetMaster}
@@ -418,7 +418,7 @@ export default function BuildTab({
           <Panel
             scenarioId={buildParams.scenarioId}
             accent="scenario"
-            className="p-5 space-y-5"
+            className="p-3 sm:p-5 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
               <div>

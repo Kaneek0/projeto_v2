@@ -16,14 +16,18 @@ export default function SectionDrawer({
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   const headerPadClass =
-    variant === 'panel' ? 'px-5 py-4' : variant === 'inline' ? 'pb-1' : 'px-4 py-3';
+    variant === 'panel'
+      ? 'px-3 py-3 sm:px-5 sm:py-4'
+      : variant === 'inline'
+        ? 'pb-1'
+        : 'px-3 py-2.5 sm:px-4 sm:py-3';
 
   const bodyPadClass =
     variant === 'panel'
-      ? 'px-5 pb-5 pt-3.5 border-t border-line'
+      ? 'px-3 pb-3 pt-3 sm:px-5 sm:pb-5 sm:pt-3.5 border-t border-line'
       : variant === 'inline'
         ? 'pt-3'
-        : 'px-4 pb-4 pt-3 border-t border-line';
+        : 'px-3 pb-3 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3 border-t border-line';
 
   const content = (
     <>
@@ -32,7 +36,7 @@ export default function SectionDrawer({
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
-          className="flex items-center gap-2.5 text-left group min-w-0 flex-1 rounded-control"
+          className="flex items-center gap-2.5 text-left group min-w-0 basis-[200px] flex-1 rounded-control"
         >
           <span
             className={`p-1.5 rounded-chip bg-surface border border-line-strong ${accentClass} group-hover:border-current transition-colors shrink-0`}

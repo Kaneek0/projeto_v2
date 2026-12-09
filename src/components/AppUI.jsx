@@ -223,7 +223,64 @@ export default function AppUI() {
 
   const lastMainTabRef = useRef('inventory');
   const arenaDetailRef = useRef(null);
+  const mobileNavRef = useRef(null);
+  const [mobileNavFade, setMobileNavFade] = useState({ left: false, right: false });
   const syncedInitialFitRef = useRef(false);
+
+  const updateMobileNavFade = useCallback(() => {
+    const el = mobileNavRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setMobileNavFade({
+      left: el.scrollLeft > 4,
+      right: maxScroll > 4 && el.scrollLeft < maxScroll - 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!isRepoReady) return undefined;
+    updateMobileNavFade();
+    const el = mobileNavRef.current;
+    if (!el) return undefined;
+
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateMobileNavFade) : null;
+    if (ro) ro.observe(el);
+    window.addEventListener('resize', updateMobileNavFade);
+
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', updateMobileNavFade);
+    };
+  }, [isRepoReady, updateMobileNavFade]);
+
+  useEffect(() => {
+    if (!isRepoReady) return undefined;
+    const el = mobileNavRef.current;
+    if (!el) return undefined;
+    const activeEl = el.querySelector('[aria-current="page"]');
+    if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      activeEl.scrollIntoView({
+        inline: 'center',
+        block: 'nearest',
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
+    const frameId =
+      typeof requestAnimationFrame === 'function'
+        ? requestAnimationFrame(updateMobileNavFade)
+        : null;
+    updateMobileNavFade();
+    return () => {
+      if (frameId !== null && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(frameId);
+      }
+    };
+  }, [isRepoReady, ui.activeTab, updateMobileNavFade]);
 
   useEffect(() => {
     if (!isRepoReady || syncedInitialFitRef.current) return;
@@ -371,7 +428,7 @@ export default function AppUI() {
         <h1 className="sr-only">CarotLabs — Otimizador de Builds para Uma Musume</h1>
         <header className="sticky top-0 z-40 tracen-track-header">
           <div aria-hidden="true" className="h-1 w-full bg-turf-solid" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
             <CarotLabsLogo size="md" />
             <div className="hidden lg:flex items-center gap-2">
               <div className="h-7 w-24 rounded-control tracen-track-skeleton border border-line" />
@@ -385,11 +442,11 @@ export default function AppUI() {
           </div>
         </header>
 
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+        <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
           <div
             role="status"
             aria-live="polite"
-            className="bg-surface border border-line border-t-4 border-t-turf-solid rounded-card shadow-paper p-5 sm:p-6 space-y-4"
+            className="bg-surface border border-line border-t-4 border-t-turf-solid rounded-card shadow-paper p-3 sm:p-6 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="h-6 w-56 rounded-chip tracen-track-skeleton border border-line" />
@@ -415,7 +472,7 @@ export default function AppUI() {
     <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans">
       <header className="sticky top-0 z-40 tracen-track-header">
         <div aria-hidden="true" className="h-1 w-full bg-turf-solid" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
           <button
             type="button"
             onClick={() => setActiveTab('inventory')}
@@ -518,8 +575,10 @@ export default function AppUI() {
 
         <div className="relative lg:hidden border-t border-line bg-subsurface">
           <nav
+            ref={mobileNavRef}
             aria-label="Navegação mobile"
-            className="px-3 pr-8 py-1.5 flex items-center gap-1.5 overflow-x-auto snap-x snap-proximity scroll-px-3"
+            onScroll={updateMobileNavFade}
+            className="tracen-no-scrollbar px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto snap-x snap-proximity scroll-px-3"
           >
             {NAV_ITEMS.map((tab) => {
               const Icon = tab.icon;
@@ -542,14 +601,22 @@ export default function AppUI() {
               );
             })}
           </nav>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 tracen-scroll-fade-right"
-          />
+          {mobileNavFade.left && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-8 tracen-scroll-fade-left"
+            />
+          )}
+          {mobileNavFade.right && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-8 tracen-scroll-fade-right"
+            />
+          )}
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-5">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 py-4 sm:p-6 space-y-5">
         <h1 className="sr-only">CarotLabs — Otimizador de Builds para Uma Musume</h1>
         {statusBanner && (
           <div
@@ -746,7 +813,7 @@ export default function AppUI() {
       </main>
 
       <footer className="mt-auto border-t border-line bg-surface">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
           <span className="inline-flex items-center gap-2 font-semibold">
             <CarotLabsLogo size="sm" />
             <span>· Academia Tracen · Otimizador Global</span>

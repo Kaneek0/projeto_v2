@@ -216,7 +216,7 @@ export default function ParentWhiteSparksSection({
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="relative flex-1 min-w-[200px]">
+          <div className="relative min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
             <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2" />
             <Input
               type="text"
@@ -337,7 +337,7 @@ export default function ParentWhiteSparksSection({
         </div>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex flex-col sm:flex-row gap-2">
         <Input
           type="text"
           value={customWhiteSpark}

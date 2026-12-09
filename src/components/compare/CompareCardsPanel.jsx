@@ -170,7 +170,7 @@ export default function CompareCardsPanel({
                 {' vs '}
                 <span className="text-sky">{bestSkillScoreB}</span>
               </div>
-              <div className="text-2xs font-bold text-turf truncate">
+              <div className="text-2xs font-bold text-turf break-words">
                 {bestSkillScoreA === bestSkillScoreB
                   ? 'Empate em skills'
                   : bestSkillScoreA > bestSkillScoreB
@@ -331,7 +331,7 @@ export default function CompareCardsPanel({
                         variant="subpanel"
                         className="px-2.5 py-2 flex flex-col gap-0.5"
                       >
-                        <span className="text-2xs font-bold text-ink-muted truncate">
+                        <span className="text-2xs font-bold text-ink-muted break-words">
                           {row.label}
                         </span>
                         <div className="font-extrabold font-mono tabular-nums flex items-center gap-1 flex-wrap">
@@ -408,7 +408,7 @@ export default function CompareCardsPanel({
             <Panel
               key={slot.label}
               accent={slot.label.includes('Carta A') ? 'sakura' : 'sky'}
-              className="p-5 space-y-4"
+              className="p-3 sm:p-5 space-y-4 min-w-0"
             >
               <label className="text-xs font-bold text-ink-secondary uppercase block">
                 {slot.label}
@@ -605,7 +605,7 @@ export default function CompareCardsPanel({
                     </div>
                   )}
 
-                  <div className="grid grid-cols-3 gap-2 text-2xs pt-2 border-t border-line">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-2xs pt-2 border-t border-line">
                     <div>
                       <span className="text-ink-muted font-bold block">
                         Pior Perda
@@ -992,10 +992,10 @@ export default function CompareCardsPanel({
                 <Panel
                   key={item.cardId}
                   variant="subpanel"
-                  className="p-3 flex flex-wrap items-center justify-between gap-3"
+                  className="p-2.5 sm:p-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-w-0"
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span className="text-xs font-black font-mono text-ink-muted w-7 shrink-0 tabular-nums">
+                  <div className="flex items-start gap-3 min-w-0 w-full sm:flex-1">
+                    <span className="text-xs font-black font-mono text-ink-muted w-7 shrink-0 tabular-nums pt-0.5">
                       #{idx + 1}
                     </span>
                     <SupportCardThumb
@@ -1004,13 +1004,16 @@ export default function CompareCardsPanel({
                       uncapLevel={item.effectiveUncap}
                       cardLevel={item.effectiveLevel}
                     />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-extrabold text-sm text-ink truncate">
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <span
+                          title={item.master.name}
+                          className="font-extrabold text-sm text-ink line-clamp-2 break-words"
+                        >
                           {item.master.name}
                         </span>
                         <Pennant rarity={item.master.rarity} size="xs" />
-                        <span className="text-2xs font-bold text-ink-secondary flex items-center gap-1">
+                        <span className="text-2xs font-bold text-ink-secondary flex items-center gap-1 shrink-0">
                           <SupportTypeIcon type={item.master.cardType} size="xs" />
                           {item.master.cardType}
                         </span>
@@ -1025,7 +1028,7 @@ export default function CompareCardsPanel({
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+                      <div className="flex flex-wrap items-center gap-1.5 text-2xs min-w-0">
                         <span
                           className={`text-2xs font-black px-2 py-0.5 rounded-chip border ${eventToneClass(
                             ev.tone
@@ -1071,7 +1074,7 @@ export default function CompareCardsPanel({
                           </span>
                         )}
                         {item.skillAnalysis?.bestSkill && (
-                          <span className="text-2xs text-ink-secondary truncate">
+                          <span className="text-2xs text-ink-secondary break-words">
                             · Skill: {item.skillAnalysis.bestSkill.skillName} (
                             {item.skillAnalysis.bestSkill.tier})
                           </span>
@@ -1079,7 +1082,7 @@ export default function CompareCardsPanel({
                       </div>
 
                       {ev.goldTradeoff?.worthDespiteRng && (
-                        <div className="text-2xs font-bold text-gold-text bg-gold-bg border border-gold-solid rounded-control px-2 py-1">
+                        <div className="w-full text-2xs font-bold text-gold-text bg-gold-bg border border-gold-solid rounded-control px-2.5 py-1.5 break-words">
                           Balança: {ev.goldTradeoff.verdictNote}
                         </div>
                       )}
@@ -1090,14 +1093,14 @@ export default function CompareCardsPanel({
                           stats={item.powerBreakdown.stats}
                           uncapLevel={item.effectiveUncap}
                           variant="chips"
-                          className="pt-0.5"
+                          className="w-full pt-0.5"
                         />
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <div className="grid grid-cols-3 gap-2.5 text-center text-2xs tabular-nums">
+                  <div className="w-full sm:w-auto sm:shrink-0 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-t border-line pt-2 sm:border-t-0 sm:pt-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3 text-center text-2xs tabular-nums">
                       <div>
                         <div className="text-ink-muted font-bold">Treino</div>
                         <div className="font-black text-gold-text">
@@ -1118,18 +1121,18 @@ export default function CompareCardsPanel({
                       </div>
                     </div>
 
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-row sm:flex-col gap-1.5 sm:gap-1 shrink-0">
                       <button
                         type="button"
                         onClick={() => setCompareCard1(item.cardId)}
-                        className="px-2 py-1 rounded-control text-2xs font-extrabold bg-sakura-bg text-sakura border border-sakura/30 hover:border-sakura"
+                        className="min-h-[40px] sm:min-h-0 px-2.5 py-1.5 sm:px-2 sm:py-1 rounded-control text-2xs font-extrabold bg-sakura-bg text-sakura border border-sakura/30 hover:border-sakura whitespace-nowrap"
                       >
                         Pôr em A
                       </button>
                       <button
                         type="button"
                         onClick={() => setCompareCard2(item.cardId)}
-                        className="px-2 py-1 rounded-control text-2xs font-extrabold bg-sky-bg text-sky border border-sky/30 hover:border-sky"
+                        className="min-h-[40px] sm:min-h-0 px-2.5 py-1.5 sm:px-2 sm:py-1 rounded-control text-2xs font-extrabold bg-sky-bg text-sky border border-sky/30 hover:border-sky whitespace-nowrap"
                       >
                         Pôr em B
                       </button>

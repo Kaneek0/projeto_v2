@@ -15,7 +15,7 @@ export default function BuildHeroSummary({
   vStyle,
 }) {
   return (
-    <Panel scenarioId={buildParams.scenarioId} accent="scenario" className="p-5 space-y-4">
+    <Panel scenarioId={buildParams.scenarioId} accent="scenario" className="p-3 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           <UmaAvatar

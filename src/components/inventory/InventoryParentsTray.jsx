@@ -65,7 +65,7 @@ export default function InventoryParentsTray({
 }) {
   return (
     <Panel accent="turf" className="overflow-hidden">
-      <div className="px-5 py-4 flex flex-wrap justify-between items-center gap-3 bg-surface">
+      <div className="px-3 py-3 sm:px-5 sm:py-4 flex flex-wrap justify-between items-center gap-3 bg-surface">
         <button
           type="button"
           aria-expanded={isParentsTrayOpen}
@@ -143,7 +143,7 @@ export default function InventoryParentsTray({
         <button
           type="button"
           onClick={() => setIsParentsTrayOpen(true)}
-          className="w-full px-5 pb-4 pt-2 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
+          className="w-full px-3 pb-3 pt-2 sm:px-5 sm:pb-4 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
         >
           <div className="flex items-center gap-2 overflow-hidden">
             {ownedParents.slice(0, 10).map((p) => {
@@ -166,9 +166,9 @@ export default function InventoryParentsTray({
           </span>
         </button>
       ) : (
-        <div className="px-5 pb-5 pt-3 border-t border-line space-y-4">
+        <div className="px-3 pb-3 pt-3 sm:px-5 sm:pb-5 border-t border-line space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[200px]">
+            <div className="relative min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2.5 pointer-events-none" />
               <Input
                 type="text"
@@ -408,7 +408,7 @@ export default function InventoryParentsTray({
                         </div>
 
                         {lineage.activeGrandparents.length > 0 && (
-                          <div className="text-2xs text-ink-secondary bg-surface border border-line rounded-control px-2 py-1 truncate">
+                          <div className="text-2xs text-ink-secondary bg-surface border border-line rounded-control px-2 py-1 line-clamp-2 break-words">
                             Avós:{' '}
                             {lineage.activeGrandparents
                               .map((gp) => {
@@ -508,7 +508,7 @@ export default function InventoryParentsTray({
                                 </div>
                               )}
                               {master?.uniqueSkillName && (
-                                <div className="text-2xs text-ink-secondary truncate mt-0.5">
+                                <div className="text-2xs text-ink-secondary break-words mt-0.5">
                                   Ult: <strong className="text-ink">{master.uniqueSkillName}</strong>
                                 </div>
                               )}
@@ -576,7 +576,7 @@ export default function InventoryParentsTray({
                                         <div className="text-2xs font-bold text-ink truncate">
                                           {gpMaster?.name || gp.umaId}
                                         </div>
-                                        <div className="text-2xs text-ink-secondary truncate">
+                                        <div className="text-2xs text-ink-secondary break-words">
                                           {gp.blueStars}★ {gp.blueStat === 'Wisdom' ? 'Wit' : gp.blueStat} · {gp.pinkStars}★ {gpPink} ·{' '}
                                           {gp.uniqueStars || 3}★ Unique
                                         </div>
@@ -655,7 +655,7 @@ export default function InventoryParentsTray({
                         )}
 
                         {p.note && (
-                          <div className="text-2xs text-ink-secondary bg-subsurface border border-line rounded-control px-2.5 py-1.5 truncate">
+                          <div className="text-2xs text-ink-secondary bg-subsurface border border-line rounded-control px-2.5 py-1.5 break-words">
                             {p.note}
                           </div>
                         )}

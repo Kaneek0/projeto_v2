@@ -50,7 +50,7 @@ export default function ArenaMetaCompareTab({
 }) {
   return (
     <div className="space-y-6">
-      <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-5 space-y-4">
+      <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-3 sm:p-5 space-y-4">
         <div>
           <h3 className="text-base font-extrabold text-ink">
             Meu Deck &amp; Build vs Build Meta do Team Trials (por Divisão)
@@ -100,7 +100,7 @@ export default function ArenaMetaCompareTab({
           <div className="space-y-5 pt-3 border-t border-line">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <Panel variant="subpanel" className="p-4 space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-black text-sky uppercase">
                     Sua Build Atual ({activeMetaDiv.label})
                   </span>
@@ -124,7 +124,7 @@ export default function ArenaMetaCompareTab({
                       return (
                         <div
                           key={sl.slotIndex}
-                          className="flex items-center justify-between gap-2 bg-surface border border-line rounded-control px-2.5 py-1.5 text-xs"
+                          className="flex flex-wrap items-center justify-between gap-2 bg-surface border border-line rounded-control px-2.5 py-1.5 text-xs"
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <UmaAvatar
@@ -148,7 +148,7 @@ export default function ArenaMetaCompareTab({
               </Panel>
 
               <div className="bg-gold-bg border border-gold-solid rounded-card p-4 space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-black text-gold-text uppercase">
                     Build Meta Class 6 ({activeMetaDiv.label})
                   </span>
@@ -164,7 +164,7 @@ export default function ArenaMetaCompareTab({
                   {activeMetaDiv.metaUmas.map((mu, idx) => (
                     <div
                       key={mu.uma.id}
-                      className="flex items-center justify-between gap-2 bg-surface border border-gold-solid rounded-control px-2.5 py-1.5 text-xs"
+                      className="flex flex-wrap items-center justify-between gap-2 bg-surface border border-gold-solid rounded-control px-2.5 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="text-2xs font-black text-gold-text">#{idx + 1}</span>
@@ -379,11 +379,11 @@ export default function ArenaMetaCompareTab({
 
             return (
               <Panel key={mc.cardId} variant="subpanel" className="p-3.5 space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-3 min-w-0">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <SupportCardThumb master={mc.master} size="sm" uncapLevel={4} />
                     <div className="min-w-0">
-                      <div className="text-sm font-extrabold text-ink truncate">
+                      <div className="text-sm font-extrabold text-ink line-clamp-2 break-words sm:truncate">
                         {mc.master.name}
                       </div>
                       <div className="text-2xs text-ink-secondary flex items-center gap-1.5">
@@ -403,7 +403,7 @@ export default function ArenaMetaCompareTab({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 bg-surface border border-line rounded-control px-3 py-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-surface border border-line rounded-control px-3 py-2 text-xs">
                   <span className="text-ink-secondary">
                     Sua melhor opção ({mc.master.cardType}):
                   </span>

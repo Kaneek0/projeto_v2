@@ -52,7 +52,7 @@ export default function ArenaParentsSparksSection({ selectedArenaSlot, selectedA
                           </span>
                         ) : null}
                       </div>
-                      <div className="text-2xs text-gold-text font-bold truncate">
+                      <div className="text-2xs text-gold-text font-bold line-clamp-2 break-words">
                         Ultimate: {par.uniqueSkillName}
                       </div>
                     </div>
@@ -111,7 +111,7 @@ export default function ArenaParentsSparksSection({ selectedArenaSlot, selectedA
                         <UmaAvatar master={sp.uma} size="xs" />
                         <div className="min-w-0">
                           <div className="text-xs font-bold text-ink truncate">{sp.uma.name}</div>
-                          <div className="text-2xs text-ink-secondary truncate">
+                          <div className="text-2xs text-ink-secondary break-words">
                             {sp.source === 'friend' ? 'Empréstimo' : 'Meu Legado'} · Afinidade +
                             {sp.aff2ToTarget}
                             {sp.lineageAffinity?.grandparentBonus > 0
@@ -203,7 +203,7 @@ export default function ArenaParentsSparksSection({ selectedArenaSlot, selectedA
                     />
                     <div className="min-w-0">
                       <div className="font-bold text-ink truncate">{bp.uma.name}</div>
-                      <div className="text-2xs text-ink-secondary truncate">
+                      <div className="text-2xs text-ink-secondary break-words">
                         {bp.uniqueSkillName} · Afinidade {bp.affinityScore}%
                       </div>
                     </div>
@@ -347,7 +347,7 @@ export default function ArenaParentsSparksSection({ selectedArenaSlot, selectedA
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-black truncate">{ult.uniqueSkillName}</div>
-                    <div className="text-2xs text-ink-secondary truncate">
+                    <div className="text-2xs text-ink-secondary break-words">
                       De: <strong>{ult.umaName}</strong> · {formatSkillRoleLabel(ult.role)}
                     </div>
                   </div>

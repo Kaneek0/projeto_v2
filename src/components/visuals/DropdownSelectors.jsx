@@ -56,15 +56,17 @@ export function UmaDropdown({ value, onChange, ownedUmas, repoInstance }) {
             <div className="text-sm font-bold text-ink truncate">
               {selectedMaster?.name || 'Selecionar Cavalinha'}
             </div>
-            <div className="text-2xs text-ink-secondary truncate">
+            <div className="text-2xs text-ink-secondary flex flex-wrap items-center gap-x-1">
               {selectedMaster?.title && (
-                <span className="text-sakura font-semibold mr-1">[{selectedMaster.title}]</span>
+                <span className="text-sakura font-semibold truncate max-w-full">
+                  [{selectedMaster.title}]
+                </span>
               )}
               {selectedEntry && (
-                <>
+                <span className="shrink-0">
                   <span className="text-gold-text font-bold">{selectedEntry.starUnlock}★</span> · Lv{' '}
                   {selectedEntry.potentialLevel}
-                </>
+                </span>
               )}
             </div>
           </div>
@@ -122,12 +124,16 @@ export function UmaDropdown({ value, onChange, ownedUmas, repoInstance }) {
                       <div className="text-xs font-bold text-ink truncate">
                         {m?.name || u.umaId}
                       </div>
-                      <div className="text-2xs text-ink-secondary truncate">
+                      <div className="text-2xs text-ink-secondary flex flex-wrap items-center gap-x-1">
                         {m?.title && (
-                          <span className="text-sakura font-semibold mr-1">[{m.title}]</span>
+                          <span className="text-sakura font-semibold truncate max-w-full">
+                            [{m.title}]
+                          </span>
                         )}
-                        <span className="text-gold-text font-bold">{u.starUnlock}★</span> · Lv{' '}
-                        {u.potentialLevel}
+                        <span className="shrink-0">
+                          <span className="text-gold-text font-bold">{u.starUnlock}★</span> · Lv{' '}
+                          {u.potentialLevel}
+                        </span>
                       </div>
                     </div>
                   </button>

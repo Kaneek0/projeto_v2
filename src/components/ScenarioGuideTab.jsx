@@ -286,7 +286,7 @@ export default function ScenarioGuideTab({
   return (
     <div data-scenario={activeScenario?.id} className="space-y-5">
       {/* CABEÇALHO E SELETOR DOS 5 CENÁRIOS GLOBAIS */}
-      <Panel as="section" accent="scenario" className="p-5 space-y-4">
+      <Panel as="section" accent="scenario" className="p-3 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3 pb-3 tracen-scenario-underline">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -423,7 +423,7 @@ export default function ScenarioGuideTab({
           );
         })()}
 
-        <div className="p-5 space-y-5">
+        <div className="p-3 sm:p-5 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 tracen-scenario-underline">
             <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-3xl">
               {guide.summary}
@@ -476,7 +476,7 @@ export default function ScenarioGuideTab({
               <Gauge className="w-3.5 h-3.5 text-sky" />
               Teto Máximo de Atributos (Stat Caps)
             </div>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               {STAT_META.map((st) => {
                 const capVal = activeScenario?.statCap?.[st.key] ?? 1200;
                 return (
@@ -589,20 +589,20 @@ export default function ScenarioGuideTab({
                           return (
                             <div
                               key={master.id}
-                              className={`p-2.5 rounded-control border flex items-center justify-between gap-2.5 transition-colors ${
+                              className={`p-2.5 rounded-control border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 transition-colors ${
                                 owned
                                   ? 'bg-turf-bg border-turf/40'
                                   : 'bg-subsurface border-line'
                               }`}
                             >
-                              <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="flex items-center gap-2.5 min-w-0 w-full sm:flex-1">
                                 <SupportCardThumb
                                   master={master}
                                   size="sm"
                                   uncapLevel={owned?.uncapLevel}
                                   cardLevel={owned?.cardLevel}
                                 />
-                                <div className="min-w-0 space-y-0.5">
+                                <div className="min-w-0 flex-1 space-y-0.5">
                                   <div className="flex items-center gap-1 flex-wrap">
                                     <SupportTypeIcon type={master.cardType} size="2xs" />
                                     <Pennant rarity={master.rarity} size="xs" />
@@ -646,7 +646,7 @@ export default function ScenarioGuideTab({
                                   onClick={() => onInspectCardInCompare(master.id)}
                                   title="Abrir na aba Cartas, Meta & Upgrades"
                                   aria-label={`Ver carta ${master.name} no comparador`}
-                                  className="shrink-0"
+                                  className="self-end sm:self-center shrink-0"
                                 >
                                   <ExternalLink className="w-3 h-3" />
                                   <span>Ver</span>
@@ -835,7 +835,7 @@ export default function ScenarioGuideTab({
                   <span className="text-2xs font-black px-2 py-0.5 rounded-chip bg-turf-bg text-turf border border-turf/30">
                     Etapa {idx + 1}
                   </span>
-                  <span className="text-2xs font-extrabold text-ink truncate">
+                  <span className="text-2xs font-extrabold text-ink text-right break-words">
                     {step.phase}
                   </span>
                 </div>
@@ -955,7 +955,7 @@ export default function ScenarioGuideTab({
         defaultOpen={false}
       >
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full min-w-[660px] text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-line text-2xs text-ink-secondary uppercase">
                 <th className="py-2 pr-3 font-extrabold">Cenário</th>
@@ -987,7 +987,7 @@ export default function ScenarioGuideTab({
                       {sc.statCap?.Speed} / {sc.statCap?.Stamina} / {sc.statCap?.Power} /{' '}
                       {sc.statCap?.Guts} / {sc.statCap?.Wisdom}
                     </td>
-                    <td className="py-2.5 px-3 text-ink-secondary">
+                    <td className="py-2.5 px-3 text-ink-secondary whitespace-nowrap">
                       {counts.total > 0 ? (
                         <span className="font-bold text-turf">
                           {counts.total} cartas ({counts.chars} pers.) · {counts.owned} suas

@@ -324,9 +324,10 @@ export function getAllWhiteSparksCatalog(repo) {
   const catalog = buildAllWhiteSparkCatalog(allUmas, allCards, extraWhiteSkills, GOLD_SKILLS);
   return catalog.map((item) => {
     const override = SKILL_OVERRIDES[item.name];
+    const meta = !override ? lookupSkillMeta(item.name) : null;
     return {
       ...item,
-      role: item.role || override?.role || null,
+      role: item.role || override?.role || meta?.role || null,
     };
   });
 }

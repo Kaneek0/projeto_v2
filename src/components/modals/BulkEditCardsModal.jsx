@@ -54,8 +54,8 @@ export default function BulkEditCardsModal({
   }, 0);
 
   return (
-    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-4 z-50">
-      <div className="bg-raised border border-line border-t-4 border-t-sky-solid rounded-card max-w-3xl w-full max-h-[90vh] flex flex-col p-5 space-y-4 shadow-paper">
+    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-2.5 sm:p-4 z-50">
+      <div className="bg-raised border border-line border-t-4 border-t-sky-solid rounded-card max-w-3xl w-full max-h-[90dvh] overflow-y-auto flex flex-col p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 shadow-paper">
         <div className="flex justify-between items-start gap-3 border-b border-line pb-3">
           <div>
             <h3 className="font-display font-extrabold text-lg text-ink">
@@ -76,7 +76,7 @@ export default function BulkEditCardsModal({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex bg-subsurface p-1 rounded-control border border-line gap-1 text-xs font-bold">
+          <div className="flex flex-wrap bg-subsurface p-1 rounded-control border border-line gap-1 text-xs font-bold w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setBulkEditScope('all')}
@@ -114,7 +114,7 @@ export default function BulkEditCardsModal({
             )}
           </div>
 
-          <div className="relative flex-1 min-w-[180px]">
+          <div className="relative min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[180px]">
             <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2.5" />
             <Input
               type="text"
@@ -246,22 +246,22 @@ export default function BulkEditCardsModal({
               return (
                 <div
                   key={c.cardId}
-                  className={`border rounded-control p-2.5 flex flex-wrap items-center justify-between gap-2.5 ${
+                  className={`border rounded-control p-2.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between ${
                     isChanged
                       ? 'bg-sky-bg border-sky-solid'
                       : 'bg-subsurface border-line'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="flex items-center gap-2.5 min-w-0 w-full sm:flex-1">
                     <SupportCardThumb
                       master={master}
                       size="xs"
                       uncapLevel={draft.uncapLevel}
                       cardLevel={curLv}
                     />
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-ink truncate">
+                        <span className="text-xs font-bold text-ink line-clamp-2 break-words sm:truncate">
                           {master?.name || c.cardId}
                         </span>
                         {isChanged && (
@@ -279,7 +279,7 @@ export default function BulkEditCardsModal({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="w-full sm:w-auto sm:shrink-0 flex flex-wrap items-center justify-between sm:justify-end gap-2 border-t border-line pt-2 sm:border-t-0 sm:pt-0">
                     <div className="flex items-center gap-1 bg-surface p-0.5 rounded-control border border-line-strong">
                       {[0, 1, 2, 3, 4].map((lb) => (
                         <button

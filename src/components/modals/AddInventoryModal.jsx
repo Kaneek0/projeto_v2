@@ -51,8 +51,8 @@ export default function AddInventoryModal({
   handleAddItem,
 }) {
   return (
-    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-4 z-50">
-      <div className="bg-raised border border-line border-t-4 border-t-turf-solid rounded-card max-w-lg w-full max-h-[88vh] overflow-y-auto p-5 space-y-4 shadow-paper">
+    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-2.5 sm:p-4 z-50">
+      <div className="bg-raised border border-line border-t-4 border-t-turf-solid rounded-card max-w-lg w-full max-h-[90dvh] overflow-y-auto p-3.5 sm:p-5 space-y-4 shadow-paper">
         <div className="flex justify-between items-center border-b border-line pb-3">
           <div>
             <h3 className="font-display font-extrabold text-lg text-ink">
@@ -308,7 +308,7 @@ export default function AddInventoryModal({
                           <div className="font-bold text-xs text-ink truncate">
                             {u.name}
                           </div>
-                          <div className="flex items-center gap-1.5 text-2xs truncate">
+                          <div className="flex flex-wrap items-center gap-1.5 text-2xs">
                             <span className="text-gold-text font-bold shrink-0">
                               {u.baseRarity || 1}★
                             </span>
@@ -386,7 +386,11 @@ export default function AddInventoryModal({
                 <div className="text-2xs font-bold text-ink-secondary uppercase">
                   Prévia: {selectedModalUma.name}
                 </div>
-                <UmaStarStatsBar master={selectedModalUma} starLevel={previewUmaStar} />
+                <UmaStarStatsBar
+                  master={selectedModalUma}
+                  starLevel={previewUmaStar}
+                  layout="rows"
+                />
                 <UmaAptitudesPanel master={selectedModalUma} />
                 <UmaAwakeningSkillsList
                   master={selectedModalUma}

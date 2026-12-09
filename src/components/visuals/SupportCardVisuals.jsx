@@ -57,13 +57,13 @@ export function SupportCardThumb({ master, size = 'md', uncapLevel, cardLevel })
         )}
 
         {showDiamonds && (
-          <div className="absolute inset-x-0 bottom-0 z-20 uma-scrim pt-3 pb-1 px-1 flex flex-col items-center gap-0.5">
+          <div className="absolute inset-x-0 bottom-0 z-20 uma-scrim pt-3 pb-1 px-0.5 flex flex-col items-center gap-0.5">
             {showLevel && (
               <span className="text-2xs font-black text-scrim-ink leading-none tracking-tight">
                 Lv{level}
               </span>
             )}
-            <div className="flex items-center justify-center gap-1">
+            <div className={`w-full flex items-center justify-center ${size === 'lg' ? 'gap-1' : 'gap-0.5'}`}>
               {[1, 2, 3, 4].map((lbSlot) => {
                 const filled = lbSlot <= Number(uncapLevel);
                 const isMlb = Number(uncapLevel) >= 4;

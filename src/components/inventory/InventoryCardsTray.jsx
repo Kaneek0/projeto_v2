@@ -69,7 +69,7 @@ export default function InventoryCardsTray({
 
   return (
     <Panel accent="sky" className="overflow-hidden">
-      <div className="px-5 py-4 flex flex-wrap justify-between items-center gap-3 bg-surface">
+      <div className="px-3 py-3 sm:px-5 sm:py-4 flex flex-wrap justify-between items-center gap-3 bg-surface">
         <button
           type="button"
           aria-expanded={isCardsTrayOpen}
@@ -155,7 +155,7 @@ export default function InventoryCardsTray({
         <button
           type="button"
           onClick={() => setIsCardsTrayOpen(true)}
-          className="w-full px-5 pb-4 pt-2 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
+          className="w-full px-3 pb-3 pt-2 sm:px-5 sm:pb-4 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
         >
           <div className="flex items-center gap-2 overflow-hidden">
             {ownedCards.slice(0, 10).map((c) => {
@@ -184,9 +184,9 @@ export default function InventoryCardsTray({
           </span>
         </button>
       ) : (
-        <div className="px-5 pb-5 pt-3 border-t border-line space-y-4">
+        <div className="px-3 pb-3 pt-3 sm:px-5 sm:pb-5 border-t border-line space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[200px]">
+            <div className="relative min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2.5 pointer-events-none" />
               <Input
                 type="text"
@@ -449,7 +449,7 @@ export default function InventoryCardsTray({
                   })}
                 </div>
               ) : (
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4">
                   {displayedOwnedCards.map((c) => {
                     const master = repo.getSupportCard(c.cardId);
                     const { level, lbCap } = getSupportCardLevel(
@@ -465,131 +465,132 @@ export default function InventoryCardsTray({
                     return (
                       <div
                         key={c.cardId}
-                        className={`border p-4 rounded-card flex gap-3 items-start transition-colors ${
+                        className={`border p-3.5 sm:p-4 rounded-card flex flex-col gap-3 transition-colors ${
                           isSelected
                             ? 'border-sky ring-1 ring-sky-solid/40 bg-sky-bg'
                             : 'bg-surface border-line'
                         }`}
                       >
-                        <div className="flex flex-col items-center gap-2 shrink-0">
-                          <button
-                            type="button"
-                            role="checkbox"
-                            aria-checked={isSelected}
-                            aria-label={`Selecionar carta ${master?.name || c.cardId}`}
-                            onClick={() => toggleDeleteCardSelection(c.cardId)}
-                            title={isSelected ? 'Desmarcar' : 'Selecionar para editar ou excluir'}
-                            className={`w-5 h-5 rounded-chip flex items-center justify-center border transition-colors ${
-                              isSelected
-                                ? 'bg-sky-solid border-sky-solid text-sky-on'
-                                : 'bg-subsurface border-line-strong text-transparent hover:border-sky'
-                            }`}
-                          >
-                            <Check className="w-3.5 h-3.5" />
-                          </button>
-                          <SupportCardThumb
-                            master={master}
-                            size="lg"
-                            uncapLevel={c.uncapLevel}
-                            cardLevel={level}
-                          />
-                        </div>
-
-                        <div className="flex-1 min-w-0 space-y-2">
-                          <div className="flex justify-between items-center gap-2">
-                            <Pennant rarity={master?.rarity || 'SR'} size="xs" />
-                            {master?.cardType && <StatChip stat={master.cardType} compact />}
-                          </div>
-
-                          <div className="min-w-0">
-                            {master?.title && (
-                              <div className="text-2xs text-sakura font-semibold truncate">
-                                [{master.title}]
-                              </div>
-                            )}
-                            <h4
-                              title={master?.name || c.cardId}
-                              className="font-extrabold text-ink text-sm line-clamp-2 leading-snug"
-                            >
-                              {master?.name || c.cardId}
-                            </h4>
-                          </div>
-
-                          {(() => {
-                            const cardPower = engine
-                              ? engine.calculateCardPowerScore(
-                                  {
-                                    cardId: c.cardId,
-                                    uncapLevel: c.uncapLevel,
-                                    cardLevel: level,
-                                  },
-                                  'Medium'
-                                )
-                              : null;
-                            return (
-                              <SupportCardStatsStrip
-                                master={master}
-                                stats={lbStats}
-                                uncapLevel={c.uncapLevel}
-                                powerScore={cardPower}
-                                variant="grid"
-                                className="pt-1"
-                              />
-                            );
-                          })()}
-
-                          {(() => {
-                            const sLinks = getScenarioLinksForCard(master);
-                            if (!sLinks.length) return null;
-                            return (
-                              <div className="flex flex-wrap gap-1.5">
-                                {sLinks.map((lnk) => (
-                                  <button
-                                    key={lnk.scenarioId}
-                                    type="button"
-                                    onClick={() => onOpenScenarioGuide?.(lnk.scenarioId)}
-                                    title={`${lnk.scenarioName}: ${lnk.effect}`}
-                                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-chip border text-2xs font-extrabold transition-colors ${lnk.badgeClass}`}
-                                  >
-                                    <Link2 className="w-3 h-3" />
-                                    <span>Link: {lnk.scenarioName}</span>
-                                  </button>
-                                ))}
-                              </div>
-                            );
-                          })()}
-
-                          <div className="flex justify-between items-center pt-2 border-t border-line gap-2">
-                            <span
-                              className={`inline-flex items-center px-2 py-0.5 rounded-chip font-mono text-xs font-extrabold truncate tabular-nums ${
-                                c.uncapLevel === 4
-                                  ? 'bg-gold-bg text-gold-text'
-                                  : 'bg-sky-bg text-sky'
+                        <div className="flex gap-3 items-start">
+                          <div className="flex flex-col items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              role="checkbox"
+                              aria-checked={isSelected}
+                              aria-label={`Selecionar carta ${master?.name || c.cardId}`}
+                              onClick={() => toggleDeleteCardSelection(c.cardId)}
+                              title={isSelected ? 'Desmarcar' : 'Selecionar para editar ou excluir'}
+                              className={`w-5 h-5 rounded-chip flex items-center justify-center border transition-colors ${
+                                isSelected
+                                  ? 'bg-sky-solid border-sky-solid text-sky-on'
+                                  : 'bg-subsurface border-line-strong text-transparent hover:border-sky'
                               }`}
                             >
-                              Lv {level}/{lbCap} ·{' '}
-                              {c.uncapLevel === 4 ? 'MLB' : `${c.uncapLevel}LB`}
-                            </span>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <button
-                                type="button"
-                                onClick={() => openEditCardModal(c)}
-                                title="Editar Uncap e Nível da Carta"
-                                aria-label={`Editar carta ${master?.name || c.cardId}`}
-                                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 bg-subsurface border border-line-strong hover:border-sky text-ink-secondary hover:text-sky rounded-control inline-flex items-center justify-center"
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleRemoveCard(c.cardId)}
-                                title="Remover"
-                                aria-label={`Remover carta ${master?.name || c.cardId}`}
-                                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 bg-subsurface border border-sakura/35 hover:bg-sakura-bg text-sakura rounded-control inline-flex items-center justify-center"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
+                              <Check className="w-3.5 h-3.5" />
+                            </button>
+                            <SupportCardThumb
+                              master={master}
+                              size="lg"
+                              uncapLevel={c.uncapLevel}
+                              cardLevel={level}
+                            />
+                          </div>
+
+                          <div className="flex-1 min-w-0 space-y-2">
+                            <div className="flex justify-between items-center gap-2">
+                              <Pennant rarity={master?.rarity || 'SR'} size="xs" />
+                              {master?.cardType && <StatChip stat={master.cardType} compact />}
                             </div>
+
+                            <div className="min-w-0">
+                              {master?.title && (
+                                <div className="text-2xs text-sakura font-semibold truncate">
+                                  [{master.title}]
+                                </div>
+                              )}
+                              <h4
+                                title={master?.name || c.cardId}
+                                className="font-extrabold text-ink text-sm line-clamp-2 break-words leading-snug"
+                              >
+                                {master?.name || c.cardId}
+                              </h4>
+                            </div>
+
+                            {(() => {
+                              const sLinks = getScenarioLinksForCard(master);
+                              if (!sLinks.length) return null;
+                              return (
+                                <div className="flex flex-wrap gap-1.5">
+                                  {sLinks.map((lnk) => (
+                                    <button
+                                      key={lnk.scenarioId}
+                                      type="button"
+                                      onClick={() => onOpenScenarioGuide?.(lnk.scenarioId)}
+                                      title={`${lnk.scenarioName}: ${lnk.effect}`}
+                                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-chip border text-2xs font-extrabold transition-colors ${lnk.badgeClass}`}
+                                    >
+                                      <Link2 className="w-3 h-3" />
+                                      <span>Link: {lnk.scenarioName}</span>
+                                    </button>
+                                  ))}
+                                </div>
+                              );
+                            })()}
+                          </div>
+                        </div>
+
+                        {(() => {
+                          const cardPower = engine
+                            ? engine.calculateCardPowerScore(
+                                {
+                                  cardId: c.cardId,
+                                  uncapLevel: c.uncapLevel,
+                                  cardLevel: level,
+                                },
+                                'Medium'
+                              )
+                            : null;
+                          return (
+                            <SupportCardStatsStrip
+                              master={master}
+                              stats={lbStats}
+                              uncapLevel={c.uncapLevel}
+                              powerScore={cardPower}
+                              variant="grid"
+                            />
+                          );
+                        })()}
+
+                        <div className="flex flex-wrap justify-between items-center pt-2 border-t border-line gap-2">
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded-chip font-mono text-xs font-extrabold whitespace-nowrap tabular-nums ${
+                              c.uncapLevel === 4
+                                ? 'bg-gold-bg text-gold-text'
+                                : 'bg-sky-bg text-sky'
+                            }`}
+                          >
+                            Lv {level}/{lbCap} ·{' '}
+                            {c.uncapLevel === 4 ? 'MLB' : `${c.uncapLevel}LB`}
+                          </span>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => openEditCardModal(c)}
+                              title="Editar Uncap e Nível da Carta"
+                              aria-label={`Editar carta ${master?.name || c.cardId}`}
+                              className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 bg-subsurface border border-line-strong hover:border-sky text-ink-secondary hover:text-sky rounded-control inline-flex items-center justify-center"
+                            >
+                              <Edit3 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveCard(c.cardId)}
+                              title="Remover"
+                              aria-label={`Remover carta ${master?.name || c.cardId}`}
+                              className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 bg-subsurface border border-sakura/35 hover:bg-sakura-bg text-sakura rounded-control inline-flex items-center justify-center"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
                           </div>
                         </div>
                       </div>

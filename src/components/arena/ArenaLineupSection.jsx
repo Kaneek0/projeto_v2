@@ -214,7 +214,7 @@ export default function ArenaLineupSection({
                         {(ownedCardThumbs.length > 0 || topSkills.length > 0) && (
                           <div className="pt-1.5 border-t border-line space-y-1">
                             {ownedCardThumbs.length > 0 && (
-                              <div className="text-2xs text-sky font-semibold truncate">
+                              <div className="text-2xs text-sky font-semibold line-clamp-2 break-words">
                                 Cartas:{' '}
                                 {ownedCardThumbs
                                   .map((c) => repo.getSupportCard(c.cardId)?.name)
@@ -223,7 +223,7 @@ export default function ArenaLineupSection({
                               </div>
                             )}
                             {topSkills.length > 0 && (
-                              <div className="text-2xs text-gold-text font-semibold truncate">
+                              <div className="text-2xs text-gold-text font-semibold line-clamp-2 break-words">
                                 Skills: {topSkills.map((sk) => sk.skillName).join(' · ')}
                               </div>
                             )}
@@ -293,7 +293,7 @@ export default function ArenaLineupSection({
                         <div className="text-xs font-extrabold text-ink truncate">
                           {item.master.name}
                         </div>
-                        <div className="text-2xs text-ink-secondary truncate">
+                        <div className="text-2xs text-ink-secondary break-words">
                           {item.assignedSlot
                             ? `Escalado: ${item.assignedSlot.divisionLabel}`
                             : `Reserva · Melhor: ${item.bestDivision.label}`}

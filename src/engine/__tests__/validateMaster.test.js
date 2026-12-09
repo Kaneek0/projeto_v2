@@ -12,7 +12,8 @@ import {
   getUnknownEffectReport,
   resetUnknownEffectTracker,
 } from '../UmaToolsMapper.js';
-import { assertValidMaster, validateMaster } from '../validateMaster.js';
+import skillMetaData from '../../data/skill_meta.json';
+import { assertValidMaster, validateMaster, validateSkillMeta } from '../validateMaster.js';
 
 describe('validateMaster', () => {
   it('valida com sucesso o src/data/game_master.json embutido', () => {

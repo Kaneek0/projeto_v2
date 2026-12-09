@@ -166,7 +166,7 @@ export default function PriorityTab({
           <div className="text-2xs font-bold text-ink-muted uppercase">
             Tipo Mais Carente
           </div>
-          <div className="text-xl font-black text-ink flex items-center gap-2">
+          <div className="text-base sm:text-xl font-black text-ink flex flex-wrap items-center gap-1.5 min-w-0 break-words">
             {summary.weakestType ? (
               <>
                 <SupportTypeIcon type={summary.weakestType.type} size="xs" />
@@ -215,7 +215,7 @@ export default function PriorityTab({
               ))}
             </div>
 
-            <div className="relative min-w-[200px]">
+            <div className="relative min-w-0 w-full sm:w-auto sm:min-w-[200px]">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-2.5 top-2" />
               <Input
                 type="text"
@@ -363,7 +363,7 @@ export default function PriorityTab({
                               {sk.primaryEvolution && (
                                 <div className="text-2xs font-extrabold uma-skill-evo-label flex items-center gap-1">
                                   <Sparkles className="w-3 h-3 shrink-0" />
-                                  <span className="truncate">
+                                  <span className="break-words">
                                     Evolved: {sk.primaryEvolution.name} (
                                     {sk.primaryEvolution.conditionsText})
                                   </span>
@@ -712,7 +712,7 @@ export default function PriorityTab({
               )}
             </div>
 
-            <div className="relative min-w-[200px]">
+            <div className="relative min-w-0 w-full sm:w-auto sm:min-w-[200px]">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-2.5 top-2" />
               <Input
                 type="text"

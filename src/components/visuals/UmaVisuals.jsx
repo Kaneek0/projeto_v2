@@ -4,48 +4,96 @@ import { AptitudeCell, ThumbFrame } from '../ui';
 import { getUmaStatsAtStar } from '../gameVisualHelpers';
 import { UmaCrestIcon } from './BrandIcons';
 
-export function UmaStarStatsBar({ master, starLevel }) {
+export function UmaStarStatsBar({ master, starLevel, layout = 'rows' }) {
   const stats = getUmaStatsAtStar(master, starLevel);
   if (!stats) return null;
   const gains = master?.statGains || {};
 
   const rows = [
-    { label: 'SPD', type: 'Speed', val: stats.Speed, text: 'text-stat-speed-text', bar: 'bg-stat-speed-text' },
-    { label: 'STA', type: 'Stamina', val: stats.Stamina, text: 'text-stat-stamina-text', bar: 'bg-stat-stamina-text' },
-    { label: 'PWR', type: 'Power', val: stats.Power, text: 'text-stat-power-text', bar: 'bg-stat-power-text' },
-    { label: 'GUTS', type: 'Guts', val: stats.Guts, text: 'text-stat-guts-text', bar: 'bg-stat-guts-text' },
-    { label: 'WIT', type: 'Wisdom', val: stats.Wisdom, text: 'text-stat-wit-text', bar: 'bg-stat-wit-text' },
+    { label: 'SPD', ariaName: 'Velocidade', type: 'Speed', val: stats.Speed, text: 'text-stat-speed-text', bar: 'bg-stat-speed-text' },
+    { label: 'STA', ariaName: 'Stamina', type: 'Stamina', val: stats.Stamina, text: 'text-stat-stamina-text', bar: 'bg-stat-stamina-text' },
+    { label: 'PWR', ariaName: 'Força', type: 'Power', val: stats.Power, text: 'text-stat-power-text', bar: 'bg-stat-power-text' },
+    { label: 'GUTS', ariaName: 'Garra', type: 'Guts', val: stats.Guts, text: 'text-stat-guts-text', bar: 'bg-stat-guts-text' },
+    { label: 'WIT', ariaName: 'Inteligência', type: 'Wisdom', val: stats.Wisdom, text: 'text-stat-wit-text', bar: 'bg-stat-wit-text' },
   ];
 
+  if (layout === 'tiles') {
+    return (
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-center pt-2.5 border-t border-line">
+        {rows.map((st) => {
+          const gain = Number(gains[st.type]) || 0;
+          const pct = Math.min(100, Math.max(12, Math.round(((Number(st.val) || 80) / 140) * 100)));
+          return (
+            <div
+              key={st.label}
+              className="bg-subsurface border border-line rounded-control py-1.5 px-1 space-y-1 min-w-0"
+            >
+              <div className="flex flex-col items-center justify-center gap-0.5">
+                <SupportTypeIcon type={st.type} size="2xs" />
+                <span className="text-2xs font-extrabold text-ink-secondary">{st.label}</span>
+              </div>
+              <div className={`text-xs font-black tabular-nums ${st.text}`}>{st.val}</div>
+              <div className="w-full h-1 bg-line rounded-pill overflow-hidden" aria-hidden="true">
+                <div
+                  className={`h-full rounded-pill ${st.bar} motion-safe:transition-[width] motion-safe:duration-200`}
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+              {gain > 0 ? (
+                <div className="text-2xs font-extrabold text-gold-text leading-none">+{gain}%</div>
+              ) : (
+                <div className="text-2xs text-ink-muted leading-none">—</div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
-    <div className="grid grid-cols-5 gap-1.5 text-center pt-2.5 border-t border-line">
+    <div role="list" className="border-t border-line pt-2.5 space-y-0.5">
       {rows.map((st) => {
         const gain = Number(gains[st.type]) || 0;
         const pct = Math.min(100, Math.max(12, Math.round(((Number(st.val) || 80) / 140) * 100)));
+        const ariaLabel =
+          gain > 0
+            ? `${st.ariaName} ${st.val}, bônus +${gain}%`
+            : `${st.ariaName} ${st.val}, sem bônus`;
         return (
           <div
             key={st.label}
-            className="bg-subsurface border border-line rounded-control py-1.5 px-1 space-y-1"
+            role="listitem"
+            aria-label={ariaLabel}
+            className="grid grid-cols-[4.5rem_1fr_2.25rem_2.75rem] items-center gap-2.5 py-1"
           >
-            <div className="flex items-center justify-center gap-1">
-              <SupportTypeIcon type={st.type} size="2xs" />
+            <div className="flex items-center gap-1.5 min-w-0">
+              <SupportTypeIcon type={st.type} size="xs" />
               <span className="text-2xs font-extrabold text-ink-secondary">{st.label}</span>
             </div>
-            <div className={`text-xs font-black tabular-nums ${st.text}`}>{st.val}</div>
-            <div className="w-full h-1 bg-line rounded-pill overflow-hidden">
-              <div className={`h-full rounded-pill ${st.bar}`} style={{ width: `${pct}%` }} />
+            <div className="h-1.5 rounded-pill bg-line overflow-hidden" aria-hidden="true">
+              <div
+                className={`h-full rounded-pill ${st.bar} motion-safe:transition-[width] motion-safe:duration-200`}
+                style={{ width: `${pct}%` }}
+              />
             </div>
-            {gain > 0 ? (
-              <div className="text-2xs font-extrabold text-gold-text leading-none">+{gain}%</div>
-            ) : (
-              <div className="text-2xs text-ink-muted leading-none">—</div>
-            )}
+            <span className={`font-mono text-sm font-black tabular-nums text-right ${st.text}`}>
+              {st.val}
+            </span>
+            <span
+              className={`text-2xs font-extrabold text-right tabular-nums ${
+                gain > 0 ? 'text-gold-text' : 'text-ink-muted'
+              }`}
+            >
+              {gain > 0 ? `+${gain}%` : '—'}
+            </span>
           </div>
         );
       })}
     </div>
   );
 }
+
 
 export function UmaAptitudesPanel({ master, highlightDistance, highlightStyle }) {
   if (!master?.surfaceAptitude && !master?.distanceAptitude && !master?.styleAptitude) {
@@ -169,7 +217,7 @@ export function UmaAwakeningSkillsList({ master, potentialLevel, compact = false
                 <span className="truncate font-semibold">{sk.skillName}</span>
               </div>
               {evo && (
-                <div className="text-2xs font-extrabold uma-skill-evo-label truncate pl-0.5">
+                <div className="text-2xs font-extrabold uma-skill-evo-label line-clamp-2 break-words pl-0.5">
                   → {evo.name}
                 </div>
               )}

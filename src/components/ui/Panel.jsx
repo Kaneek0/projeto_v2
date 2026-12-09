@@ -31,7 +31,7 @@ export function Panel({
   return (
     <Component
       data-scenario={scenarioId || undefined}
-      className={`${baseClass} ${className}`.trim()}
+      className={`${baseClass} min-w-0 ${className}`.trim()}
       {...rest}
     >
       {(title || subtitle || right) && (

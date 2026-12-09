@@ -5,7 +5,7 @@ import { Panel, formatSkillRoleLabel } from '../ui';
 
 export function ArenaBestCardsTab({ bestCardsRanking }) {
   return (
-    <Panel className="p-5 space-y-4">
+    <Panel className="p-3 sm:p-5 space-y-4">
       <div>
         <h3 className="text-base font-extrabold text-ink">
           Melhores Cartas do Seu Inventário para Team Trials
@@ -110,7 +110,7 @@ export function ArenaBestSkillsTab({
   setArenaSkillDivFilter,
 }) {
   return (
-    <Panel className="p-5 space-y-4">
+    <Panel className="p-3 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-extrabold text-ink">

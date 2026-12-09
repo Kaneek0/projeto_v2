@@ -10,7 +10,6 @@ const LOCAL_FALLBACK_PATH = path.resolve(__dirname, '../data/raw/skills_all.json
 
 const UMATOOLS_SKILLS_URLS = [
   'https://raw.githubusercontent.com/daftuyda/UmaTools/main/public/assets/skills_all.json',
-  'https://raw.githubusercontent.com/daftuyda/UmaTools/main/assets/skills_all.json',
 ];
 const TIMEOUT_MS = 15000;
 
@@ -61,31 +60,153 @@ function deriveRarityAndEvolved(rawSkill) {
   return { rarity: 'white', isEvolved: false };
 }
 
-function deriveRole(rawSkill) {
+function parseCondition(groups) {
+  const condList = groups
+    .flatMap((g) => [g.precondition || '', g.condition || ''])
+    .filter(Boolean);
+  const joined = condList.join(' @ ');
+
+  const isPassive = groups.some((g) => Number(g.base_time) === -1);
+  let phase = 'any';
+  if (isPassive) {
+    phase = 'passive';
+  } else if (
+    /\b(phase>=2|phase==2|phase_random==2|phase_firsthalf_random==2|phase_laterhalf_random==2|phase_firstquarter_random==2|is_lastspurt==1|lastspurt!=0|is_finalcorner==1|is_finalcorner_random==1|is_finalcorner_laterhalf==1|is_last_straight==1|is_last_straight_onetime==1|last_straight_random==1|remain_distance<=)/.test(
+      joined
+    )
+  ) {
+    phase = 'late';
+  } else if (
+    /\b(phase==1|phase_random==1|phase_firsthalf_random==1|phase_laterhalf_random==1|phase_firstquarter_random==1|phase>=1|distance_rate>=50)/.test(
+      joined
+    )
+  ) {
+    phase = 'middle';
+  } else if (
+    /\b(phase==0|phase_random==0|phase_firsthalf_random==0|phase_laterhalf_random==0|phase_firstquarter_random==0|activate_count_start|is_goodstart|always==1)/.test(
+      joined
+    )
+  ) {
+    phase = 'opening';
+  }
+
+  let trackShape = null;
+  if (/\b(corner==0|straight_random|is_last_straight|last_straight_random)/.test(joined)) {
+    trackShape = 'straight';
+  } else if (/\b(corner|all_corner_random|corner_random|is_finalcorner)/.test(joined)) {
+    trackShape = 'corner';
+  } else if (/\b(up_slope|down_slope)/.test(joined)) {
+    trackShape = 'slope';
+  }
+
+  let position = null;
+  if (/\b(blocked_front|blocked_side|is_surrounded)/.test(joined)) {
+    position = 'blocked';
+  } else if (/\b(is_overtake|change_order_up)/.test(joined)) {
+    position = 'overtake';
+  } else if (/\b(order==1|order<=|order_rate<=)/.test(joined)) {
+    position = 'front';
+  } else if (/\b(order>=|order_rate>=|order_rate>)/.test(joined)) {
+    position = 'back';
+  }
+
+  const rawText = groups
+    .map((g) => g.condition)
+    .filter(Boolean)
+    .join(' @ ');
+
+  return {
+    phase,
+    position,
+    trackShape,
+    raw: rawText || null,
+  };
+}
+
+function extractEffectsAndDuration(groups) {
+  const primary = groups[0] || null;
+  const baseTime = primary?.base_time;
+  let duration = null;
+  if (typeof baseTime === 'number' && Number.isFinite(baseTime)) {
+    if (baseTime > 0) duration = Number((baseTime / 10000).toFixed(2));
+    else if (baseTime === -1) duration = -1;
+  }
+
+  const rawEffects = Array.isArray(primary?.effects)
+    ? primary.effects
+    : groups.flatMap((g) => (Array.isArray(g.effects) ? g.effects : []));
+
+  const effects = rawEffects
+    .filter((e) => e && Number.isFinite(Number(e.type)) && Number.isFinite(Number(e.value)))
+    .map((e) => ({
+      type: Number(e.type),
+      value: Number(e.value),
+      ...(e.target !== undefined ? { target: Number(e.target) } : {}),
+    }));
+
+  return { effects, duration };
+}
+
+function deriveRole(rawSkill, effects) {
   const iconStr = String(rawSkill.iconid || '');
   const groups = Array.isArray(rawSkill.condition_groups) ? rawSkill.condition_groups : [];
-  const effects = groups.flatMap((g) => (Array.isArray(g.effects) ? g.effects : []));
 
   if (iconStr.startsWith('10')) return 'Passiva (Verde)';
   if (iconStr.startsWith('30')) return 'Tática / Debuff';
-  if (iconStr.startsWith('2002')) return 'Recuperação';
-  if (iconStr.startsWith('2005') || iconStr.startsWith('2006')) return 'Largada / Posição';
-  if (iconStr.startsWith('2004')) return 'Aceleração';
+  if (
+    iconStr.startsWith('2002') ||
+    iconStr.startsWith('2011') ||
+    iconStr.startsWith('2028') ||
+    iconStr.startsWith('2037')
+  ) {
+    return 'Recuperação';
+  }
+  if (
+    iconStr.startsWith('2005') ||
+    iconStr.startsWith('2006') ||
+    iconStr.startsWith('2009') ||
+    iconStr.startsWith('2013') ||
+    iconStr.startsWith('4001')
+  ) {
+    return 'Largada / Posição';
+  }
+  if (
+    iconStr.startsWith('2004') ||
+    iconStr.startsWith('2012') ||
+    iconStr.startsWith('2017') ||
+    iconStr.startsWith('2020') ||
+    iconStr.startsWith('2030') ||
+    iconStr.startsWith('2033')
+  ) {
+    return 'Aceleração';
+  }
   if (iconStr.startsWith('2001')) return 'Velocidade';
 
-  const hasDebuff = effects.some((e) => Number(e.value) < 0 && e.target !== undefined);
+  const hasDebuff = effects.some((e) => e.value < 0 && e.target !== undefined);
   if (hasDebuff) return 'Tática / Debuff';
 
-  const types = new Set(effects.map((e) => Number(e.type)));
-  if (types.size > 0 && [...types].every((t) => [1, 2, 3, 4, 5, 6, 8].includes(t))) {
+  const isPassive = groups.some((g) => Number(g.base_time) === -1);
+  const types = new Set(effects.map((e) => e.type));
+  if (isPassive && types.size > 0 && [...types].every((t) => [1, 2, 3, 4, 5, 6, 8].includes(t))) {
     return 'Passiva (Verde)';
   }
   if (types.has(9) && !types.has(27) && !types.has(31)) return 'Recuperação';
-  if ((types.has(10) || types.has(14) || types.has(28)) && !types.has(27) && !types.has(31)) {
+  if ((types.has(8) || types.has(10) || types.has(14) || types.has(28)) && !types.has(27) && !types.has(31)) {
     return 'Largada / Posição';
   }
   if (types.has(31) && !types.has(27)) return 'Aceleração';
   return 'Velocidade';
+}
+
+function deriveGroupId(rawSkill) {
+  if (Array.isArray(rawSkill.parent_skills) && rawSkill.parent_skills.length > 0) {
+    return String(rawSkill.parent_skills[rawSkill.parent_skills.length - 1]);
+  }
+  const idNum = Number(rawSkill.id);
+  if (Number.isFinite(idNum) && idNum > 0) {
+    return String(Math.floor(idNum / 10));
+  }
+  return String(rawSkill.id);
 }
 
 function buildEntry(rawSkill) {
@@ -106,7 +227,13 @@ function buildEntry(rawSkill) {
   const surface = surfaces.length === 1 ? surfaces[0] : null;
 
   const { rarity, isEvolved } = deriveRarityAndEvolved(rawSkill);
-  const role = deriveRole(rawSkill);
+  const { effects, duration } = extractEffectsAndDuration(groups);
+  const condition = parseCondition(groups);
+  const role = deriveRole(rawSkill, effects);
+  const cost = rawSkill.cost != null && Number.isFinite(Number(rawSkill.cost)) ? Number(rawSkill.cost) : null;
+  const rarityRaw =
+    rawSkill.rarity != null && Number.isFinite(Number(rawSkill.rarity)) ? Number(rawSkill.rarity) : null;
+  const groupId = deriveGroupId(rawSkill);
 
   return {
     id,
@@ -117,7 +244,13 @@ function buildEntry(rawSkill) {
     styles,
     surface,
     rarity,
+    rarityRaw,
     isEvolved,
+    effects,
+    duration,
+    condition,
+    cost,
+    groupId,
   };
 }
 
@@ -132,7 +265,7 @@ async function fetchSkillsAll() {
         return { data: json, source: url };
       }
     } catch {
-      // Tenta próxima URL ou fallback local
+      // Tenta fallback local
     } finally {
       clearTimeout(timer);
     }
@@ -169,7 +302,13 @@ async function main() {
       styles: entry.styles,
       surface: entry.surface,
       rarity: entry.rarity,
+      rarityRaw: entry.rarityRaw,
       isEvolved: entry.isEvolved,
+      effects: entry.effects,
+      duration: entry.duration,
+      condition: entry.condition,
+      cost: entry.cost,
+      groupId: entry.groupId,
     };
     byId[entry.id] = compact;
 
@@ -193,6 +332,7 @@ async function main() {
 
   const output = {
     meta: {
+      schemaVersion: 2,
       source,
       generatedAt: new Date().toISOString(),
       skillCount: Object.keys(byId).length,

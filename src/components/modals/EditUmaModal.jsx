@@ -16,8 +16,8 @@ export default function EditUmaModal({
   handleSaveUmaEdit,
 }) {
   return (
-    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-4 z-50">
-      <div className="bg-raised border border-line border-t-4 border-t-turf-solid rounded-card max-w-md w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-paper">
+    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-2.5 sm:p-4 z-50">
+      <div className="bg-raised border border-line border-t-4 border-t-turf-solid rounded-card max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-paper">
         <div className="flex justify-between items-center border-b border-line pb-3.5">
           <div className="flex items-center gap-3 min-w-0">
             <UmaAvatar
@@ -77,6 +77,7 @@ export default function EditUmaModal({
           <UmaStarStatsBar
             master={editingUmaMaster}
             starLevel={Math.max(editingUma.starUnlock, editingUmaMinStars)}
+            layout="rows"
           />
           <UmaAptitudesPanel master={editingUmaMaster} />
 

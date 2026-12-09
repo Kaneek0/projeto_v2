@@ -27,7 +27,7 @@ export default function ArenaSelectedGuide({
 
   return (
     <div ref={arenaDetailRef}>
-      <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-5 sm:p-6 space-y-6">
+      <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-3 sm:p-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
           <div className="flex items-center gap-3.5 min-w-0">
             <UmaAvatar
@@ -379,7 +379,7 @@ export default function ArenaSelectedGuide({
                   </div>
                 )}
                 <div className="text-2xs opacity-85 leading-snug">{sk.reason}</div>
-                <div className="text-2xs uma-skill-source font-bold truncate">
+                <div className="text-2xs uma-skill-source font-bold break-words">
                   Fonte: {sk.sourceLabel}
                 </div>
               </div>

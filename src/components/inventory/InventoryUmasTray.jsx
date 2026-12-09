@@ -44,7 +44,7 @@ export default function InventoryUmasTray({
 }) {
   return (
     <Panel accent="sakura" className="overflow-hidden">
-      <div className="px-5 py-4 flex flex-wrap justify-between items-center gap-3 bg-surface">
+      <div className="px-3 py-3 sm:px-5 sm:py-4 flex flex-wrap justify-between items-center gap-3 bg-surface">
         <button
           type="button"
           aria-expanded={isUmasTrayOpen}
@@ -113,7 +113,7 @@ export default function InventoryUmasTray({
         <button
           type="button"
           onClick={() => setIsUmasTrayOpen(true)}
-          className="w-full px-5 pb-4 pt-2 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
+          className="w-full px-3 pb-3 pt-2 sm:px-5 sm:pb-4 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
         >
           <div className="flex items-center gap-2 overflow-hidden">
             {ownedUmas.slice(0, 10).map((u) => {
@@ -141,9 +141,9 @@ export default function InventoryUmasTray({
           </span>
         </button>
       ) : (
-        <div className="px-5 pb-5 pt-3 border-t border-line space-y-4">
+        <div className="px-3 pb-3 pt-3 sm:px-5 sm:pb-5 border-t border-line space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[200px]">
+            <div className="relative min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2.5 pointer-events-none" />
               <Input
                 type="text"
@@ -363,7 +363,7 @@ export default function InventoryUmasTray({
                   })}
                 </div>
               ) : (
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4">
                   {filteredOwnedUmas.map((u) => {
                     const master = repo.getUma(u.umaId);
                     const isSelected = selectedUmaSet.has(u.umaId);
@@ -456,7 +456,7 @@ export default function InventoryUmasTray({
                           </div>
                         </div>
 
-                        <UmaStarStatsBar master={master} starLevel={u.starUnlock} />
+                        <UmaStarStatsBar master={master} starLevel={u.starUnlock} layout="rows" />
                         <UmaAptitudesPanel master={master} />
                         <UmaAwakeningSkillsList
                           master={master}

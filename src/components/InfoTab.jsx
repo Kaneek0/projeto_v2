@@ -146,7 +146,7 @@ export default function InfoTab({
 
   return (
     <div className="space-y-5">
-      <Panel as="section" className="p-5 space-y-5">
+      <Panel as="section" className="p-3 sm:p-5 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -169,7 +169,7 @@ export default function InfoTab({
             <div className="text-base font-mono font-bold text-turf tabular-nums">
               {dbMeta?.appVersion ? `v${dbMeta.appVersion}` : 'Local'}
             </div>
-            <div className="text-2xs text-ink-secondary truncate font-mono tabular-nums">
+            <div className="text-2xs text-ink-secondary break-words font-mono tabular-nums">
               {dbMeta?.resourceVersion ? `Res: ${dbMeta.resourceVersion}` : 'Catálogo integrado'}
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function InfoTab({
         </div>
       </Panel>
 
-      <Panel as="section" accent="turf" className="p-5 space-y-4">
+      <Panel as="section" accent="turf" className="p-3 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
             <div className="flex items-center gap-2">
@@ -271,7 +271,7 @@ export default function InfoTab({
         </div>
       </Panel>
 
-      <Panel as="section" accent="none" className="p-5 space-y-4">
+      <Panel as="section" accent="none" className="p-3 sm:p-5 space-y-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Globe className="w-4 h-4 text-turf" />
@@ -292,10 +292,10 @@ export default function InfoTab({
               className="p-4 flex flex-col justify-between gap-3"
             >
               <div className="space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <h4 className="text-sm font-display font-extrabold text-ink">{source.name}</h4>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h4 className="text-sm font-display font-extrabold text-ink min-w-0">{source.name}</h4>
                   <span
-                    className={`text-2xs font-bold px-2 py-0.5 rounded-chip shrink-0 ${source.badgeClass}`}
+                    className={`text-2xs font-bold px-2 py-0.5 rounded-chip max-w-full break-words ${source.badgeClass}`}
                   >
                     {source.tag}
                   </span>
@@ -331,7 +331,7 @@ export default function InfoTab({
         </div>
       </Panel>
 
-      <Panel as="section" accent="none" className="p-5 space-y-4">
+      <Panel as="section" accent="none" className="p-3 sm:p-5 space-y-4">
         <div className="space-y-1">
           <h3 className="text-base font-display font-extrabold text-ink">
             Como Usar Cada Aba do Assistente

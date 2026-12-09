@@ -25,8 +25,8 @@ export default function TransferInventoryModal({
   handleConfirmImport,
 }) {
   return (
-    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-4 z-50">
-      <div className="bg-raised border border-line border-t-4 border-t-turf-solid rounded-card max-w-2xl w-full max-h-[90vh] flex flex-col p-5 space-y-4 shadow-paper">
+    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-2.5 sm:p-4 z-50">
+      <div className="bg-raised border border-line border-t-4 border-t-turf-solid rounded-card max-w-2xl w-full max-h-[90dvh] overflow-y-auto flex flex-col p-3.5 sm:p-5 space-y-4 shadow-paper">
         <div className="flex justify-between items-start gap-3 border-b border-line pb-3">
           <div>
             <h3 className="font-display font-extrabold text-lg text-ink">
@@ -72,8 +72,8 @@ export default function TransferInventoryModal({
         </div>
 
         {transferTab === 'export' ? (
-          <div className="space-y-4 overflow-y-auto pr-1">
-            <div className="grid grid-cols-3 gap-3">
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
               <Panel variant="subpanel" className="p-3.5">
                 <div className="text-2xs font-bold text-ink-secondary uppercase">
                   Cavalinhas no Backup
@@ -105,7 +105,7 @@ export default function TransferInventoryModal({
                 type="button"
                 variant="primary"
                 onClick={handleDownloadInventory}
-                className="flex-1 min-w-[180px]"
+                className="min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[180px]"
               >
                 <Download className="w-4 h-4" /> Baixar Arquivo (.json)
               </Button>
@@ -113,7 +113,7 @@ export default function TransferInventoryModal({
                 type="button"
                 variant="tertiary"
                 onClick={handleCopyInventoryJson}
-                className="flex-1 min-w-[180px]"
+                className="min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[180px]"
               >
                 {exportCopied ? (
                   <>
@@ -141,7 +141,7 @@ export default function TransferInventoryModal({
             </div>
           </div>
         ) : (
-          <div className="space-y-4 overflow-y-auto pr-1">
+          <div className="space-y-4">
             <Panel variant="subpanel" className="flex flex-wrap items-center justify-between gap-2 p-3.5">
               <div>
                 <div className="text-xs font-bold text-ink">

@@ -248,8 +248,8 @@ export default function ParentEditorModal({
     : Math.min(9, Math.max(1, Number(draft.ownPinkStars ?? draft.pinkStars) || 3));
 
   return (
-    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-4 z-50">
-      <div className="bg-raised border border-line border-t-4 border-t-sakura-solid rounded-card max-w-3xl w-full max-h-[92vh] flex flex-col p-5 space-y-4 shadow-paper">
+    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-2.5 sm:p-4 z-50">
+      <div className="bg-raised border border-line border-t-4 border-t-sakura-solid rounded-card max-w-3xl w-full max-h-[90dvh] overflow-y-auto flex flex-col p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 shadow-paper">
         <div className="flex justify-between items-start gap-3 border-b border-line pb-3">
           <div className="flex items-center gap-3 min-w-0">
             {selectedMaster ? (
@@ -282,8 +282,8 @@ export default function ParentEditorModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto space-y-4 pr-1">
-          <div className="grid grid-cols-2 gap-2">
+        <div className="flex-1 sm:overflow-y-auto space-y-4 pr-0 sm:pr-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => updateDraft({ source: 'owned' })}
@@ -365,7 +365,7 @@ export default function ParentEditorModal({
                           </span>
                         )}
                       </div>
-                      <div className="text-2xs text-ink-secondary truncate">
+                      <div className="text-2xs text-ink-secondary break-words">
                         {u.title ? `[${u.title}]` : ''}
                         {u.uniqueSkillName ? ` · Ult: ${u.uniqueSkillName}` : ''}
                       </div>

@@ -19,6 +19,7 @@
     "test:visual": "node scripts/test-visual.mjs",
     "sync:data": "node scripts/sync-data.mjs",
     "build:skill-meta": "node scripts/build-skill-meta.mjs",
+    "calibrate:engine": "node scripts/calibrate-engine.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

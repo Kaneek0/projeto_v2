@@ -40,7 +40,7 @@ export default function BuildSkillsWorkspace({
                 >
                   <div className="min-w-0">
                     <div className="font-extrabold truncate">{g.skillName}</div>
-                    <div className="text-2xs opacity-85 truncate">
+                    <div className="text-2xs opacity-85 break-words">
                       {g.sourceLabel} · {formatSkillRoleLabel(g.role)}
                     </div>
                   </div>

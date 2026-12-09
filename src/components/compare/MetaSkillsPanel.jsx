@@ -141,7 +141,7 @@ export default function MetaSkillsPanel({
                     : side.data.reason}
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 text-2xs pt-2 border-t border-line">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-2xs pt-2 border-t border-line">
                   <div>
                     <span className="text-ink-muted font-bold block">
                       Categoria
@@ -311,7 +311,7 @@ export default function MetaSkillsPanel({
                 {sk.isEvolved && sk.baseSkillName && (
                   <div className="text-2xs font-extrabold uma-skill-evo-label flex items-center gap-1">
                     <Sparkles className="w-3 h-3 shrink-0" />
-                    <span className="truncate">Evolved from {sk.baseSkillName}</span>
+                    <span className="line-clamp-2 break-words">Evolved from {sk.baseSkillName}</span>
                   </div>
                 )}
 
@@ -353,7 +353,7 @@ export default function MetaSkillsPanel({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 pt-1 border-t border-line">
-                  <span className="text-2xs opacity-75 truncate">
+                  <span className="text-2xs opacity-75 line-clamp-2 break-words min-w-0">
                     {sk.isEvolved && sk.evoUmas?.length > 0
                       ? `Uma: ${sk.evoUmas.join(', ')}`
                       : sk.cards.length > 0

@@ -34,8 +34,8 @@ export default function EditCardModal({
   );
 
   return (
-    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-4 z-50">
-      <div className="bg-raised border border-line border-t-4 border-t-sky-solid rounded-card max-w-md w-full p-6 space-y-5 shadow-paper">
+    <div className="fixed inset-0 tracen-modal-backdrop flex justify-center items-center p-2.5 sm:p-4 z-50">
+      <div className="bg-raised border border-line border-t-4 border-t-sky-solid rounded-card max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-paper">
         <div className="flex justify-between items-center border-b border-line pb-3.5">
           <div className="flex items-center gap-3 min-w-0">
             <SupportCardThumb
@@ -76,7 +76,7 @@ export default function EditCardModal({
             <label className="text-xs font-bold text-ink-secondary uppercase block">
               Nível de Uncap (Limit Break)
             </label>
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
               {[0, 1, 2, 3, 4].map((lb) => {
                 const active = editingCard.uncapLevel === lb;
                 const capForLb = getSupportCardLevel(rarity, lb).lbCap;
