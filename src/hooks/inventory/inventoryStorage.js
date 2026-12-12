@@ -86,7 +86,9 @@ export function loadSavedCards(repo) {
       if (!item?.cardId) return;
       const cardId = LEGACY_ID_MAP[item.cardId] || item.cardId;
       const uncapLevel = Math.max(0, Math.min(4, Number(item.uncapLevel) || 0));
-      const rarity = repo.getSupportCard(cardId)?.rarity || 'SR';
+      const masterCard = repo?.getSupportCard?.(cardId);
+      // Antes de repo.init() terminar, masterCard ainda está vazio: usar teto SSR evita rebaixar SSR MLB Lv50 para Lv45.
+      const rarity = masterCard?.rarity || 'SSR';
       const { level } = getSupportCardLevel(rarity, uncapLevel, item.cardLevel);
       const existing = deduped.get(cardId);
       if (!existing) {
@@ -120,7 +122,8 @@ export function sanitizeGrandparentSlot(repo, slot) {
     return null;
   }
   const mappedUmaId = LEGACY_ID_MAP[slot.umaId] || slot.umaId;
-  if (!repo.getUma(mappedUmaId)) return null;
+  const hasMasterUmas = (repo?.umas?.size || 0) > 0;
+  if (hasMasterUmas && !repo.getUma(mappedUmaId)) return null;
   const blueStat = VALID_BLUE_STATS.has(slot.blueStat) ? slot.blueStat : 'Power';
   const blueStars = Math.max(1, Math.min(3, Math.round(Number(slot.blueStars) || 3)));
   const pinkAptitude = VALID_PINK_APTITUDES.has(slot.pinkAptitude) ? slot.pinkAptitude : 'Mile';
@@ -143,7 +146,8 @@ export function sanitizeParentItem(repo, item, index = 0) {
   const rawUmaId = item.umaId || item.id;
   if (!rawUmaId || typeof rawUmaId !== 'string') return null;
   const mappedUmaId = LEGACY_ID_MAP[rawUmaId] || rawUmaId;
-  if (!repo.getUma(mappedUmaId)) return null;
+  const hasMasterUmas = (repo?.umas?.size || 0) > 0;
+  if (hasMasterUmas && !repo.getUma(mappedUmaId)) return null;
 
   const rawLegacy = Array.isArray(item.legacyOrigin) ? item.legacyOrigin : [];
   const gp1 = sanitizeGrandparentSlot(repo, rawLegacy[0]);
@@ -285,6 +289,14 @@ export function createInitialInventoryState(repo) {
       applyLb: 'keep',
       applyLevelMode: 'keep',
       applyCustomLevel: 50,
+    },
+    bulkEditUmas: {
+      isOpen: false,
+      scope: 'all',
+      drafts: {},
+      search: '',
+      applyStar: 'keep',
+      applyPotential: 'keep',
     },
     transfer: {
       isOpen: false,

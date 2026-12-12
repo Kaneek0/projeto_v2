@@ -39,6 +39,7 @@ export default function InventoryUmasTray({
   handleBulkDeleteUmas,
   handleRemoveUma,
   setEditingUma,
+  openBulkEditUmasModal,
   handleSelectBuildUma,
   setActiveTab,
 }) {
@@ -62,17 +63,31 @@ export default function InventoryUmasTray({
             <span className="w-8 h-8 rounded-control bg-stat-guts-bg border border-sakura-solid/35 flex items-center justify-center shrink-0">
               <UmaCrestIcon className="w-5 h-5 text-sakura" />
             </span>
-            <span>
-              Umas (
-              {normalizedUmaSearch || inventoryUmaStarFilter !== 'ALL'
-                ? `${filteredOwnedUmas.length}/${ownedUmas.length}`
-                : ownedUmas.length}
-              )
+            <span className="flex items-center gap-2">
+              <span>Umas</span>
+              <span className="px-2 py-0.5 rounded-pill bg-subsurface border border-line font-mono text-xs font-extrabold text-ink-secondary tabular-nums">
+                {normalizedUmaSearch || inventoryUmaStarFilter !== 'ALL'
+                  ? `${filteredOwnedUmas.length}/${ownedUmas.length}`
+                  : ownedUmas.length}
+              </span>
             </span>
           </h3>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          {ownedUmas.length > 0 && openBulkEditUmasModal && (
+            <button
+              type="button"
+              onClick={() => {
+                const hasFilter =
+                  Boolean(normalizedUmaSearch) || inventoryUmaStarFilter !== 'ALL';
+                openBulkEditUmasModal(hasFilter ? 'filtered' : 'all');
+              }}
+              className="px-3 py-1.5 rounded-control bg-sakura-bg border border-sakura/60 hover:bg-sakura-solid hover:text-sakura-on hover:border-sakura-solid text-xs font-bold text-sakura flex items-center gap-1.5 transition-colors"
+            >
+              <Edit3 className="w-3.5 h-3.5" /> Editar todas ({ownedUmas.length})
+            </button>
+          )}
           {isUmasTrayOpen && (
             <button
               type="button"
@@ -82,7 +97,7 @@ export default function InventoryUmasTray({
               className={`px-3 py-1.5 rounded-control border text-xs font-bold flex items-center gap-1.5 transition-colors ${
                 umasTrayCompact
                   ? 'bg-sakura-bg border-sakura text-sakura'
-                  : 'bg-surface border-line-strong text-ink-secondary hover:border-line-strong'
+                  : 'bg-surface border-line-strong text-ink-secondary hover:border-sakura hover:text-sakura'
               }`}
             >
               {umasTrayCompact ? (
@@ -115,20 +130,22 @@ export default function InventoryUmasTray({
           onClick={() => setIsUmasTrayOpen(true)}
           className="w-full px-3 pb-3 pt-2 sm:px-5 sm:pb-4 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
         >
-          <div className="flex items-center gap-2 overflow-hidden">
-            {ownedUmas.slice(0, 10).map((u) => {
+          <div className="flex items-center gap-2 overflow-hidden min-w-0 flex-1">
+            {ownedUmas.slice(0, 10).map((u, idx) => {
               const m = repo.getUma(u.umaId);
               return (
-                <UmaAvatar
-                  key={u.umaId}
-                  master={m}
-                  size="xs"
-                  starLevel={u.starUnlock}
-                />
+                <div key={u.umaId} className={idx >= 3 ? 'hidden sm:block shrink-0' : 'shrink-0'}>
+                  <UmaAvatar master={m} size="xs" starLevel={u.starUnlock} />
+                </div>
               );
             })}
+            {ownedUmas.length > 3 && (
+              <span className="inline-flex sm:hidden px-2 py-1 rounded-control bg-sakura-bg border border-sakura text-xs font-bold text-sakura shrink-0 whitespace-nowrap">
+                +{ownedUmas.length - 3}
+              </span>
+            )}
             {ownedUmas.length > 10 && (
-              <span className="px-2 py-1 rounded-control bg-sakura-bg border border-sakura text-xs font-bold text-sakura shrink-0">
+              <span className="hidden sm:inline-flex px-2 py-1 rounded-control bg-sakura-bg border border-sakura text-xs font-bold text-sakura shrink-0 whitespace-nowrap">
                 +{ownedUmas.length - 10}
               </span>
             )}
@@ -142,7 +159,7 @@ export default function InventoryUmasTray({
         </button>
       ) : (
         <div className="px-3 pb-3 pt-3 sm:px-5 sm:pb-5 border-t border-line space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 p-2 rounded-control bg-subsurface/60 border border-line">
             <div className="relative min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2.5 pointer-events-none" />
               <Input
@@ -150,7 +167,7 @@ export default function InventoryUmasTray({
                 value={inventoryUmaSearch}
                 onChange={(e) => setInventoryUmaSearch(e.target.value)}
                 placeholder="Buscar cavalinha, título ou skill..."
-                className="bg-subsurface pl-8 pr-7 py-1.5 text-xs focus:border-sakura"
+                className="bg-surface pl-8 pr-7 py-1.5 text-xs focus:border-sakura"
               />
               {inventoryUmaSearch && (
                 <button
@@ -168,7 +185,7 @@ export default function InventoryUmasTray({
               value={inventoryUmaStarFilter}
               onChange={(e) => setInventoryUmaStarFilter(e.target.value)}
               aria-label="Filtrar Umas por estrelas"
-              className="w-auto bg-subsurface px-2.5 py-1.5 text-xs font-bold focus:border-sakura"
+              className="w-auto bg-surface px-2.5 py-1.5 text-xs font-bold focus:border-sakura"
             >
               <option value="ALL">Todas ★</option>
               {[1, 2, 3, 4, 5].map((s) => (
@@ -223,7 +240,7 @@ export default function InventoryUmasTray({
                   ? 'cavalinha selecionada'
                   : 'cavalinhas selecionadas'}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <Button
                   type="button"
                   variant="tertiary"
@@ -232,6 +249,16 @@ export default function InventoryUmasTray({
                 >
                   Limpar seleção
                 </Button>
+                {openBulkEditUmasModal && (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => openBulkEditUmasModal('selected')}
+                  >
+                    <Edit3 className="w-3.5 h-3.5" /> Editar {selectedDeleteUmaIds.length}
+                  </Button>
+                )}
                 <Button
                   type="button"
                   variant="danger"
@@ -307,7 +334,7 @@ export default function InventoryUmasTray({
                           <div className="min-w-0 flex-1">
                             <div
                               title={master?.name || u.umaId}
-                              className="font-bold text-ink text-xs line-clamp-2 leading-tight"
+                              className="font-bold text-ink text-xs line-clamp-2 min-h-[2rem] leading-tight"
                             >
                               {master?.name || u.umaId}
                             </div>
@@ -326,7 +353,7 @@ export default function InventoryUmasTray({
                             </div>
                           </div>
                         </div>
-                        <div className="flex justify-end gap-1.5 pt-1.5 border-t border-line">
+                        <div className="flex justify-end gap-1.5 pt-1.5 mt-auto border-t border-line">
                           <button
                             type="button"
                             onClick={() => {
@@ -370,14 +397,14 @@ export default function InventoryUmasTray({
                     return (
                       <div
                         key={u.umaId}
-                        className={`border p-4 rounded-card space-y-3 transition-colors ${
+                        className={`border p-4 rounded-card flex flex-col gap-3 h-full transition-colors ${
                           isSelected
                             ? 'border-sakura ring-1 ring-sakura/30 bg-sakura-bg/40'
-                            : 'bg-surface border-line'
+                            : 'bg-surface border-line hover:border-line-strong'
                         }`}
                       >
-                        <div className="flex flex-wrap justify-between items-start gap-2.5">
-                          <div className="flex items-center gap-2.5 min-w-0 flex-1 basis-[210px]">
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-line">
+                          <div className="flex items-center gap-1.5 min-w-0">
                             <button
                               type="button"
                               role="checkbox"
@@ -393,36 +420,15 @@ export default function InventoryUmasTray({
                             >
                               <Check className="w-3.5 h-3.5" />
                             </button>
-                            <UmaAvatar
-                              master={master}
-                              size="lg"
-                              starLevel={u.starUnlock}
-                              potentialLevel={u.potentialLevel}
-                            />
-                            <div className="min-w-0 flex-1">
-                              <h4
-                                title={master?.name || u.umaId}
-                                className="font-extrabold text-ink text-base line-clamp-2 leading-snug"
-                              >
-                                {master?.name || u.umaId}
-                              </h4>
-                              {master?.title && (
-                                <div className="text-2xs text-sakura font-semibold truncate">
-                                  [{master.title}]
-                                </div>
-                              )}
-                              <div className="flex flex-wrap gap-1.5 text-xs text-ink-secondary mt-1.5 font-semibold">
-                                <span className="px-2 py-0.5 rounded-chip bg-gold-bg text-gold-text font-mono text-2xs font-extrabold whitespace-nowrap">
-                                  {u.starUnlock}★
-                                </span>
-                                <span className="px-2 py-0.5 rounded-chip bg-subsurface border border-line text-ink-secondary font-mono text-2xs font-bold whitespace-nowrap">
-                                  Awakening Lv {u.potentialLevel}
-                                </span>
-                              </div>
-                            </div>
+                            <span className="px-2 py-0.5 rounded-chip bg-gold-bg text-gold-text font-mono text-2xs font-extrabold whitespace-nowrap">
+                              {u.starUnlock}★
+                            </span>
+                            <span className="px-2 py-0.5 rounded-chip bg-subsurface border border-line text-ink-secondary font-mono text-2xs font-bold whitespace-nowrap">
+                              Awk Lv {u.potentialLevel}
+                            </span>
                           </div>
 
-                          <div className="flex gap-1.5 shrink-0 ml-auto">
+                          <div className="flex gap-1 shrink-0">
                             <button
                               type="button"
                               onClick={() => {
@@ -431,32 +437,56 @@ export default function InventoryUmasTray({
                               }}
                               title="Analisar Uma & Gerar Build"
                               aria-label={`Analisar ${master?.name || u.umaId}`}
-                              className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 bg-turf-bg border border-turf/40 hover:opacity-90 text-turf rounded-control transition-colors inline-flex items-center justify-center"
+                              className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 p-1.5 bg-turf-bg border border-turf/40 hover:opacity-90 text-turf rounded-control transition-colors inline-flex items-center justify-center"
                             >
-                              <Eye className="w-4 h-4" />
+                              <Eye className="w-3.5 h-3.5" />
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingUma({ ...u })}
                               title="Editar Estrelas e Potential"
                               aria-label={`Editar ${master?.name || u.umaId}`}
-                              className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 bg-subsurface border border-line-strong hover:border-ink-muted rounded-control text-ink-secondary inline-flex items-center justify-center"
+                              className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 p-1.5 bg-subsurface border border-line-strong hover:border-ink-muted rounded-control text-ink-secondary inline-flex items-center justify-center"
                             >
-                              <Edit3 className="w-4 h-4" />
+                              <Edit3 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               type="button"
                               onClick={() => handleRemoveUma(u.umaId)}
                               title="Remover"
                               aria-label={`Remover ${master?.name || u.umaId}`}
-                              className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 bg-subsurface border border-sakura/35 hover:bg-sakura-bg text-sakura rounded-control inline-flex items-center justify-center"
+                              className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 p-1.5 bg-subsurface border border-sakura/35 hover:bg-sakura-bg text-sakura rounded-control inline-flex items-center justify-center"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>
 
-                        <UmaStarStatsBar master={master} starLevel={u.starUnlock} layout="rows" />
+                        <div className="flex items-center gap-3 min-w-0">
+                          <UmaAvatar
+                            master={master}
+                            size="md"
+                            starLevel={u.starUnlock}
+                            potentialLevel={u.potentialLevel}
+                          />
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <h4
+                              title={master?.name || u.umaId}
+                              className="font-extrabold text-ink text-sm truncate leading-snug"
+                            >
+                              {master?.name || u.umaId}
+                            </h4>
+                            <div className="text-2xs text-sakura font-semibold truncate">
+                              {master?.title ? `[${master.title}]` : '\u00A0'}
+                            </div>
+                          </div>
+                        </div>
+
+                        <UmaStarStatsBar
+                          master={master}
+                          starLevel={u.starUnlock}
+                          layout="rows"
+                        />
                         <UmaAptitudesPanel master={master} />
                         <UmaAwakeningSkillsList
                           master={master}

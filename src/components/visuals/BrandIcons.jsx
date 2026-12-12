@@ -1,168 +1,180 @@
-import React, { useState, useEffect, useId } from 'react';
+import React from 'react';
 
 export function UmaCrestIcon({ className = 'w-5 h-5' }) {
-  const uid = useId().replace(/:/g, '');
-  const gradShoe = `uma-shoe-${uid}`;
-  const gradStar = `uma-star-${uid}`;
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={gradShoe} x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#F472B6" />
-          <stop offset="55%" stopColor="#E11D74" />
-          <stop offset="100%" stopColor="#9D174D" />
-        </linearGradient>
-        <linearGradient id={gradStar} x1="12" y1="6.5" x2="12" y2="15" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FDE047" />
-          <stop offset="100%" stopColor="#F59E0B" />
-        </linearGradient>
-      </defs>
-      <circle cx="12" cy="12.5" r="8.5" fill="currentColor" fillOpacity="0.08" />
+      {/* Orelha esquerda (formato alongado e pontiagudo de Umamusume) */}
       <path
-        d="M6.4 4.8C4.4 7.2 3.8 10.6 4.7 13.9c1 3.7 3.8 6.1 7.3 6.1s6.3-2.4 7.3-6.1c.9-3.3.3-6.7-1.7-9.1"
-        stroke={`url(#${gradShoe})`}
-        strokeWidth="3.2"
+        d="M7.4 14.6C5.1 11.2 4.6 6.8 6.4 2.8c2.4 2.3 4 5.8 4.2 10.4"
+        fill="var(--sakura)"
+        fillOpacity="0.2"
+        stroke="var(--sakura)"
+        strokeWidth="1.8"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
+      {/* Interior da orelha esquerda */}
       <path
-        d="M6.7 5.3C5 7.4 4.5 10.5 5.3 13.5c.9 3.2 3.3 5.3 6.7 5.3s5.8-2.1 6.7-5.3c.8-3 .3-6.1-1.4-8.2"
-        stroke="#FBCFE8"
-        strokeWidth="0.9"
+        d="M7 6.2c-.5 2-.1 4.2 1.2 6.1"
+        stroke="var(--sakura)"
+        strokeWidth="1.25"
         strokeLinecap="round"
         strokeOpacity="0.65"
       />
+      {/* Orelha direita simétrica */}
       <path
-        d="M4.8 4.4l3 2.1M19.2 4.4l-3 2.1"
-        stroke={`url(#${gradShoe})`}
-        strokeWidth="2.3"
+        d="M16.6 14.6c2.3-3.4 2.8-7.8 1-11.8-2.4 2.3-4 5.8-4.2 10.4"
+        fill="var(--sakura)"
+        fillOpacity="0.2"
+        stroke="var(--sakura)"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Interior da orelha direita */}
+      <path
+        d="M17 6.2c.5 2 .1 4.2-1.2 6.1"
+        stroke="var(--sakura)"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeOpacity="0.65"
+      />
+      {/* Laço/enfeite dourado icônico na orelha direita */}
+      <path
+        d="M17.2 7.8l2.5-1.4v3.4l-2.5-1.4zM17.2 7.8l-1.9-1.1v2.8l1.9-1.1z"
+        fill="var(--gold)"
+        stroke="var(--canvas)"
+        strokeWidth="0.45"
+        strokeLinejoin="round"
+      />
+      <circle cx="17.2" cy="8.1" r="0.95" fill="var(--gold)" />
+      {/* Contorno suave do topo da cabeça / tiara */}
+      <path
+        d="M6.4 16.4c1.7-1.6 3.6-2.4 5.6-2.4s3.9.8 5.6 2.4"
+        stroke="var(--sakura)"
+        strokeWidth="1.85"
         strokeLinecap="round"
       />
-      <circle cx="5.9" cy="11.2" r="0.7" fill="#FFF1F2" />
-      <circle cx="18.1" cy="11.2" r="0.7" fill="#FFF1F2" />
-      <circle cx="7.4" cy="15.8" r="0.7" fill="#FFF1F2" />
-      <circle cx="16.6" cy="15.8" r="0.7" fill="#FFF1F2" />
+      {/* Estrela central de corredora */}
       <path
-        d="M12 6.6l1.35 2.75 3.03.44-2.19 2.13.52 3.02L12 13.51l-2.71 1.43.52-3.02-2.19-2.13 3.03-.44L12 6.6z"
-        fill={`url(#${gradStar})`}
-        stroke="#B45309"
-        strokeWidth="0.7"
-        strokeLinejoin="round"
+        d="M12 16l.8 1.65 1.65.8-1.65.8L12 20.9l-.8-1.65-1.65-.8 1.65-.8L12 16z"
+        fill="var(--gold)"
       />
     </svg>
   );
 }
 
 export function SupportDeckIcon({ className = 'w-6 h-6' }) {
-  const uid = useId().replace(/:/g, '');
-  const gradBack = `deck-back-${uid}`;
-  const gradBorder = `deck-border-${uid}`;
-  const gradGem = `deck-gem-${uid}`;
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={gradBack} x1="3" y1="4" x2="14" y2="19" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#93C5FD" />
-          <stop offset="100%" stopColor="#3B82F6" />
-        </linearGradient>
-        <linearGradient id={gradBorder} x1="8" y1="3" x2="21" y2="20" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="50%" stopColor="#0284C7" />
-          <stop offset="100%" stopColor="#6366F1" />
-        </linearGradient>
-        <linearGradient id={gradGem} x1="14.5" y1="6.8" x2="14.5" y2="13.8" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FDE047" />
-          <stop offset="100%" stopColor="#F59E0B" />
-        </linearGradient>
-      </defs>
+      {/* Carta esquerda do leque */}
       <rect
-        x="3.2"
-        y="4.6"
-        width="10.8"
-        height="15"
-        rx="2.1"
-        transform="rotate(-12 8.6 12.1)"
-        fill={`url(#${gradBack})`}
-        stroke="#1D4ED8"
-        strokeWidth="1.2"
+        x="2.8"
+        y="6"
+        width="8.4"
+        height="12.8"
+        rx="1.8"
+        transform="rotate(-18 7 12.4)"
+        fill="var(--sky)"
+        fillOpacity="0.16"
+        stroke="var(--sky)"
+        strokeWidth="1.4"
+        strokeOpacity="0.75"
       />
+      {/* Carta direita do leque */}
       <rect
-        x="8.2"
-        y="3.3"
-        width="12.2"
-        height="16.8"
-        rx="2.4"
-        fill="#FFFFFF"
-        stroke={`url(#${gradBorder})`}
+        x="12.8"
+        y="6"
+        width="8.4"
+        height="12.8"
+        rx="1.8"
+        transform="rotate(18 17 12.4)"
+        fill="var(--sky)"
+        fillOpacity="0.16"
+        stroke="var(--sky)"
+        strokeWidth="1.4"
+        strokeOpacity="0.75"
+      />
+      {/* Carta central em destaque */}
+      <rect
+        x="6.6"
+        y="3.4"
+        width="10.8"
+        height="16.4"
+        rx="2.1"
+        fill="var(--surface)"
+        stroke="var(--sky)"
         strokeWidth="1.8"
       />
-      <rect x="9.9" y="5" width="8.8" height="9.4" rx="1.2" fill="#E0F2FE" />
-      <path d="M10.1 8.5L13.6 5H16.2L10.1 11.1V8.5Z" fill="#BAE6FD" fillOpacity="0.7" />
-      <path
-        d="M14.3 6.8l1.05 2.15 2.15 1.05-2.15 1.05-1.05 2.15-1.05-2.15-2.15-1.05 2.15-1.05 1.05-2.15z"
-        fill={`url(#${gradGem})`}
-        stroke="#D97706"
-        strokeWidth="0.6"
-        strokeLinejoin="round"
+      {/* Moldura interna e brilho SSR */}
+      <rect
+        x="8.4"
+        y="5.2"
+        width="7.2"
+        height="12.8"
+        rx="1.1"
+        fill="var(--sky)"
+        fillOpacity="0.14"
       />
-      <rect x="10.2" y="15.5" width="8.2" height="1.4" rx="0.7" fill="#0284C7" />
-      <rect x="10.2" y="17.5" width="5.2" height="1.1" rx="0.55" fill="#7DD3FC" />
+      {/* Estrela de 4 pontas SSR no centro */}
+      <path
+        d="M12 7.6l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1L12 7.6z"
+        fill="var(--gold)"
+      />
+      {/* Pip superior esquerdo e inferior direito */}
+      <circle cx="9.6" cy="6.6" r="0.75" fill="var(--sky)" />
+      <circle cx="14.4" cy="16.6" r="0.75" fill="var(--sky)" />
     </svg>
   );
 }
 
 export function ParentLineageIcon({ className = 'w-5 h-5' }) {
-  const uid = useId().replace(/:/g, '');
-  const gradMain = `parent-main-${uid}`;
-  const gradBlue = `parent-blue-${uid}`;
-  const gradPink = `parent-pink-${uid}`;
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={gradBlue} x1="3" y1="3" x2="9" y2="9" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#0284C7" />
-        </linearGradient>
-        <linearGradient id={gradPink} x1="15" y1="3" x2="21" y2="9" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#F472B6" />
-          <stop offset="100%" stopColor="#DB2777" />
-        </linearGradient>
-        <linearGradient id={gradMain} x1="12" y1="11.5" x2="12" y2="21.5" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#C084FC" />
-          <stop offset="50%" stopColor="#9333EA" />
-          <stop offset="100%" stopColor="#6B21A8" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M6.4 8.5C6.4 12.2 10.6 11.4 12 14.5M17.6 8.5C17.6 12.2 13.4 11.4 12 14.5"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeOpacity="0.75"
+      {/* Órbita de herança */}
+      <ellipse
+        cx="12"
+        cy="12.5"
+        rx="8.8"
+        ry="4.2"
+        transform="rotate(-24 12 12.5)"
+        stroke="var(--stat-group-text)"
+        strokeWidth="1.4"
+        strokeOpacity="0.6"
       />
+      <ellipse
+        cx="12"
+        cy="12.5"
+        rx="8.8"
+        ry="4.2"
+        transform="rotate(24 12 12.5)"
+        stroke="var(--stat-group-text)"
+        strokeWidth="1.4"
+        strokeOpacity="0.6"
+      />
+      {/* Cristal central de Spark (Fator de Legado) */}
       <path
-        d="M6.4 2.8L9.6 6L6.4 9.2L3.2 6L6.4 2.8Z"
-        fill={`url(#${gradBlue})`}
-        stroke="#0369A1"
-        strokeWidth="0.9"
+        d="M12 4.6L16.8 9.2L15.4 16.4L12 19.2L8.6 16.4L7.2 9.2L12 4.6Z"
+        fill="var(--surface)"
+        stroke="var(--stat-group-text)"
+        strokeWidth="1.8"
         strokeLinejoin="round"
       />
-      <circle cx="6.4" cy="6" r="1" fill="#E0F2FE" />
+      {/* Faceta interna luminosa */}
       <path
-        d="M17.6 2.8L20.8 6L17.6 9.2L14.4 6L17.6 2.8Z"
-        fill={`url(#${gradPink})`}
-        stroke="#9D174D"
-        strokeWidth="0.9"
-        strokeLinejoin="round"
+        d="M12 7.4L14.5 10.2L13.6 14.8L12 16.2L10.4 14.8L9.5 10.2L12 7.4Z"
+        fill="var(--stat-group-text)"
+        fillOpacity="0.28"
       />
-      <circle cx="17.6" cy="6" r="1" fill="#FCE7F3" />
+      {/* Núcleo dourado do fator */}
       <path
-        d="M12 11.4l1.45 2.95 3.25.48-2.35 2.28.55 3.24L12 18.82l-2.9 1.53.55-3.24-2.35-2.28 3.25-.48L12 11.4z"
-        fill={`url(#${gradMain})`}
-        stroke="#581C87"
-        strokeWidth="0.8"
-        strokeLinejoin="round"
+        d="M12 9.2l.85 1.95 1.95.85-1.95.85L12 14.8l-.85-1.95-1.95-.85 1.95-.85L12 9.2z"
+        fill="var(--gold)"
       />
-      <circle cx="12" cy="16" r="1.15" fill="#FDE047" />
+      {/* Pontos de Sparks (Blue & Pink) na órbita */}
+      <circle cx="5.2" cy="8.4" r="1.5" fill="var(--sky)" />
+      <circle cx="18.8" cy="8.4" r="1.5" fill="var(--sakura)" />
+      <circle cx="12" cy="21" r="1.15" fill="var(--gold)" />
     </svg>
   );
 }
@@ -320,164 +332,123 @@ export function ScenarioGuideTabIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-const CAROTLABS_ICON_SRC = '/assets/carotlabs-icon.png';
-let cachedCarotLabsSpriteUrl = null;
-let carotLabsSpritePromise = null;
+// Tipografia pixel art "carot" (laranja cenoura) + "labs" (verde folha)
+const CAROT_RECTS = [
+  // c (x: 0..6, y: 3..11)
+  [1, 3, 5, 2],
+  [0, 4, 2, 7],
+  [1, 10, 5, 2],
+  [5, 4, 2, 2],
+  [5, 9, 2, 2],
 
-function buildTransparentCarrotSprite() {
-  if (typeof window === 'undefined') return Promise.resolve(CAROTLABS_ICON_SRC);
-  if (cachedCarotLabsSpriteUrl) return Promise.resolve(cachedCarotLabsSpriteUrl);
-  if (carotLabsSpritePromise) return carotLabsSpritePromise;
+  // a (x: 9..15, y: 3..11)
+  [10, 3, 5, 2],
+  [14, 4, 2, 8],
+  [10, 7, 5, 2],
+  [9, 8, 2, 3],
+  [10, 10, 5, 2],
 
-  carotLabsSpritePromise = new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      try {
-        const size = 256;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        if (!ctx) {
-          resolve(CAROTLABS_ICON_SRC);
-          return;
-        }
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, 0, 0, size, size);
+  // r (x: 18..23, y: 3..11)
+  [18, 3, 2, 9],
+  [20, 4, 2, 2],
+  [21, 3, 3, 2],
 
-        const imgData = ctx.getImageData(0, 0, size, size);
-        const { data } = imgData;
-        const visited = new Uint8Array(size * size);
-        const queue = new Int32Array(size * size);
-        let head = 0;
-        let tail = 0;
+  // o (x: 26..32, y: 3..11)
+  [27, 3, 5, 2],
+  [26, 4, 2, 7],
+  [31, 4, 2, 7],
+  [27, 10, 5, 2],
 
-        const isNeutralBg = (idx) => {
-          const p = idx * 4;
-          const r = data[p];
-          const g = data[p + 1];
-          const b = data[p + 2];
-          const a = data[p + 3];
-          if (a < 20) return true;
-          const max = Math.max(r, g, b);
-          const min = Math.min(r, g, b);
-          return min >= 186 && max - min <= 24;
-        };
+  // t (x: 35..40, y: 1..11)
+  [36, 1, 2, 10],
+  [35, 4, 5, 2],
+  [37, 10, 3, 2],
+];
 
-        const enqueue = (x, y) => {
-          if (x < 0 || x >= size || y < 0 || y >= size) return;
-          const idx = y * size + x;
-          if (visited[idx]) return;
-          if (!isNeutralBg(idx)) return;
-          visited[idx] = 1;
-          queue[tail++] = idx;
-        };
+const LABS_RECTS = [
+  // l (x: 43..45, y: 1..11)
+  [43, 1, 2, 11],
 
-        for (let x = 0; x < size; x += 1) {
-          enqueue(x, 0);
-          enqueue(x, size - 1);
-        }
-        for (let y = 1; y < size - 1; y += 1) {
-          enqueue(0, y);
-          enqueue(size - 1, y);
-        }
+  // a (x: 48..54, y: 3..11)
+  [49, 3, 5, 2],
+  [53, 4, 2, 8],
+  [49, 7, 5, 2],
+  [48, 8, 2, 3],
+  [49, 10, 5, 2],
 
-        while (head < tail) {
-          const idx = queue[head++];
-          data[idx * 4 + 3] = 0;
-          const x = idx % size;
-          const y = (idx - x) / size;
-          enqueue(x + 1, y);
-          enqueue(x - 1, y);
-          enqueue(x, y + 1);
-          enqueue(x, y - 1);
-        }
+  // b (x: 57..63, y: 1..11)
+  [57, 1, 2, 11],
+  [59, 4, 4, 2],
+  [62, 5, 2, 6],
+  [59, 10, 4, 2],
 
-        ctx.putImageData(imgData, 0, 0);
+  // s (x: 66..72, y: 3..11)
+  [67, 3, 5, 2],
+  [66, 4, 2, 3],
+  [67, 7, 5, 2],
+  [71, 8, 2, 3],
+  [66, 10, 6, 2],
+];
 
-        let minX = size;
-        let minY = size;
-        let maxX = 0;
-        let maxY = 0;
-        for (let y = 0; y < size; y += 1) {
-          for (let x = 0; x < size; x += 1) {
-            if (data[(y * size + x) * 4 + 3] > 20) {
-              if (x < minX) minX = x;
-              if (y < minY) minY = y;
-              if (x > maxX) maxX = x;
-              if (y > maxY) maxY = y;
-            }
-          }
-        }
-
-        if (maxX > minX && maxY > minY) {
-          const pad = 10;
-          const cropW = maxX - minX + 1;
-          const cropH = maxY - minY + 1;
-          const box = Math.max(cropW, cropH) + pad * 2;
-          const out = document.createElement('canvas');
-          out.width = 128;
-          out.height = 128;
-          const octx = out.getContext('2d');
-          if (octx) {
-            octx.imageSmoothingEnabled = false;
-            const drawX = Math.round(((box - cropW) / 2 / box) * 128);
-            const drawY = Math.round(((box - cropH) / 2 / box) * 128);
-            const drawW = Math.round((cropW / box) * 128);
-            const drawH = Math.round((cropH / box) * 128);
-            octx.drawImage(canvas, minX, minY, cropW, cropH, drawX, drawY, drawW, drawH);
-            const resultUrl = out.toDataURL('image/png');
-            cachedCarotLabsSpriteUrl = resultUrl;
-            resolve(resultUrl);
-            return;
-          }
-        }
-
-        const fallbackUrl = canvas.toDataURL('image/png');
-        cachedCarotLabsSpriteUrl = fallbackUrl;
-        resolve(fallbackUrl);
-      } catch {
-        resolve(CAROTLABS_ICON_SRC);
-      }
-    };
-    img.onerror = () => resolve(CAROTLABS_ICON_SRC);
-    img.src = CAROTLABS_ICON_SRC;
-  });
-
-  return carotLabsSpritePromise;
-}
-
-export function CarotLabsIcon({ className = 'w-9 h-9' }) {
-  const [src, setSrc] = useState(() => cachedCarotLabsSpriteUrl || CAROTLABS_ICON_SRC);
-
-  useEffect(() => {
-    let active = true;
-    buildTransparentCarrotSprite().then((url) => {
-      if (active && url) setSrc(url);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
+export function CarotLabsIcon({ className = 'w-8 h-8' }) {
   return (
     <img
-      src={src}
+      src="/assets/carotlabs-carrot.png"
       alt="CarotLabs"
-      referrerPolicy="no-referrer"
-      className={`${className} pixelated object-contain select-none`}
+      decoding="async"
+      draggable={false}
+      className={`${className} uma-brand-carrot object-contain shrink-0 select-none`}
     />
   );
 }
 
-export function CarotLabsWordmark({ className = 'text-xl sm:text-2xl' }) {
+export function CarotLabsWordmark({ className = 'h-6 sm:h-7' }) {
   return (
-    <span
-      className={`font-pixel font-bold tracking-wide leading-none inline-flex items-baseline select-none whitespace-nowrap ${className}`}
+    <svg
+      viewBox="-1.5 -1 77.5 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      role="img"
+      aria-label="carotlabs"
+      className={`${className} uma-brand-wordmark w-auto shrink-0 select-none`}
     >
-      <span className="text-sakura">Carot</span>
-      <span className="text-turf">Labs</span>
-    </span>
+      {/* Sombra projetada pixel art (profundidade 3D) */}
+      <g transform="translate(1.1 1.4)" fill="var(--canvas)" fillOpacity="0.92">
+        {CAROT_RECTS.map(([x, y, w, h], idx) => (
+          <rect key={`sc-${idx}`} x={x} y={y} width={w} height={h} />
+        ))}
+        {LABS_RECTS.map(([x, y, w, h], idx) => (
+          <rect key={`sl-${idx}`} x={x} y={y} width={w} height={h} />
+        ))}
+      </g>
+
+      {/* Stroke (contorno nítido escuro ao redor de todas as letras) */}
+      <g
+        fill="var(--canvas)"
+        stroke="var(--canvas)"
+        strokeWidth="1.5"
+        strokeLinejoin="miter"
+      >
+        {CAROT_RECTS.map(([x, y, w, h], idx) => (
+          <rect key={`kc-${idx}`} x={x} y={y} width={w} height={h} />
+        ))}
+        {LABS_RECTS.map(([x, y, w, h], idx) => (
+          <rect key={`kl-${idx}`} x={x} y={y} width={w} height={h} />
+        ))}
+      </g>
+
+      {/* Preenchimento principal adaptado aos 4 temas dark */}
+      <g fill="var(--stat-stamina-text)">
+        {CAROT_RECTS.map(([x, y, w, h], idx) => (
+          <rect key={`fc-${idx}`} x={x} y={y} width={w} height={h} />
+        ))}
+      </g>
+      <g fill="var(--turf)">
+        {LABS_RECTS.map(([x, y, w, h], idx) => (
+          <rect key={`fl-${idx}`} x={x} y={y} width={w} height={h} />
+        ))}
+      </g>
+    </svg>
   );
 }
 
@@ -485,18 +456,18 @@ export function CarotLabsLogo({ size = 'md', className = '' }) {
   if (size === 'sm') {
     return (
       <span className={`inline-flex items-center gap-1.5 select-none whitespace-nowrap ${className}`}>
-        <CarotLabsIcon className="w-5 h-5 shrink-0" />
-        <CarotLabsWordmark className="text-sm" />
+        <CarotLabsIcon className="w-5 h-5" />
+        <CarotLabsWordmark className="h-4" />
       </span>
     );
   }
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control border border-line-strong bg-surface shadow-paper-pressed group-hover:border-sakura transition-colors select-none whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-2 select-none whitespace-nowrap ${className}`}
     >
-      <CarotLabsIcon className="w-8 h-8 sm:w-9 sm:h-9 -my-1 -ml-0.5 shrink-0 transition-transform duration-150 group-hover:scale-105" />
-      <CarotLabsWordmark className="text-xl sm:text-2xl" />
+      <CarotLabsIcon className="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-150 group-hover:scale-105" />
+      <CarotLabsWordmark className="h-5 sm:h-6" />
     </span>
   );
 }

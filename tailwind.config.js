@@ -5,10 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"M PLUS Rounded 1c"', '"Inter"', 'system-ui', 'sans-serif'],
-        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Outfit"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        pixel: ['"Pixelify Sans"', 'monospace'],
       },
       fontSize: {
         '2xs': ['11px', { lineHeight: '1rem' }],

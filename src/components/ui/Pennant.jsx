@@ -16,7 +16,7 @@ export function Pennant({
 
   return (
     <span
-      className={`inline-flex items-center font-mono font-bold tracking-wide leading-none tracen-pennant select-none ${toneClass} ${sizeClass} ${className}`.trim()}
+      className={`inline-flex items-center font-mono font-extrabold tracking-wide leading-none tracen-pennant select-none ${toneClass} ${sizeClass} ${className}`.trim()}
       {...rest}
     >
       {content}

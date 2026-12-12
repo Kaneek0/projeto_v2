@@ -29,16 +29,11 @@ export function ProgressTrack({
         aria-valuemin={min}
         aria-valuemax={safeMax}
         aria-valuetext={displayValue}
-        className="relative h-3.5 bg-subsurface border-y border-dashed border-line-strong"
+        className="relative h-2 rounded-pill bg-line overflow-hidden"
       >
         <div
-          className="h-full bg-turf-solid transition-[width] duration-200"
+          className="h-full rounded-pill bg-turf-solid motion-safe:transition-[width] motion-safe:duration-200"
           style={{ width: `${pct}%` }}
-        />
-        <span
-          aria-hidden="true"
-          className="absolute top-0 w-3.5 h-3.5 rounded-pill bg-sakura-solid transition-[left] duration-200"
-          style={{ left: `clamp(0px, calc(${pct}% - 7px), calc(100% - 14px))` }}
         />
       </div>
     </div>

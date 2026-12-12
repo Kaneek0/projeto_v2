@@ -105,8 +105,18 @@ export function compareTwoSkills(skillAName, skillBName, { distance = 'ALL', sty
 
   const findSources = (name) =>
     allCards
-      .filter((c) => (c.hints || []).includes(name))
-      .map((c) => ({ id: c.id, name: c.name, rarity: c.rarity, cardType: c.cardType }));
+      .filter(
+        (c) =>
+          (c.hints || []).includes(name) ||
+          (c.goldSkillInfo?.goldSkills || []).includes(name)
+      )
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        rarity: c.rarity,
+        cardType: c.cardType,
+        isEventGold: (c.goldSkillInfo?.goldSkills || []).includes(name),
+      }));
 
   const sourcesA = findSources(skillAName);
   const sourcesB = findSources(skillBName);

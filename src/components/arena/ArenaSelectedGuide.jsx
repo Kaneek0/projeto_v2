@@ -3,7 +3,8 @@ import { Sparkles, Zap, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { UmaAvatar, SupportCardThumb, SupportTypeIcon } from '../GameVisuals';
 import { getAptitudeBadgeStyle } from '../gameVisualHelpers';
 import SectionDrawer from '../SectionDrawer';
-import { Panel, Button, StatMeter, formatStatLabel } from '../ui';
+import { Panel, Button, formatStatLabel } from '../ui';
+import { TargetStatsBar } from '../GameVisuals';
 import ArenaParentsSparksSection from './ArenaParentsSparksSection';
 
 export default function ArenaSelectedGuide({
@@ -343,23 +344,12 @@ export default function ArenaSelectedGuide({
               </div>
 
               {selectedArenaSlot.targetStats && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
-                  {[
-                    { label: 'SPD', type: 'Speed', val: selectedArenaSlot.targetStats.Speed },
-                    { label: 'STA', type: 'Stamina', val: selectedArenaSlot.targetStats.Stamina },
-                    { label: 'PWR', type: 'Power', val: selectedArenaSlot.targetStats.Power },
-                    { label: 'GUTS', type: 'Guts', val: selectedArenaSlot.targetStats.Guts },
-                    { label: 'WIT', type: 'Wisdom', val: selectedArenaSlot.targetStats.Wisdom },
-                  ].map((st) => (
-                    <StatMeter
-                      key={st.label}
-                      label={st.label}
-                      type={st.type}
-                      value={Number(st.val) || 0}
-                      cap={activeArenaScenario?.statCap?.[st.type] ?? 1500}
-                    />
-                  ))}
-                </div>
+                <TargetStatsBar
+                  targetStats={selectedArenaSlot.targetStats}
+                  statCap={activeArenaScenario?.statCap}
+                  title="Metas de Status"
+                  className="bg-subsurface border border-line rounded-control px-3.5 py-2.5"
+                />
               )}
             </div>
           </SectionDrawer>

@@ -14,6 +14,7 @@ export {
 } from './visuals/BrandIcons';
 export {
   UmaStarStatsBar,
+  TargetStatsBar,
   UmaAptitudesPanel,
   UmaAwakeningSkillsList,
   UmaAvatar,

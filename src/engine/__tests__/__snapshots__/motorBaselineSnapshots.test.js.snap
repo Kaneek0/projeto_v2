@@ -7,1351 +7,10 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
       "EndRunner": {
         "cards": [
           {
-            "cardId": "card_30028",
+            "cardId": "card_30052",
             "cardType": undefined,
             "isRental": false,
           },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1783,
-        "skillSynergyScore": 378,
-        "strategyId": "alt_balance",
-        "trainingScore": 1361,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1881,
-        "skillSynergyScore": 482,
-        "strategyId": "alt_balance",
-        "trainingScore": 1371,
-        "umaId": "uma_101301",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1774,
-        "skillSynergyScore": 387,
-        "strategyId": "alt_balance",
-        "trainingScore": 1368,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1828,
-        "skillSynergyScore": 416,
-        "strategyId": "alt_balance",
-        "trainingScore": 1378,
-        "umaId": "uma_100101",
-      },
-    },
-    "Medium": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1765,
-        "skillSynergyScore": 365,
-        "strategyId": "alt_balance",
-        "trainingScore": 1350,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1884,
-        "skillSynergyScore": 504,
-        "strategyId": "alt_balance",
-        "trainingScore": 1348,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30065",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1764,
-        "skillSynergyScore": 381,
-        "strategyId": "alt_balance",
-        "trainingScore": 1337,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1822,
-        "skillSynergyScore": 404,
-        "strategyId": "alt_balance",
-        "trainingScore": 1380,
-        "umaId": "uma_100101",
-      },
-    },
-    "Mile": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30045",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30053",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30006",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30077",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1684,
-        "skillSynergyScore": 343,
-        "strategyId": "alt_balance",
-        "trainingScore": 1287,
-        "umaId": "uma_101201",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_20050",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1822,
-        "skillSynergyScore": 524,
-        "strategyId": "alt_balance",
-        "trainingScore": 1274,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30006",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30054",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30005",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1677,
-        "skillSynergyScore": 408,
-        "strategyId": "alt_balance",
-        "trainingScore": 1252,
-        "umaId": "uma_100601",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30031",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1746,
-        "skillSynergyScore": 434,
-        "strategyId": "alt_balance",
-        "trainingScore": 1281,
-        "umaId": "uma_100501",
-      },
-    },
-    "Sprint": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30045",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30114",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1791,
-        "skillSynergyScore": 414,
-        "strategyId": "meta_primary",
-        "trainingScore": 1336,
-        "umaId": "uma_101001",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_20050",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1914,
-        "skillSynergyScore": 542,
-        "strategyId": "meta_primary",
-        "trainingScore": 1348,
-        "umaId": "uma_101001",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30114",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1803,
-        "skillSynergyScore": 450,
-        "strategyId": "skill_synergy",
-        "trainingScore": 1320,
-        "umaId": "uma_101001",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30114",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1822,
-        "skillSynergyScore": 473,
-        "strategyId": "meta_primary",
-        "trainingScore": 1318,
-        "umaId": "uma_101001",
-      },
-    },
-  },
-  "scenario_grandmasters": {
-    "Long": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1784,
-        "skillSynergyScore": 378,
-        "strategyId": "alt_balance",
-        "trainingScore": 1362,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1885,
-        "skillSynergyScore": 458,
-        "strategyId": "meta_primary",
-        "trainingScore": 1397,
-        "umaId": "uma_101301",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1774,
-        "skillSynergyScore": 387,
-        "strategyId": "alt_balance",
-        "trainingScore": 1368,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1829,
-        "skillSynergyScore": 416,
-        "strategyId": "alt_balance",
-        "trainingScore": 1379,
-        "umaId": "uma_100101",
-      },
-    },
-    "Medium": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1769,
-        "skillSynergyScore": 365,
-        "strategyId": "alt_balance",
-        "trainingScore": 1354,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1885,
-        "skillSynergyScore": 504,
-        "strategyId": "alt_balance",
-        "trainingScore": 1349,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30065",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1766,
-        "skillSynergyScore": 381,
-        "strategyId": "alt_balance",
-        "trainingScore": 1339,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1825,
-        "skillSynergyScore": 404,
-        "strategyId": "alt_balance",
-        "trainingScore": 1383,
-        "umaId": "uma_100101",
-      },
-    },
-    "Mile": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30045",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30006",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30077",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1702,
-        "skillSynergyScore": 390,
-        "strategyId": "alt_balance",
-        "trainingScore": 1285,
-        "umaId": "uma_101201",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1878,
-        "skillSynergyScore": 533,
-        "strategyId": "meta_primary",
-        "trainingScore": 1318,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30006",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30054",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30005",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1678,
-        "skillSynergyScore": 408,
-        "strategyId": "alt_balance",
-        "trainingScore": 1253,
-        "umaId": "uma_100601",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30005",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1784,
-        "skillSynergyScore": 409,
-        "strategyId": "meta_primary",
-        "trainingScore": 1346,
-        "umaId": "uma_100501",
-      },
-    },
-    "Sprint": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1795,
-        "skillSynergyScore": 360,
-        "strategyId": "meta_primary",
-        "trainingScore": 1393,
-        "umaId": "uma_101001",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1933,
-        "skillSynergyScore": 554,
-        "strategyId": "meta_primary",
-        "trainingScore": 1354,
-        "umaId": "uma_101001",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30114",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1803,
-        "skillSynergyScore": 450,
-        "strategyId": "skill_synergy",
-        "trainingScore": 1320,
-        "umaId": "uma_101001",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1845,
-        "skillSynergyScore": 423,
-        "strategyId": "meta_primary",
-        "trainingScore": 1388,
-        "umaId": "uma_101001",
-      },
-    },
-  },
-  "scenario_mnt": {
-    "Long": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1869,
-        "skillSynergyScore": 378,
-        "strategyId": "alt_balance",
-        "trainingScore": 1447,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1977,
-        "skillSynergyScore": 482,
-        "strategyId": "skill_synergy",
-        "trainingScore": 1467,
-        "umaId": "uma_101301",
-      },
-      "LateBloomer": {
-        "cards": [
           {
             "cardId": "card_30028",
             "cardType": undefined,
@@ -1373,784 +32,26 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30069",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1860,
-        "skillSynergyScore": 326,
-        "strategyId": "alt_balance",
-        "trainingScore": 1485,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1915,
-        "skillSynergyScore": 416,
-        "strategyId": "alt_balance",
-        "trainingScore": 1465,
-        "umaId": "uma_100101",
-      },
-    },
-    "Medium": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1859,
-        "skillSynergyScore": 365,
-        "strategyId": "alt_balance",
-        "trainingScore": 1444,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1973,
-        "skillSynergyScore": 504,
-        "strategyId": "skill_synergy",
-        "trainingScore": 1437,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1866,
-        "skillSynergyScore": 351,
-        "strategyId": "alt_balance",
-        "trainingScore": 1470,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1916,
-        "skillSynergyScore": 404,
-        "strategyId": "alt_balance",
-        "trainingScore": 1474,
-        "umaId": "uma_100101",
-      },
-    },
-    "Mile": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30045",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1810,
-        "skillSynergyScore": 379,
-        "strategyId": "meta_primary",
-        "trainingScore": 1389,
-        "umaId": "uma_101201",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1951,
-        "skillSynergyScore": 501,
-        "strategyId": "meta_primary",
-        "trainingScore": 1422,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30006",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1792,
-        "skillSynergyScore": 375,
-        "strategyId": "alt_balance",
-        "trainingScore": 1432,
-        "umaId": "uma_100601",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1860,
-        "skillSynergyScore": 467,
-        "strategyId": "meta_primary",
-        "trainingScore": 1368,
-        "umaId": "uma_100501",
-      },
-    },
-    "Sprint": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30045",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30077",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1903,
-        "skillSynergyScore": 396,
-        "strategyId": "meta_primary",
-        "trainingScore": 1459,
-        "umaId": "uma_101001",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30027",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 2039,
-        "skillSynergyScore": 549,
-        "strategyId": "alt_balance",
-        "trainingScore": 1467,
-        "umaId": "uma_101001",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30006",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1911,
-        "skillSynergyScore": 384,
-        "strategyId": "alt_balance",
-        "trainingScore": 1479,
-        "umaId": "uma_101001",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30072",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1932,
-        "skillSynergyScore": 379,
-        "strategyId": "meta_primary",
-        "trainingScore": 1511,
-        "umaId": "uma_101001",
-      },
-    },
-  },
-  "scenario_unity_cup": {
-    "Long": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1786,
-        "skillSynergyScore": 378,
-        "strategyId": "alt_balance",
-        "trainingScore": 1364,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
+            "cardId": "card_30097",
             "cardType": undefined,
             "isRental": true,
           },
         ],
         "deckScore": 1880,
-        "skillSynergyScore": 482,
-        "strategyId": "alt_balance",
-        "trainingScore": 1370,
-        "umaId": "uma_101301",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1776,
-        "skillSynergyScore": 387,
-        "strategyId": "alt_balance",
-        "trainingScore": 1370,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1831,
-        "skillSynergyScore": 416,
-        "strategyId": "alt_balance",
-        "trainingScore": 1381,
-        "umaId": "uma_100101",
-      },
-    },
-    "Medium": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1769,
-        "skillSynergyScore": 365,
-        "strategyId": "alt_balance",
-        "trainingScore": 1354,
+        "skillSynergyScore": 277,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1261,
         "umaId": "uma_100701",
       },
       "FrontRunner": {
         "cards": [
           {
-            "cardId": "card_30028",
+            "cardId": "card_30052",
             "cardType": undefined,
             "isRental": false,
           },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1886,
-        "skillSynergyScore": 504,
-        "strategyId": "alt_balance",
-        "trainingScore": 1350,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
           {
             "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2160,51 +61,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30065",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1766,
-        "skillSynergyScore": 381,
-        "strategyId": "alt_balance",
-        "trainingScore": 1339,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
             "cardId": "card_30008",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
             "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2214,33 +76,31 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": true,
           },
         ],
-        "deckScore": 1826,
-        "skillSynergyScore": 404,
-        "strategyId": "alt_balance",
-        "trainingScore": 1384,
-        "umaId": "uma_100101",
+        "deckScore": 1919,
+        "skillSynergyScore": 318,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1287,
+        "umaId": "uma_101301",
       },
-    },
-    "Mile": {
-      "EndRunner": {
+      "LateBloomer": {
         "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
           {
             "cardId": "card_30028",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30045",
+            "cardId": "card_30020",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30053",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30006",
+            "cardId": "card_30016",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2250,26 +110,347 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30077",
+            "cardId": "card_30134",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1686,
-        "skillSynergyScore": 343,
-        "strategyId": "alt_balance",
-        "trainingScore": 1289,
-        "umaId": "uma_101201",
+        "deckScore": 1832,
+        "skillSynergyScore": 189,
+        "strategyId": "meta_primary",
+        "trainingScore": 1304,
+        "umaId": "uma_100101",
       },
-      "FrontRunner": {
+      "PaceChaser": {
         "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
           {
             "cardId": "card_30028",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30026",
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1888,
+        "skillSynergyScore": 225,
+        "strategyId": "meta_primary",
+        "trainingScore": 1309,
+        "umaId": "uma_100101",
+      },
+    },
+    "Medium": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1884,
+        "skillSynergyScore": 217,
+        "strategyId": "meta_primary",
+        "trainingScore": 1281,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1935,
+        "skillSynergyScore": 244,
+        "strategyId": "meta_primary",
+        "trainingScore": 1311,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1880,
+        "skillSynergyScore": 217,
+        "strategyId": "meta_primary",
+        "trainingScore": 1299,
+        "umaId": "uma_100101",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1937,
+        "skillSynergyScore": 257,
+        "strategyId": "meta_primary",
+        "trainingScore": 1302,
+        "umaId": "uma_100101",
+      },
+    },
+    "Mile": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30066",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1711,
+        "skillSynergyScore": 185,
+        "strategyId": "meta_primary",
+        "trainingScore": 1176,
+        "umaId": "uma_101201",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30006",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30011",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1856,
+        "skillSynergyScore": 315,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1238,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30054",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1785,
+        "skillSynergyScore": 245,
+        "strategyId": "meta_primary",
+        "trainingScore": 1248,
+        "umaId": "uma_100601",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2284,31 +465,38 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
+            "cardId": "card_30101",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1821,
-        "skillSynergyScore": 507,
-        "strategyId": "alt_balance",
-        "trainingScore": 1283,
-        "umaId": "uma_100201",
+        "deckScore": 1826,
+        "skillSynergyScore": 238,
+        "strategyId": "meta_primary",
+        "trainingScore": 1246,
+        "umaId": "uma_100501",
       },
-      "LateBloomer": {
+    },
+    "Sprint": {
+      "EndRunner": {
         "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
           {
             "cardId": "card_30028",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30006",
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2318,26 +506,254 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30054",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30005",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
+            "cardId": "card_30134",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1679,
-        "skillSynergyScore": 408,
-        "strategyId": "alt_balance",
-        "trainingScore": 1254,
-        "umaId": "uma_100601",
+        "deckScore": 1945,
+        "skillSynergyScore": 259,
+        "strategyId": "meta_primary",
+        "trainingScore": 1318,
+        "umaId": "uma_101001",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2001,
+        "skillSynergyScore": 308,
+        "strategyId": "meta_primary",
+        "trainingScore": 1334,
+        "umaId": "uma_101001",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1945,
+        "skillSynergyScore": 255,
+        "strategyId": "meta_primary",
+        "trainingScore": 1323,
+        "umaId": "uma_101001",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30052",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1989,
+        "skillSynergyScore": 306,
+        "strategyId": "meta_primary",
+        "trainingScore": 1324,
+        "umaId": "uma_101001",
+      },
+    },
+  },
+  "scenario_grandmasters": {
+    "Long": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1943,
+        "skillSynergyScore": 173,
+        "strategyId": "meta_primary",
+        "trainingScore": 1377,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2011,
+        "skillSynergyScore": 228,
+        "strategyId": "meta_primary",
+        "trainingScore": 1384,
+        "umaId": "uma_101301",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1927,
+        "skillSynergyScore": 173,
+        "strategyId": "meta_primary",
+        "trainingScore": 1383,
+        "umaId": "uma_100101",
       },
       "PaceChaser": {
         "cards": [
@@ -2348,6 +764,52 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           },
           {
             "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1991,
+        "skillSynergyScore": 197,
+        "strategyId": "meta_primary",
+        "trainingScore": 1392,
+        "umaId": "uma_100101",
+      },
+    },
+    "Medium": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2362,221 +824,15 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1745,
-        "skillSynergyScore": 434,
-        "strategyId": "alt_balance",
-        "trainingScore": 1280,
-        "umaId": "uma_100501",
-      },
-    },
-    "Sprint": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30045",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30114",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1791,
-        "skillSynergyScore": 414,
+        "deckScore": 1925,
+        "skillSynergyScore": 235,
         "strategyId": "meta_primary",
-        "trainingScore": 1336,
-        "umaId": "uma_101001",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_20050",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1912,
-        "skillSynergyScore": 542,
-        "strategyId": "meta_primary",
-        "trainingScore": 1346,
-        "umaId": "uma_101001",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30114",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1805,
-        "skillSynergyScore": 450,
-        "strategyId": "skill_synergy",
-        "trainingScore": 1322,
-        "umaId": "uma_101001",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30114",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1823,
-        "skillSynergyScore": 473,
-        "strategyId": "meta_primary",
-        "trainingScore": 1319,
-        "umaId": "uma_101001",
-      },
-    },
-  },
-  "scenario_ura": {
-    "Long": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1786,
-        "skillSynergyScore": 378,
-        "strategyId": "meta_primary",
-        "trainingScore": 1364,
+        "trainingScore": 1275,
         "umaId": "uma_100701",
       },
       "FrontRunner": {
@@ -2587,12 +843,7 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30002",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
+            "cardId": "card_30020",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2607,173 +858,20 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30072",
+            "cardId": "card_30055",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1887,
-        "skillSynergyScore": 458,
+        "deckScore": 1953,
+        "skillSynergyScore": 226,
         "strategyId": "meta_primary",
-        "trainingScore": 1399,
-        "umaId": "uma_101301",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1777,
-        "skillSynergyScore": 387,
-        "strategyId": "meta_primary",
-        "trainingScore": 1371,
-        "umaId": "uma_100101",
-      },
-      "PaceChaser": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30022",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1831,
-        "skillSynergyScore": 416,
-        "strategyId": "meta_primary",
-        "trainingScore": 1381,
-        "umaId": "uma_100101",
-      },
-    },
-    "Medium": {
-      "EndRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30016",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30131",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1770,
-        "skillSynergyScore": 365,
-        "strategyId": "meta_primary",
-        "trainingScore": 1355,
-        "umaId": "uma_100701",
-      },
-      "FrontRunner": {
-        "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30007",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1887,
-        "skillSynergyScore": 504,
-        "strategyId": "skill_synergy",
-        "trainingScore": 1351,
+        "trainingScore": 1328,
         "umaId": "uma_100201",
       },
       "LateBloomer": {
@@ -2784,7 +882,7 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30008",
+            "cardId": "card_30020",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2799,20 +897,20 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30007",
+            "cardId": "card_30054",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30065",
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1767,
-        "skillSynergyScore": 381,
-        "strategyId": "alt_balance",
-        "trainingScore": 1340,
+        "deckScore": 1922,
+        "skillSynergyScore": 236,
+        "strategyId": "meta_primary",
+        "trainingScore": 1278,
         "umaId": "uma_100101",
       },
       "PaceChaser": {
@@ -2823,7 +921,7 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30008",
+            "cardId": "card_30020",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2838,20 +936,20 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30007",
+            "cardId": "card_30031",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30072",
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1828,
-        "skillSynergyScore": 404,
-        "strategyId": "alt_balance",
-        "trainingScore": 1386,
+        "deckScore": 1986,
+        "skillSynergyScore": 268,
+        "strategyId": "meta_primary",
+        "trainingScore": 1295,
         "umaId": "uma_100101",
       },
     },
@@ -2864,12 +962,7 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30045",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30005",
+            "cardId": "card_20023",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2879,20 +972,25 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
+            "cardId": "card_30031",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
             "cardId": "card_30010",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30072",
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1721,
-        "skillSynergyScore": 361,
-        "strategyId": "meta_primary",
-        "trainingScore": 1320,
+        "deckScore": 1828,
+        "skillSynergyScore": 271,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1174,
         "umaId": "uma_101201",
       },
       "FrontRunner": {
@@ -2903,51 +1001,7 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30026",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30010",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30008",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30116",
-            "cardType": undefined,
-            "isRental": true,
-          },
-        ],
-        "deckScore": 1878,
-        "skillSynergyScore": 533,
-        "strategyId": "meta_primary",
-        "trainingScore": 1318,
-        "umaId": "uma_100201",
-      },
-      "LateBloomer": {
-        "cards": [
-          {
             "cardId": "card_30020",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30003",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30028",
             "cardType": undefined,
             "isRental": false,
           },
@@ -2957,20 +1011,64 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
+            "cardId": "card_30011",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
             "cardId": "card_30010",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30116",
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1699,
-        "skillSynergyScore": 375,
-        "strategyId": "alt_balance",
-        "trainingScore": 1339,
+        "deckScore": 1933,
+        "skillSynergyScore": 253,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1309,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30006",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30012",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1806,
+        "skillSynergyScore": 218,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1284,
         "umaId": "uma_100601",
       },
       "PaceChaser": {
@@ -2986,12 +1084,7 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30024",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30005",
+            "cardId": "card_30006",
             "cardType": undefined,
             "isRental": false,
           },
@@ -3001,26 +1094,26 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30072",
+            "cardId": "card_30055",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1785,
-        "skillSynergyScore": 409,
+        "deckScore": 1895,
+        "skillSynergyScore": 229,
         "strategyId": "meta_primary",
-        "trainingScore": 1347,
+        "trainingScore": 1279,
         "umaId": "uma_100501",
       },
     },
     "Sprint": {
       "EndRunner": {
         "cards": [
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
           {
             "cardId": "card_30028",
             "cardType": undefined,
@@ -3032,7 +1125,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30024",
+            "cardId": "card_30034",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30031",
             "cardType": undefined,
             "isRental": false,
           },
@@ -3042,15 +1140,15 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30072",
+            "cardId": "card_30137",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1797,
-        "skillSynergyScore": 360,
+        "deckScore": 1924,
+        "skillSynergyScore": 248,
         "strategyId": "meta_primary",
-        "trainingScore": 1395,
+        "trainingScore": 1289,
         "umaId": "uma_101001",
       },
       "FrontRunner": {
@@ -3066,12 +1164,172 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30002",
+            "cardId": "card_30034",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30027",
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30055",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1971,
+        "skillSynergyScore": 263,
+        "strategyId": "meta_primary",
+        "trainingScore": 1320,
+        "umaId": "uma_101001",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30034",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30054",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1925,
+        "skillSynergyScore": 245,
+        "strategyId": "meta_primary",
+        "trainingScore": 1276,
+        "umaId": "uma_101001",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30006",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30055",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30137",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1952,
+        "skillSynergyScore": 247,
+        "strategyId": "meta_primary",
+        "trainingScore": 1302,
+        "umaId": "uma_101001",
+      },
+    },
+  },
+  "scenario_mnt": {
+    "Long": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30038",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30097",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2206,
+        "skillSynergyScore": 205,
+        "strategyId": "meta_primary",
+        "trainingScore": 1851,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
             "cardType": undefined,
             "isRental": false,
           },
@@ -3086,10 +1344,484 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": true,
           },
         ],
-        "deckScore": 1944,
-        "skillSynergyScore": 549,
-        "strategyId": "alt_balance",
-        "trainingScore": 1372,
+        "deckScore": 2260,
+        "skillSynergyScore": 292,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1861,
+        "umaId": "uma_101301",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30038",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2211,
+        "skillSynergyScore": 172,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1908,
+        "umaId": "uma_100101",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30038",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2290,
+        "skillSynergyScore": 248,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1917,
+        "umaId": "uma_100101",
+      },
+    },
+    "Medium": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30038",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2235,
+        "skillSynergyScore": 181,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1874,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2297,
+        "skillSynergyScore": 310,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1856,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30038",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2223,
+        "skillSynergyScore": 181,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1884,
+        "umaId": "uma_100101",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30038",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2320,
+        "skillSynergyScore": 275,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1894,
+        "umaId": "uma_100101",
+      },
+    },
+    "Mile": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30032",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2132,
+        "skillSynergyScore": 215,
+        "strategyId": "meta_primary",
+        "trainingScore": 1764,
+        "umaId": "uma_101201",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30014",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_20027",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2179,
+        "skillSynergyScore": 245,
+        "strategyId": "meta_primary",
+        "trainingScore": 1800,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30014",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_20027",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2115,
+        "skillSynergyScore": 192,
+        "strategyId": "meta_primary",
+        "trainingScore": 1802,
+        "umaId": "uma_100601",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30014",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30032",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2164,
+        "skillSynergyScore": 251,
+        "strategyId": "meta_primary",
+        "trainingScore": 1772,
+        "umaId": "uma_100501",
+      },
+    },
+    "Sprint": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30032",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_20015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2208,
+        "skillSynergyScore": 242,
+        "strategyId": "meta_primary",
+        "trainingScore": 1810,
+        "umaId": "uma_101001",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_20027",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30041",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2297,
+        "skillSynergyScore": 331,
+        "strategyId": "meta_primary",
+        "trainingScore": 1831,
         "umaId": "uma_101001",
       },
       "LateBloomer": {
@@ -3100,17 +1832,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
             "cardId": "card_30028",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30003",
+            "cardId": "card_30032",
             "cardType": undefined,
             "isRental": false,
           },
@@ -3120,36 +1847,123 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": false,
           },
           {
-            "cardId": "card_30114",
+            "cardId": "card_30041",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
             "cardType": undefined,
             "isRental": true,
           },
         ],
-        "deckScore": 1806,
-        "skillSynergyScore": 450,
-        "strategyId": "skill_synergy",
-        "trainingScore": 1323,
+        "deckScore": 2247,
+        "skillSynergyScore": 285,
+        "strategyId": "meta_primary",
+        "trainingScore": 1820,
         "umaId": "uma_101001",
       },
       "PaceChaser": {
         "cards": [
-          {
-            "cardId": "card_30028",
-            "cardType": undefined,
-            "isRental": false,
-          },
-          {
-            "cardId": "card_30015",
-            "cardType": undefined,
-            "isRental": false,
-          },
           {
             "cardId": "card_30020",
             "cardType": undefined,
             "isRental": false,
           },
           {
-            "cardId": "card_30024",
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_20027",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_20015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 2239,
+        "skillSynergyScore": 268,
+        "strategyId": "meta_primary",
+        "trainingScore": 1816,
+        "umaId": "uma_101001",
+      },
+    },
+  },
+  "scenario_unity_cup": {
+    "Long": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30097",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1855,
+        "skillSynergyScore": 277,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1266,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
             "cardType": undefined,
             "isRental": false,
           },
@@ -3164,10 +1978,1196 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
             "isRental": true,
           },
         ],
-        "deckScore": 1848,
-        "skillSynergyScore": 423,
+        "deckScore": 1893,
+        "skillSynergyScore": 318,
+        "strategyId": "skill_synergy",
+        "trainingScore": 1293,
+        "umaId": "uma_101301",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1804,
+        "skillSynergyScore": 189,
         "strategyId": "meta_primary",
-        "trainingScore": 1391,
+        "trainingScore": 1308,
+        "umaId": "uma_100101",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1860,
+        "skillSynergyScore": 225,
+        "strategyId": "meta_primary",
+        "trainingScore": 1313,
+        "umaId": "uma_100101",
+      },
+    },
+    "Medium": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1858,
+        "skillSynergyScore": 217,
+        "strategyId": "meta_primary",
+        "trainingScore": 1287,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1907,
+        "skillSynergyScore": 244,
+        "strategyId": "meta_primary",
+        "trainingScore": 1315,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1853,
+        "skillSynergyScore": 217,
+        "strategyId": "meta_primary",
+        "trainingScore": 1304,
+        "umaId": "uma_100101",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1911,
+        "skillSynergyScore": 257,
+        "strategyId": "meta_primary",
+        "trainingScore": 1308,
+        "umaId": "uma_100101",
+      },
+    },
+    "Mile": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1819,
+        "skillSynergyScore": 228,
+        "strategyId": "meta_primary",
+        "trainingScore": 1264,
+        "umaId": "uma_101201",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30026",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1887,
+        "skillSynergyScore": 268,
+        "strategyId": "meta_primary",
+        "trainingScore": 1312,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30053",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1785,
+        "skillSynergyScore": 215,
+        "strategyId": "meta_primary",
+        "trainingScore": 1329,
+        "umaId": "uma_100601",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30053",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1875,
+        "skillSynergyScore": 261,
+        "strategyId": "meta_primary",
+        "trainingScore": 1302,
+        "umaId": "uma_100501",
+      },
+    },
+    "Sprint": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1914,
+        "skillSynergyScore": 255,
+        "strategyId": "meta_primary",
+        "trainingScore": 1324,
+        "umaId": "uma_101001",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1971,
+        "skillSynergyScore": 308,
+        "strategyId": "meta_primary",
+        "trainingScore": 1336,
+        "umaId": "uma_101001",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1917,
+        "skillSynergyScore": 255,
+        "strategyId": "meta_primary",
+        "trainingScore": 1327,
+        "umaId": "uma_101001",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30036",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30134",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1962,
+        "skillSynergyScore": 306,
+        "strategyId": "meta_primary",
+        "trainingScore": 1329,
+        "umaId": "uma_101001",
+      },
+    },
+  },
+  "scenario_ura": {
+    "Long": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30097",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1763,
+        "skillSynergyScore": 245,
+        "strategyId": "meta_primary",
+        "trainingScore": 1380,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1806,
+        "skillSynergyScore": 261,
+        "strategyId": "meta_primary",
+        "trainingScore": 1407,
+        "umaId": "uma_101301",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1724,
+        "skillSynergyScore": 192,
+        "strategyId": "meta_primary",
+        "trainingScore": 1407,
+        "umaId": "uma_100101",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1778,
+        "skillSynergyScore": 224,
+        "strategyId": "meta_primary",
+        "trainingScore": 1414,
+        "umaId": "uma_100101",
+      },
+    },
+    "Medium": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1750,
+        "skillSynergyScore": 193,
+        "strategyId": "meta_primary",
+        "trainingScore": 1382,
+        "umaId": "uma_100701",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1852,
+        "skillSynergyScore": 310,
+        "strategyId": "meta_primary",
+        "trainingScore": 1411,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30086",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1736,
+        "skillSynergyScore": 193,
+        "strategyId": "meta_primary",
+        "trainingScore": 1390,
+        "umaId": "uma_100101",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30016",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30008",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30101",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1804,
+        "skillSynergyScore": 239,
+        "strategyId": "meta_primary",
+        "trainingScore": 1393,
+        "umaId": "uma_100101",
+      },
+    },
+    "Mile": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30034",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30114",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1757,
+        "skillSynergyScore": 221,
+        "strategyId": "meta_primary",
+        "trainingScore": 1356,
+        "umaId": "uma_101201",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30026",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30034",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30114",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1794,
+        "skillSynergyScore": 271,
+        "strategyId": "meta_primary",
+        "trainingScore": 1352,
+        "umaId": "uma_100201",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30053",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30034",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30114",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1714,
+        "skillSynergyScore": 215,
+        "strategyId": "meta_primary",
+        "trainingScore": 1402,
+        "umaId": "uma_100601",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30034",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30024",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30101",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1823,
+        "skillSynergyScore": 301,
+        "strategyId": "meta_primary",
+        "trainingScore": 1344,
+        "umaId": "uma_100501",
+      },
+    },
+    "Sprint": {
+      "EndRunner": {
+        "cards": [
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30045",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30024",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30114",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1853,
+        "skillSynergyScore": 311,
+        "strategyId": "meta_primary",
+        "trainingScore": 1351,
+        "umaId": "uma_101001",
+      },
+      "FrontRunner": {
+        "cards": [
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30024",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30034",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30116",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1896,
+        "skillSynergyScore": 353,
+        "strategyId": "meta_primary",
+        "trainingScore": 1368,
+        "umaId": "uma_101001",
+      },
+      "LateBloomer": {
+        "cards": [
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30024",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30114",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1853,
+        "skillSynergyScore": 312,
+        "strategyId": "meta_primary",
+        "trainingScore": 1354,
+        "umaId": "uma_101001",
+      },
+      "PaceChaser": {
+        "cards": [
+          {
+            "cardId": "card_30020",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30028",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30015",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30024",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30010",
+            "cardType": undefined,
+            "isRental": false,
+          },
+          {
+            "cardId": "card_30114",
+            "cardType": undefined,
+            "isRental": true,
+          },
+        ],
+        "deckScore": 1883,
+        "skillSynergyScore": 353,
+        "strategyId": "meta_primary",
+        "trainingScore": 1349,
         "umaId": "uma_101001",
       },
     },
@@ -3183,28 +3183,28 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
         {
           "assignedStyle": "PaceChaser",
           "cards": [
-            "card_30024",
-            "card_30003",
             "card_30028",
-            "card_30034",
+            "card_30053",
+            "card_30006",
             "card_30010",
-            "card_30069",
+            "card_30031",
+            "card_30137",
           ],
-          "deckScore": 1746,
+          "deckScore": 1891,
           "suitabilityScore": 99,
           "umaId": "uma_101901",
         },
         {
           "assignedStyle": "LateBloomer",
           "cards": [
-            "card_30003",
             "card_30028",
-            "card_30024",
-            "card_30054",
+            "card_30003",
+            "card_30006",
             "card_30010",
-            "card_30072",
+            "card_30054",
+            "card_30137",
           ],
-          "deckScore": 1713,
+          "deckScore": 1882,
           "suitabilityScore": 96,
           "umaId": "uma_101401",
         },
@@ -3212,13 +3212,13 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "PaceChaser",
           "cards": [
             "card_30028",
-            "card_30003",
             "card_30053",
             "card_30006",
             "card_30010",
-            "card_30071",
+            "card_30031",
+            "card_30137",
           ],
-          "deckScore": 1754,
+          "deckScore": 1923,
           "suitabilityScore": 90,
           "umaId": "uma_100601",
         },
@@ -3229,12 +3229,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "cards": [
             "card_30028",
             "card_30045",
-            "card_30008",
             "card_30016",
+            "card_30055",
             "card_30010",
-            "card_30077",
+            "card_30137",
           ],
-          "deckScore": 1709,
+          "deckScore": 1923,
           "suitabilityScore": 100,
           "umaId": "uma_100701",
         },
@@ -3242,27 +3242,27 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "PaceChaser",
           "cards": [
             "card_30028",
+            "card_30003",
             "card_30016",
             "card_30008",
             "card_30010",
-            "card_30031",
-            "card_30131",
+            "card_30137",
           ],
-          "deckScore": 1731,
+          "deckScore": 1976,
           "suitabilityScore": 100,
           "umaId": "uma_101601",
         },
         {
           "assignedStyle": "LateBloomer",
           "cards": [
-            "card_30016",
             "card_30028",
             "card_30003",
-            "card_30055",
-            "card_30010",
-            "card_30069",
+            "card_30016",
+            "card_30008",
+            "card_30031",
+            "card_30137",
           ],
-          "deckScore": 1695,
+          "deckScore": 1896,
           "suitabilityScore": 100,
           "umaId": "uma_101102",
         },
@@ -3271,14 +3271,14 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
         {
           "assignedStyle": "PaceChaser",
           "cards": [
-            "card_30007",
             "card_30028",
-            "card_30008",
+            "card_30044",
+            "card_30016",
             "card_30010",
             "card_30031",
-            "card_30131",
+            "card_30137",
           ],
-          "deckScore": 1754,
+          "deckScore": 1965,
           "suitabilityScore": 100,
           "umaId": "uma_100301",
         },
@@ -3287,12 +3287,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "cards": [
             "card_30028",
             "card_30003",
-            "card_30008",
             "card_30016",
             "card_30010",
-            "card_30064",
+            "card_30031",
+            "card_30137",
           ],
-          "deckScore": 1707,
+          "deckScore": 1916,
           "suitabilityScore": 100,
           "umaId": "uma_101801",
         },
@@ -3301,12 +3301,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "cards": [
             "card_30028",
             "card_30003",
-            "card_30008",
             "card_30016",
             "card_30010",
-            "card_30064",
+            "card_30031",
+            "card_30137",
           ],
-          "deckScore": 1736,
+          "deckScore": 1961,
           "suitabilityScore": 100,
           "umaId": "uma_101701",
         },
@@ -3316,13 +3316,13 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "FrontRunner",
           "cards": [
             "card_30028",
-            "card_30026",
-            "card_30024",
-            "card_20050",
+            "card_30020",
+            "card_30006",
+            "card_30027",
             "card_30010",
-            "card_30116",
+            "card_30137",
           ],
-          "deckScore": 1820,
+          "deckScore": 1937,
           "suitabilityScore": 100,
           "umaId": "uma_100201",
         },
@@ -3330,13 +3330,13 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "LateBloomer",
           "cards": [
             "card_30028",
-            "card_30053",
             "card_30003",
             "card_30006",
             "card_30010",
-            "card_30114",
+            "card_30054",
+            "card_30137",
           ],
-          "deckScore": 1689,
+          "deckScore": 1848,
           "suitabilityScore": 100,
           "umaId": "uma_100801",
         },
@@ -3345,12 +3345,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "cards": [
             "card_30028",
             "card_30003",
-            "card_30053",
             "card_30006",
+            "card_30011",
             "card_30010",
-            "card_30071",
+            "card_30137",
           ],
-          "deckScore": 1736,
+          "deckScore": 1925,
           "suitabilityScore": 100,
           "umaId": "uma_100901",
         },
@@ -3360,27 +3360,27 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "PaceChaser",
           "cards": [
             "card_30020",
-            "card_30015",
             "card_30028",
-            "card_30024",
+            "card_30011",
             "card_30010",
-            "card_30069",
+            "card_30031",
+            "card_30137",
           ],
-          "deckScore": 1813,
+          "deckScore": 2006,
           "suitabilityScore": 99,
           "umaId": "uma_101001",
         },
         {
           "assignedStyle": "FrontRunner",
           "cards": [
-            "card_30028",
-            "card_30002",
             "card_30020",
+            "card_30028",
             "card_30027",
             "card_30010",
-            "card_30114",
+            "card_20050",
+            "card_30137",
           ],
-          "deckScore": 1849,
+          "deckScore": 1996,
           "suitabilityScore": 94,
           "umaId": "uma_100402",
         },
@@ -3388,19 +3388,19 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "PaceChaser",
           "cards": [
             "card_30020",
-            "card_30015",
             "card_30028",
-            "card_30024",
+            "card_30011",
             "card_30010",
-            "card_30069",
+            "card_30031",
+            "card_30137",
           ],
-          "deckScore": 1786,
+          "deckScore": 1978,
           "suitabilityScore": 93,
           "umaId": "uma_100501",
         },
       ],
     },
-    "totalTeamScore": 238098,
+    "totalTeamScore": 245494,
   },
   "scenario_ura": {
     "divisions": {
@@ -3408,42 +3408,42 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
         {
           "assignedStyle": "PaceChaser",
           "cards": [
-            "card_30003",
             "card_30028",
+            "card_30053",
+            "card_30020",
             "card_30024",
-            "card_30034",
             "card_30010",
-            "card_30072",
+            "card_30130",
           ],
-          "deckScore": 1780,
+          "deckScore": 1752,
           "suitabilityScore": 99,
           "umaId": "uma_101901",
         },
         {
           "assignedStyle": "LateBloomer",
           "cards": [
-            "card_30003",
             "card_30028",
+            "card_30003",
+            "card_30020",
             "card_30024",
-            "card_30005",
-            "card_30054",
-            "card_30072",
+            "card_30010",
+            "card_30114",
           ],
-          "deckScore": 1719,
+          "deckScore": 1690,
           "suitabilityScore": 96,
           "umaId": "uma_101401",
         },
         {
           "assignedStyle": "PaceChaser",
           "cards": [
-            "card_30003",
             "card_30028",
-            "card_30005",
+            "card_30020",
+            "card_30053",
             "card_30034",
             "card_30010",
-            "card_30072",
+            "card_30130",
           ],
-          "deckScore": 1766,
+          "deckScore": 1755,
           "suitabilityScore": 90,
           "umaId": "uma_100601",
         },
@@ -3453,13 +3453,13 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "EndRunner",
           "cards": [
             "card_30028",
+            "card_30020",
             "card_30045",
-            "card_30008",
             "card_30016",
             "card_30010",
-            "card_30131",
+            "card_30069",
           ],
-          "deckScore": 1732,
+          "deckScore": 1674,
           "suitabilityScore": 100,
           "umaId": "uma_100701",
         },
@@ -3467,13 +3467,13 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "PaceChaser",
           "cards": [
             "card_30028",
-            "card_30003",
-            "card_30008",
+            "card_30020",
             "card_30016",
+            "card_30008",
             "card_30010",
             "card_30131",
           ],
-          "deckScore": 1778,
+          "deckScore": 1712,
           "suitabilityScore": 100,
           "umaId": "uma_101601",
         },
@@ -3481,13 +3481,13 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "LateBloomer",
           "cards": [
             "card_30028",
+            "card_30020",
             "card_30003",
             "card_30016",
-            "card_30008",
-            "card_30010",
-            "card_30131",
+            "card_30055",
+            "card_30069",
           ],
-          "deckScore": 1722,
+          "deckScore": 1674,
           "suitabilityScore": 100,
           "umaId": "uma_101102",
         },
@@ -3498,12 +3498,12 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "cards": [
             "card_30028",
             "card_30045",
+            "card_30038",
             "card_30016",
-            "card_30008",
             "card_30010",
-            "card_30131",
+            "card_30116",
           ],
-          "deckScore": 1767,
+          "deckScore": 1713,
           "suitabilityScore": 100,
           "umaId": "uma_100301",
         },
@@ -3512,26 +3512,26 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "cards": [
             "card_30003",
             "card_30028",
-            "card_30008",
+            "card_30020",
             "card_30016",
             "card_30010",
-            "card_30131",
+            "card_30069",
           ],
-          "deckScore": 1719,
+          "deckScore": 1655,
           "suitabilityScore": 100,
           "umaId": "uma_101801",
         },
         {
           "assignedStyle": "PaceChaser",
           "cards": [
-            "card_30003",
             "card_30028",
+            "card_30003",
+            "card_30038",
             "card_30016",
-            "card_30008",
             "card_30010",
-            "card_30131",
+            "card_30116",
           ],
-          "deckScore": 1776,
+          "deckScore": 1701,
           "suitabilityScore": 100,
           "umaId": "uma_101701",
         },
@@ -3541,41 +3541,41 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "FrontRunner",
           "cards": [
             "card_30028",
-            "card_30026",
+            "card_30020",
             "card_30024",
-            "card_30005",
-            "card_20050",
+            "card_30034",
+            "card_30010",
             "card_30116",
           ],
-          "deckScore": 1830,
+          "deckScore": 1741,
           "suitabilityScore": 100,
           "umaId": "uma_100201",
         },
         {
           "assignedStyle": "LateBloomer",
           "cards": [
-            "card_30003",
             "card_30028",
-            "card_30053",
+            "card_30003",
+            "card_30020",
             "card_30024",
             "card_30010",
-            "card_30132",
+            "card_30114",
           ],
-          "deckScore": 1703,
+          "deckScore": 1685,
           "suitabilityScore": 100,
           "umaId": "uma_100801",
         },
         {
           "assignedStyle": "PaceChaser",
           "cards": [
-            "card_30003",
             "card_30028",
+            "card_30020",
+            "card_30053",
             "card_30024",
-            "card_30034",
             "card_30010",
-            "card_30072",
+            "card_30130",
           ],
-          "deckScore": 1768,
+          "deckScore": 1760,
           "suitabilityScore": 100,
           "umaId": "uma_100901",
         },
@@ -3585,27 +3585,27 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "PaceChaser",
           "cards": [
             "card_30020",
-            "card_30015",
             "card_30028",
-            "card_30024",
+            "card_30015",
+            "card_30034",
             "card_30010",
-            "card_30114",
+            "card_30130",
           ],
-          "deckScore": 1824,
+          "deckScore": 1802,
           "suitabilityScore": 99,
           "umaId": "uma_101001",
         },
         {
           "assignedStyle": "FrontRunner",
           "cards": [
-            "card_30028",
-            "card_30002",
             "card_30020",
-            "card_30027",
+            "card_30028",
+            "card_30024",
+            "card_30034",
             "card_30010",
-            "card_30114",
+            "card_30116",
           ],
-          "deckScore": 1851,
+          "deckScore": 1779,
           "suitabilityScore": 94,
           "umaId": "uma_100402",
         },
@@ -3613,19 +3613,19 @@ exports[`Fase 0 — Rede de segurança: caracterização do motor v1 (26 Umas, 1
           "assignedStyle": "PaceChaser",
           "cards": [
             "card_30020",
-            "card_30015",
             "card_30028",
-            "card_30024",
+            "card_30015",
+            "card_30034",
             "card_30010",
-            "card_30114",
+            "card_30130",
           ],
-          "deckScore": 1811,
+          "deckScore": 1776,
           "suitabilityScore": 93,
           "umaId": "uma_100501",
         },
       ],
     },
-    "totalTeamScore": 236779,
+    "totalTeamScore": 236882,
   },
 }
 `;

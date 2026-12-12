@@ -293,5 +293,46 @@ describe('Fase 7 — Hooks e módulos de inventário', () => {
       expect(derived.editingCardMaster?.id).toBe(cardA.id);
       expect(derived.editingCardLevelInfo.level).toBe(35);
     });
+
+    it('preserva cartas SSR MLB Lv50 e parentes salvos mesmo antes de repo.init() concluir', () => {
+      const uninitializedRepo = {
+        umas: new Map(),
+        supportCards: new Map(),
+        getUma: () => undefined,
+        getSupportCard: () => undefined,
+      };
+
+      localStorage.setItem(
+        'umaoptima_owned_cards',
+        JSON.stringify([
+          { cardId: 'card_30028', uncapLevel: 4, cardLevel: 50 },
+          { cardId: 'card_20013', uncapLevel: 4, cardLevel: 45 },
+          { cardId: 'card_10001', uncapLevel: 4, cardLevel: 40 },
+        ])
+      );
+      localStorage.setItem(
+        'umaoptima_owned_parents',
+        JSON.stringify([
+          {
+            id: 'par_cold_boot',
+            umaId: 'uma_100201',
+            source: 'owned',
+            blueStat: 'Power',
+            blueStars: 9,
+            pinkAptitude: 'Mile',
+            pinkStars: 3,
+          },
+        ])
+      );
+
+      const loadedCards = loadSavedCards(uninitializedRepo);
+      expect(loadedCards.find((c) => c.cardId === 'card_30028')?.cardLevel).toBe(50);
+      expect(loadedCards.find((c) => c.cardId === 'card_20013')?.cardLevel).toBe(45);
+      expect(loadedCards.find((c) => c.cardId === 'card_10001')?.cardLevel).toBe(40);
+
+      const loadedParents = loadSavedParents(uninitializedRepo);
+      expect(loadedParents).toHaveLength(1);
+      expect(loadedParents[0].umaId).toBe('uma_100201');
+    });
   });
 });

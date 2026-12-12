@@ -163,6 +163,11 @@ export function scoreCardSkillSynergy(
     return Math.max(skCount, grpCount);
   };
 
+  const whiteHintDecay = Array.isArray(synCfg.whiteHintDecay)
+    ? synCfg.whiteHintDecay
+    : [1.0, 0.76, 0.54, 0.36, 0.22, 0.12];
+  const whiteContributions = [];
+
   hints.forEach((hintName) => {
     const evaluated = evaluateSkillFit(hintName, {
       distance,
@@ -181,16 +186,16 @@ export function scoreCardSkillSynergy(
     if (evaluated.role === 'Tática / Debuff') {
       contribution =
         evaluated.fitScore >= 65
-          ? synCfg.debuffTier65 ?? 9
-          : synCfg.debuffBase ?? 5;
+          ? synCfg.debuffTier65 ?? 8
+          : synCfg.debuffBase ?? 4;
     } else if (evaluated.fitScore >= 92) {
-      contribution = synCfg.tier92 ?? 22;
+      contribution = synCfg.tier92 ?? 20;
     } else if (evaluated.fitScore >= 82) {
-      contribution = synCfg.tier82 ?? 15;
+      contribution = synCfg.tier82 ?? 14;
     } else if (evaluated.fitScore >= 72) {
-      contribution = synCfg.tier72 ?? 9;
+      contribution = synCfg.tier72 ?? 8;
     } else {
-      contribution = synCfg.tier58 ?? 4;
+      contribution = synCfg.tier58 ?? 3;
     }
 
     if (evaluated.isPartialDistance) {
@@ -198,7 +203,7 @@ export function scoreCardSkillSynergy(
     }
     contribution *= dupDecay;
 
-    synergy += contribution;
+    whiteContributions.push(contribution);
     const hintEntry = {
       ...evaluated,
       isDebuff: evaluated.role === 'Tática / Debuff',
@@ -208,6 +213,13 @@ export function scoreCardSkillSynergy(
     if (hintEntry.isDebuff) {
       debuffHints.push(hintEntry);
     }
+  });
+
+  // Retorno decrescente em hints brancas: evita que cartas fracas de treino com 8-12 hints genéricas
+  // superem cartas meta de alto rendimento + Gold Skill garantida
+  whiteContributions.sort((a, b) => b - a);
+  whiteContributions.slice(0, whiteHintDecay.length).forEach((val, idx) => {
+    synergy += val * whiteHintDecay[idx];
   });
 
   const goldEval = evaluateCardGoldSkillsForBuild(card, {

@@ -360,6 +360,22 @@ export function validateMetaDecks(metaDecks) {
     if (!Array.isArray(entry.keyCardIds)) {
       pushError(errors, 'metaDeckEntry', id, 'keyCardIds', 'keyCardIds deve ser array de strings.');
     }
+    if (
+      entry.alternativeCardIds !== undefined &&
+      (!Array.isArray(entry.alternativeCardIds) ||
+        entry.alternativeCardIds.some((cid) => typeof cid !== 'string' || !cid.trim()))
+    ) {
+      pushError(
+        errors,
+        'metaDeckEntry',
+        id,
+        'alternativeCardIds',
+        'alternativeCardIds deve ser array de strings.'
+      );
+    }
+    if (entry.umaId !== undefined && (typeof entry.umaId !== 'string' || !entry.umaId.trim())) {
+      pushError(errors, 'metaDeckEntry', id, 'umaId', 'umaId deve ser string não vazia.');
+    }
     if (!Array.isArray(entry.keySkills)) {
       pushError(errors, 'metaDeckEntry', id, 'keySkills', 'keySkills deve ser array de strings.');
     }

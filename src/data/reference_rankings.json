@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "source": "Curadoria Global CarotLabs (consenso GameTora / Game8 / Comunidade Global — era Grandmasters)",
+  "updatedAt": "2026-12-09",
+  "cards": [
+    {
+      "label": "GM Speed (Medium / PaceChaser)",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "cardType": "Speed",
+      "ranking": [
+        "card_30028",
+        "card_30101",
+        "card_30107",
+        "card_30086",
+        "card_30135",
+        "card_30116",
+        "card_30078",
+        "card_30020",
+        "card_30121",
+        "card_30122"
+      ]
+    },
+    {
+      "label": "GM Wisdom / Wit (Medium / PaceChaser)",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "cardType": "Wisdom",
+      "ranking": [
+        "card_30134",
+        "card_30010",
+        "card_30097",
+        "card_30054",
+        "card_30066",
+        "card_30031",
+        "card_30082",
+        "card_30068",
+        "card_30041"
+      ]
+    },
+    {
+      "label": "GM Stamina (Long / PaceChaser)",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "cardType": "Stamina",
+      "ranking": [
+        "card_30016",
+        "card_30118",
+        "card_30125",
+        "card_30079",
+        "card_30075",
+        "card_30087",
+        "card_30029",
+        "card_30022"
+      ]
+    },
+    {
+      "label": "GM Power (Mile / LateBloomer)",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "LateBloomer",
+      "surface": "Turf",
+      "cardType": "Power",
+      "ranking": [
+        "card_30114",
+        "card_30034",
+        "card_30024",
+        "card_30032",
+        "card_30017",
+        "card_30005",
+        "card_30064",
+        "card_30071"
+      ]
+    },
+    {
+      "label": "GM Guts (Mile / PaceChaser)",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "cardType": "Guts",
+      "ranking": [
+        "card_30130",
+        "card_30136",
+        "card_30126",
+        "card_30094",
+        "card_30019",
+        "card_30011",
+        "card_30083",
+        "card_30070"
+      ]
+    },
+    {
+      "label": "Grand Live Speed (Mile / PaceChaser)",
+      "scenarioId": "scenario_grand_live",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "cardType": "Speed",
+      "ranking": [
+        "card_30028",
+        "card_30101",
+        "card_30086",
+        "card_30107",
+        "card_30116",
+        "card_30020",
+        "card_30078"
+      ]
+    },
+    {
+      "label": "MNT Speed Race Bonus (Medium / PaceChaser)",
+      "scenarioId": "scenario_mnt",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "cardType": "Speed",
+      "ranking": [
+        "card_30086",
+        "card_30028",
+        "card_30078",
+        "card_30101",
+        "card_30107",
+        "card_30020"
+      ]
+    }
+  ],
+  "decks": [
+    {
+      "label": "GM Sprint Front (2 Spd · 2 Wit · 1 Pwr · 1 Grp)",
+      "umaId": "uma_104101",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Sprint",
+      "style": "FrontRunner",
+      "surface": "Turf",
+      "goalMode": "career",
+      "cardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30134",
+        "card_30066",
+        "card_30114",
+        "card_30137"
+      ]
+    },
+    {
+      "label": "GM Mile Pace (2 Spd · 2 Wit · 1 Guts · 1 Grp)",
+      "umaId": "uma_100601",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "goalMode": "career",
+      "cardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30010",
+        "card_30130",
+        "card_30137"
+      ]
+    },
+    {
+      "label": "GM Mile End Guts (2 Spd · 2 Guts · 1 Wit · 1 Grp)",
+      "umaId": "uma_100701",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "EndRunner",
+      "surface": "Turf",
+      "goalMode": "career",
+      "cardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30094",
+        "card_30136",
+        "card_30097",
+        "card_30137"
+      ]
+    },
+    {
+      "label": "GM Medium Pace (2 Spd · 1 Sta · 2 Wit · 1 Grp)",
+      "umaId": "uma_100301",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "goalMode": "career",
+      "cardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30010",
+        "card_30137"
+      ]
+    },
+    {
+      "label": "GM Long End (2 Spd · 2 Sta · 1 Wit · 1 Grp)",
+      "umaId": "uma_100701",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "EndRunner",
+      "surface": "Turf",
+      "goalMode": "career",
+      "cardIds": [
+        "card_30028",
+        "card_30086",
+        "card_30016",
+        "card_30118",
+        "card_30097",
+        "card_30137"
+      ]
+    },
+    {
+      "label": "Grand Live Medium Pace (2 Spd · 1 Sta · 2 Wit · 1 Frd)",
+      "umaId": "uma_100601",
+      "scenarioId": "scenario_grand_live",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "surface": "Turf",
+      "goalMode": "career",
+      "cardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30010",
+        "card_30052"
+      ]
+    }
+  ]
+}

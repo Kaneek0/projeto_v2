@@ -1,7 +1,1840 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
-  "source": "",
-  "description": "Schema explícito para decks de referência do meta externo por cenário/distância/estilo/goalMode. Quando entries estiver vazio, o motor usa fallback honesto rotulado como 'Referência ideal do app'.",
-  "entries": []
+  "updatedAt": "2026-12-09",
+  "source": "Curadoria Global CarotLabs (referências GameTora, Game8 e comunidade Global — era Grandmasters)",
+  "description": "Decks de referência do meta Global (Game8 / GameTora / comunidade Global) cobrindo todos os 5 cenários, arquétipos populares de proporção, cartas alternativas (SSR/SR) e curadoria específica por Uma para guiar a montagem adaptada ao inventário do usuário.",
+  "entries": [
+    {
+      "id": "gm_sprint_front_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Sprint",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "GM Sprint Front (2 Speed · 2 Wit · 1 Power · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Power (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Power": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30134",
+        "card_30066",
+        "card_30114",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Top Runner",
+        "Superb Gait",
+        "Taking the Lead",
+        "Lightning Surge"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30020",
+        "card_30135",
+        "card_30010",
+        "card_30017",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20016"
+      ]
+    },
+    {
+      "id": "gm_sprint_pace_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Sprint",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "GM Sprint Pace (2 Speed · 2 Wit · 1 Guts · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Guts (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30010",
+        "card_30130",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Superb Gait",
+        "Speed Star",
+        "Neck and Neck"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30020",
+        "card_30116",
+        "card_30114",
+        "card_30126",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "gm_sprint_late_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Sprint",
+      "style": "LateBloomer",
+      "goalMode": "career",
+      "title": "GM Sprint Late (2 Speed · 2 Wit · 1 Power · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Power (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Power": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30116",
+        "card_30134",
+        "card_30054",
+        "card_30114",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Perfect Spot!",
+        "Superb Gait",
+        "On Your Left!",
+        "Lightning Surge"
+      ],
+      "alternativeCardIds": [
+        "card_30101",
+        "card_30086",
+        "card_30010",
+        "card_30031",
+        "card_30024",
+        "card_20023",
+        "card_20013",
+        "card_20015",
+        "card_20024"
+      ]
+    },
+    {
+      "id": "gm_mile_front_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "GM Mile Front (2 Speed · 2 Wit · 1 Guts · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Guts (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30134",
+        "card_30066",
+        "card_30126",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Top Runner",
+        "Superb Gait",
+        "Taking the Lead",
+        "Ambitious Breeze"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30101",
+        "card_30010",
+        "card_30130",
+        "card_30017",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "gm_mile_pace_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "GM Mile Pace (2 Speed · 2 Wit · 1 Guts · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Guts (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30010",
+        "card_30130",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Superb Gait",
+        "Speed Star",
+        "Neck and Neck"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30116",
+        "card_30114",
+        "card_30024",
+        "card_30126",
+        "card_20023",
+        "card_20013",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "gm_mile_late_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "LateBloomer",
+      "goalMode": "career",
+      "title": "GM Mile Late (2 Speed · 2 Wit · 1 Power · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Power (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Power": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30114",
+        "card_30134",
+        "card_30054",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Lightning Surge",
+        "Superb Gait",
+        "On Your Left!"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30116",
+        "card_30010",
+        "card_30031",
+        "card_30024",
+        "card_20023",
+        "card_20013",
+        "card_20018",
+        "card_20024"
+      ]
+    },
+    {
+      "id": "gm_mile_end_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "GM Mile End Guts (2 Speed · 2 Guts · 1 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Guts + 1 Wit + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30094",
+        "card_30136",
+        "card_30097",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Full of Vigor",
+        "Burning Soul",
+        "Daring Strike"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30134",
+        "card_30130",
+        "card_30019",
+        "card_30031",
+        "card_20023",
+        "card_20014",
+        "card_20041",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gm_medium_front_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "GM Medium Front (2 Speed · 1 Stamina · 2 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30016",
+        "card_30134",
+        "card_30066",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Top Runner",
+        "Swinging Maestro",
+        "Superb Gait",
+        "Taking the Lead"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30101",
+        "card_30010",
+        "card_30079",
+        "card_30034",
+        "card_20023",
+        "card_20008",
+        "card_20007",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gm_medium_pace_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "GM Medium Pace (2 Speed · 1 Stamina · 2 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30010",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Swinging Maestro",
+        "Superb Gait",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30034",
+        "card_30031",
+        "card_30097",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gm_medium_late_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "LateBloomer",
+      "goalMode": "career",
+      "title": "GM Medium Late (2 Speed · 1 Stamina · 2 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30054",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Swinging Maestro",
+        "Superb Gait",
+        "On Your Left!"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30010",
+        "card_30031",
+        "card_30032",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20018"
+      ]
+    },
+    {
+      "id": "gm_medium_end_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "GM Medium End (2 Speed · 1 Stamina · 2 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30097",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Superb Gait",
+        "Daring Strike"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30010",
+        "card_30031",
+        "card_30075",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gm_long_pace_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "GM Long Pace (2 Speed · 2 Stamina · 1 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Stamina + 1 Wit + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30118",
+        "card_30134",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Superb Gait"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30125",
+        "card_30010",
+        "card_30079",
+        "card_30075",
+        "card_20023",
+        "card_20008",
+        "card_20007",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gm_long_late_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "LateBloomer",
+      "goalMode": "career",
+      "title": "GM Long Late (2 Speed · 2 Stamina · 1 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Stamina + 1 Wit + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30125",
+        "card_30134",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Dauntless",
+        "Superb Gait"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30054",
+        "card_30075",
+        "card_30031",
+        "card_20023",
+        "card_20008",
+        "card_20007",
+        "card_20018"
+      ]
+    },
+    {
+      "id": "gm_long_end_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "GM Long End (2 Speed · 2 Stamina · 1 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Stamina + 1 Wit + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30086",
+        "card_30016",
+        "card_30118",
+        "card_30097",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Daring Strike"
+      ],
+      "alternativeCardIds": [
+        "card_30101",
+        "card_30134",
+        "card_30125",
+        "card_30075",
+        "card_30087",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20007"
+      ]
+    },
+    {
+      "id": "gm_sprint_pace_tt",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Sprint",
+      "style": "PaceChaser",
+      "goalMode": "team_trials",
+      "title": "GM Team Trials Sprint (2 Speed · 2 Wit · 1 Guts · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Guts (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30010",
+        "card_30130",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Superb Gait",
+        "Speed Star",
+        "Neck and Neck"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30020",
+        "card_30116",
+        "card_30114",
+        "card_30126",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "gm_mile_pace_tt",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "goalMode": "team_trials",
+      "title": "GM Team Trials Mile (2 Speed · 2 Wit · 1 Guts · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Guts (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30010",
+        "card_30130",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Superb Gait",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30116",
+        "card_30114",
+        "card_30024",
+        "card_30126",
+        "card_20023",
+        "card_20013",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "gm_medium_pace_tt",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "goalMode": "team_trials",
+      "title": "GM Team Trials Medium (2 Speed · 1 Stamina · 2 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30010",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Superb Gait",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30034",
+        "card_30031",
+        "card_30097",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gm_long_end_tt",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "EndRunner",
+      "goalMode": "team_trials",
+      "title": "GM Team Trials Long (2 Speed · 2 Stamina · 1 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Stamina + 1 Wit + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30086",
+        "card_30016",
+        "card_30118",
+        "card_30097",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Daring Strike"
+      ],
+      "alternativeCardIds": [
+        "card_30101",
+        "card_30134",
+        "card_30125",
+        "card_30075",
+        "card_30087",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20007"
+      ]
+    },
+    {
+      "id": "gl_sprint_pace_career",
+      "scenarioId": "scenario_grand_live",
+      "distance": "Sprint",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Grand Live Sprint (3 Speed · 2 Wit · 1 Friend)",
+      "archetype": "3 Speed + 2 Wit + 1 Friend (Light Hello)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Grand Live)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30086",
+        "card_30134",
+        "card_30010",
+        "card_30052"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Unstoppable",
+        "Superb Gait",
+        "Speed Star",
+        "See Ya Later!"
+      ],
+      "alternativeCardIds": [
+        "card_30020",
+        "card_30116",
+        "card_30114",
+        "card_30126",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "gl_mile_front_career",
+      "scenarioId": "scenario_grand_live",
+      "distance": "Mile",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "Grand Live Mile Front (3 Speed · 2 Wit · 1 Friend)",
+      "archetype": "3 Speed + 2 Wit + 1 Friend (Light Hello)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Grand Live)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30101",
+        "card_30134",
+        "card_30066",
+        "card_30052"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Top Runner",
+        "Superb Gait",
+        "Taking the Lead",
+        "See Ya Later!"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30010",
+        "card_30130",
+        "card_30017",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "gl_medium_pace_career",
+      "scenarioId": "scenario_grand_live",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Grand Live Medium (2 Speed · 1 Stamina · 2 Wit · 1 Friend)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Friend (Light Hello)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Grand Live)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30010",
+        "card_30052"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Unstoppable",
+        "Swinging Maestro",
+        "Superb Gait",
+        "See Ya Later!"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30034",
+        "card_30031",
+        "card_30097",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gl_long_end_career",
+      "scenarioId": "scenario_grand_live",
+      "distance": "Long",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "Grand Live Long (2 Speed · 1 Stamina · 2 Wit · 1 Friend)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Friend (Light Hello)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Grand Live)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30086",
+        "card_30016",
+        "card_30134",
+        "card_30097",
+        "card_30052"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Superb Gait",
+        "Daring Strike",
+        "See Ya Later!"
+      ],
+      "alternativeCardIds": [
+        "card_30101",
+        "card_30125",
+        "card_30075",
+        "card_30087",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20007"
+      ]
+    },
+    {
+      "id": "mnt_sprint_pace_career",
+      "scenarioId": "scenario_mnt",
+      "distance": "Sprint",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "MNT Sprint Race Bonus (3 Speed · 1 Power · 2 Wit)",
+      "archetype": "3 Speed + 2 Wit + 1 Power (Race Bonus)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade MNT)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Power": 1,
+        "Wisdom": 2
+      },
+      "keyCardIds": [
+        "card_30086",
+        "card_30028",
+        "card_30078",
+        "card_30114",
+        "card_30010",
+        "card_30054"
+      ],
+      "keySkills": [
+        "Firm Course Menace",
+        "Professor of Curvature",
+        "Lightning Surge",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30020",
+        "card_30116",
+        "card_30126",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "mnt_mile_pace_career",
+      "scenarioId": "scenario_mnt",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "MNT Mile Race Bonus (3 Speed · 1 Power · 2 Wit)",
+      "archetype": "3 Speed + 2 Wit + 1 Power (Race Bonus)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade MNT)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Power": 1,
+        "Wisdom": 2
+      },
+      "keyCardIds": [
+        "card_30086",
+        "card_30028",
+        "card_30101",
+        "card_30024",
+        "card_30010",
+        "card_30134"
+      ],
+      "keySkills": [
+        "Firm Course Menace",
+        "Professor of Curvature",
+        "Furious Feat",
+        "Speed Star",
+        "Superb Gait"
+      ],
+      "alternativeCardIds": [
+        "card_30116",
+        "card_30114",
+        "card_30126",
+        "card_20023",
+        "card_20013",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "mnt_medium_pace_career",
+      "scenarioId": "scenario_mnt",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "MNT Medium (2 Speed · 2 Stamina · 2 Wit)",
+      "archetype": "2 Speed + 2 Stamina + 2 Wit",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade MNT)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 2
+      },
+      "keyCardIds": [
+        "card_30086",
+        "card_30028",
+        "card_30016",
+        "card_30118",
+        "card_30010",
+        "card_30134"
+      ],
+      "keySkills": [
+        "Firm Course Menace",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30034",
+        "card_30031",
+        "card_30097",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "mnt_long_end_career",
+      "scenarioId": "scenario_mnt",
+      "distance": "Long",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "MNT Long (2 Speed · 2 Stamina · 2 Wit)",
+      "archetype": "2 Speed + 2 Stamina + 2 Wit",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade MNT)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 2
+      },
+      "keyCardIds": [
+        "card_30086",
+        "card_30028",
+        "card_30016",
+        "card_30118",
+        "card_30097",
+        "card_30134"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Daring Strike",
+        "Superb Gait"
+      ],
+      "alternativeCardIds": [
+        "card_30101",
+        "card_30125",
+        "card_30075",
+        "card_30087",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20007"
+      ]
+    },
+    {
+      "id": "unity_mile_pace_career",
+      "scenarioId": "scenario_unity_cup",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Unity Cup Mile (3 Speed · 2 Wit · 1 Friend)",
+      "archetype": "3 Speed + 2 Wit + 1 Friend (Riko Kashimoto)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Unity Cup)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30086",
+        "card_30010",
+        "card_30134",
+        "card_30036"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Unstoppable",
+        "Speed Star",
+        "Superb Gait",
+        "Rushing Gale!"
+      ],
+      "alternativeCardIds": [
+        "card_30116",
+        "card_30114",
+        "card_30024",
+        "card_30126",
+        "card_20023",
+        "card_20013",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "unity_medium_pace_career",
+      "scenarioId": "scenario_unity_cup",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Unity Cup Medium (2 Speed · 1 Stamina · 2 Wit · 1 Friend)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Friend (Riko Kashimoto)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Unity Cup)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30010",
+        "card_30134",
+        "card_30036"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Speed Star",
+        "Superb Gait",
+        "Rushing Gale!"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30034",
+        "card_30031",
+        "card_30097",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "unity_long_end_career",
+      "scenarioId": "scenario_unity_cup",
+      "distance": "Long",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "Unity Cup Long (2 Speed · 1 Stamina · 2 Wit · 1 Friend)",
+      "archetype": "2 Speed + 2 Wit + 1 Stamina (Flex) + 1 Friend (Riko Kashimoto)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Unity Cup)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30086",
+        "card_30016",
+        "card_30097",
+        "card_30134",
+        "card_30036"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Daring Strike",
+        "Superb Gait",
+        "Rushing Gale!"
+      ],
+      "alternativeCardIds": [
+        "card_30101",
+        "card_30125",
+        "card_30075",
+        "card_30087",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20007"
+      ]
+    },
+    {
+      "id": "ura_mile_pace_career",
+      "scenarioId": "scenario_ura",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "URA Finale Mile (3 Speed · 2 Power · 1 Wit)",
+      "archetype": "3 Speed + 2 Power + 1 Wit",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade URA)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Power": 2,
+        "Wisdom": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30086",
+        "card_30114",
+        "card_30034",
+        "card_30010"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Unstoppable",
+        "Lightning Surge",
+        "Swinging Maestro",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30116",
+        "card_30024",
+        "card_30126",
+        "card_20023",
+        "card_20013",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "ura_medium_pace_career",
+      "scenarioId": "scenario_ura",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "URA Finale Medium (3 Speed · 2 Stamina · 1 Wit)",
+      "archetype": "3 Speed + 2 Stamina + 1 Wit",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade URA)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Stamina": 2,
+        "Wisdom": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30086",
+        "card_30016",
+        "card_30118",
+        "card_30010"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Unstoppable",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30034",
+        "card_30031",
+        "card_30097",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "ura_long_end_career",
+      "scenarioId": "scenario_ura",
+      "distance": "Long",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "URA Finale Long (3 Speed · 2 Stamina · 1 Wit)",
+      "archetype": "3 Speed + 2 Stamina + 1 Wit",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade URA)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Stamina": 2,
+        "Wisdom": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30086",
+        "card_30016",
+        "card_30118",
+        "card_30097"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Daring Strike"
+      ],
+      "alternativeCardIds": [
+        "card_30134",
+        "card_30125",
+        "card_30075",
+        "card_30087",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20007"
+      ]
+    },
+    {
+      "id": "gm_sprint_end_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Sprint",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "GM Sprint End (2 Speed · 2 Wit · 1 Power · 1 Group)",
+      "archetype": "2 Speed + 2 Wit + 1 Power (Flex) + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Power": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30097",
+        "card_30114",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Superb Gait",
+        "Daring Strike",
+        "Lightning Surge"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30034",
+        "card_30031",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "gm_long_front_career",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "GM Long Front (2 Speed · 2 Stamina · 1 Wit · 1 Group)",
+      "archetype": "2 Speed + 2 Stamina + 1 Wit + 1 Group",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade GM)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30016",
+        "card_30118",
+        "card_30066",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Top Runner",
+        "Swinging Maestro",
+        "Taking the Lead"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30101",
+        "card_30079",
+        "card_30010",
+        "card_20023",
+        "card_20008",
+        "card_20007",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "unity_sprint_pace_career",
+      "scenarioId": "scenario_unity_cup",
+      "distance": "Sprint",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Unity Cup Sprint (3 Speed · 2 Wit · 1 Friend)",
+      "archetype": "3 Speed + 2 Wit + 1 Friend (Riko Kashimoto)",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade Unity Cup)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Wisdom": 2,
+        "Friend": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30086",
+        "card_30010",
+        "card_30134",
+        "card_30036"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Unstoppable",
+        "Speed Star",
+        "Superb Gait",
+        "Rushing Gale!"
+      ],
+      "alternativeCardIds": [
+        "card_30020",
+        "card_30116",
+        "card_30114",
+        "card_30126",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "ura_sprint_pace_career",
+      "scenarioId": "scenario_ura",
+      "distance": "Sprint",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "URA Finale Sprint (3 Speed · 2 Power · 1 Wit)",
+      "archetype": "3 Speed + 2 Power + 1 Wit",
+      "source": "Curadoria Global (GameTora / Game8 / Comunidade URA)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 3,
+        "Power": 2,
+        "Wisdom": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30020",
+        "card_30114",
+        "card_30024",
+        "card_30010"
+      ],
+      "keySkills": [
+        "Professor of Curvature",
+        "Plan X",
+        "Lightning Surge",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30116",
+        "card_30126",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "uma_goldship_gm_long_end",
+      "umaId": "uma_100701",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "EndRunner",
+      "goalMode": "career",
+      "title": "Gold Ship GM Long End (2 Speed · 2 Stamina · 1 Wit · 1 Group)",
+      "archetype": "Gold Ship — 2 Speed + 2 Stamina + 1 Wit + 1 Group",
+      "source": "Curadoria Global por Uma (Game8 / GameTora)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30086",
+        "card_30016",
+        "card_30118",
+        "card_30097",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Daring Strike"
+      ],
+      "alternativeCardIds": [
+        "card_30101",
+        "card_30134",
+        "card_30125",
+        "card_30075",
+        "card_30087",
+        "card_20023",
+        "card_20014",
+        "card_20008",
+        "card_20007"
+      ]
+    },
+    {
+      "id": "uma_bakushin_gm_sprint_front",
+      "umaId": "uma_104101",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Sprint",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "Sakura Bakushin O GM Sprint Front (2 Speed · 2 Wit · 1 Power · 1 Group)",
+      "archetype": "Bakushin O — 2 Speed + 2 Wit + 1 Power + 1 Group",
+      "source": "Curadoria Global por Uma (Game8 / GameTora)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Power": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30134",
+        "card_30066",
+        "card_30114",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Top Runner",
+        "Superb Gait",
+        "Taking the Lead",
+        "Lightning Surge"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30020",
+        "card_30135",
+        "card_30010",
+        "card_30017",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20016"
+      ]
+    },
+    {
+      "id": "uma_oguri_gm_mile_pace",
+      "umaId": "uma_100601",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Oguri Cap GM Mile Pace (2 Speed · 2 Wit · 1 Guts · 1 Group)",
+      "archetype": "Oguri Cap — 2 Speed + 2 Wit + 1 Guts + 1 Group",
+      "source": "Curadoria Global por Uma (Game8 / GameTora)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30010",
+        "card_30130",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Superb Gait",
+        "Speed Star",
+        "Neck and Neck"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30116",
+        "card_30114",
+        "card_30024",
+        "card_30126",
+        "card_20023",
+        "card_20013",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "uma_suzuka_gm_mile_front",
+      "umaId": "uma_100201",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "Silence Suzuka GM Mile Front (2 Speed · 2 Wit · 1 Guts · 1 Group)",
+      "archetype": "Silence Suzuka — 2 Speed + 2 Wit + 1 Guts + 1 Group",
+      "source": "Curadoria Global por Uma (Game8 / GameTora)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Guts": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30107",
+        "card_30134",
+        "card_30066",
+        "card_30126",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Top Runner",
+        "Superb Gait",
+        "Taking the Lead",
+        "Ambitious Breeze"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30101",
+        "card_30010",
+        "card_30130",
+        "card_30017",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    },
+    {
+      "id": "uma_mcqueen_gm_long_pace",
+      "umaId": "uma_101301",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Long",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Mejiro McQueen GM Long Pace (2 Speed · 2 Stamina · 1 Wit · 1 Group)",
+      "archetype": "Mejiro McQueen — 2 Speed + 2 Stamina + 1 Wit + 1 Group",
+      "source": "Curadoria Global por Uma (Game8 / GameTora)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 2,
+        "Wisdom": 1,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30118",
+        "card_30134",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Swinging Maestro",
+        "Claw Forward",
+        "Superb Gait"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30125",
+        "card_30010",
+        "card_30079",
+        "card_30075",
+        "card_20023",
+        "card_20008",
+        "card_20007",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "uma_teio_gm_medium_pace",
+      "umaId": "uma_100301",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Medium",
+      "style": "PaceChaser",
+      "goalMode": "career",
+      "title": "Tokai Teio GM Medium Pace (2 Speed · 1 Stamina · 2 Wit · 1 Group)",
+      "archetype": "Tokai Teio — 2 Speed + 2 Wit + 1 Stamina + 1 Group",
+      "source": "Curadoria Global por Uma (Game8 / GameTora)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Stamina": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30016",
+        "card_30134",
+        "card_30010",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Swinging Maestro",
+        "Superb Gait",
+        "Speed Star"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30118",
+        "card_30034",
+        "card_30031",
+        "card_30097",
+        "card_20023",
+        "card_20013",
+        "card_20008",
+        "card_20015"
+      ]
+    },
+    {
+      "id": "uma_maruzensky_gm_mile_front",
+      "umaId": "uma_100401",
+      "scenarioId": "scenario_grandmasters",
+      "distance": "Mile",
+      "style": "FrontRunner",
+      "goalMode": "career",
+      "title": "Maruzensky GM Mile Front (2 Speed · 2 Wit · 1 Power · 1 Group)",
+      "archetype": "Maruzensky — 2 Speed + 2 Wit + 1 Power + 1 Group (sem conflito de personagem)",
+      "source": "Curadoria Global por Uma (Game8 / GameTora)",
+      "updatedAt": "2026-12-09",
+      "ratio": {
+        "Speed": 2,
+        "Power": 1,
+        "Wisdom": 2,
+        "Group": 1
+      },
+      "keyCardIds": [
+        "card_30028",
+        "card_30101",
+        "card_30134",
+        "card_30066",
+        "card_30114",
+        "card_30137"
+      ],
+      "keySkills": [
+        "Divine Speed",
+        "Professor of Curvature",
+        "Unstoppable",
+        "Superb Gait",
+        "Taking the Lead",
+        "Lightning Surge"
+      ],
+      "alternativeCardIds": [
+        "card_30086",
+        "card_30010",
+        "card_30130",
+        "card_30017",
+        "card_20023",
+        "card_20020",
+        "card_20015",
+        "card_20041"
+      ]
+    }
+  ]
 }

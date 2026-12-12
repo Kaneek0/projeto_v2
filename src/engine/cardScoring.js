@@ -1,4 +1,5 @@
 import metaWeights from '../data/meta_weights.json';
+import supportUniqueEffectsData from '../data/support_unique_effects.json';
 import {
   analyzeCardBestSkills,
   evaluateSkillInMetaContext,
@@ -124,6 +125,7 @@ export function getCardPowerBreakdown(cardInstance, distance, uma = null, option
   const goalMultCfg =
     (metaWeights.goalModeMultipliers || {})[options.goalMode || 'career'] || {};
 
+  const statBonus = { ...(lbEffect.statBonus || {}) };
   const stats = {
     friendshipBonus: Number(lbEffect.friendshipBonus) || 0,
     specialtyRate: Number(lbEffect.specialtyRate) || 0,
@@ -134,16 +136,55 @@ export function getCardPowerBreakdown(cardInstance, distance, uma = null, option
     raceBonus: Number(lbEffect.raceBonus) || 0,
     fanBonus: Number(lbEffect.fanBonus) || 0,
     skillPointBonus: Number(lbEffect.skillPointBonus) || 0,
-    statBonus: lbEffect.statBonus || {},
-    statBonusEntries: Object.entries(lbEffect.statBonus || {}).filter(
-      ([, val]) => (Number(val) || 0) > 0
-    ),
+    statBonus,
+    statBonusEntries: [],
     energyCostReduction: Number(lbEffect.energyCostReduction) || 0,
     failureProtection: Number(lbEffect.failureProtection) || 0,
     eventRecovery: Number(lbEffect.eventRecovery) || 0,
     eventEffectiveness: Number(lbEffect.eventEffectiveness) || 0,
     witFriendshipRecovery: Number(lbEffect.witFriendshipRecovery) || 0,
   };
+
+  // Aplica Unique Effects condicionais/escaláveis com fator de uptime configurável em meta_weights.json
+  const uniqueCfg = supportUniqueEffectsData?.cards?.[cardData.id] || null;
+  let uniqueEffectApplied = null;
+  if (uniqueCfg && uniqueCfg.effects) {
+    const levelCfgPre = metaWeights.levelScaling || {};
+    const baseByRarityPre = levelCfgPre.baseLevelByRarity || {};
+    const baseLv =
+      cardData.rarity === 'SSR'
+        ? baseByRarityPre.SSR ?? 30
+        : cardData.rarity === 'SR'
+          ? baseByRarityPre.SR ?? 25
+          : baseByRarityPre.R ?? 20;
+    const lbCapLv = baseLv + lb * (levelCfgPre.levelPerLB ?? 5);
+    const effectiveLv =
+      cardInstance.cardLevel !== undefined && cardInstance.cardLevel !== null
+        ? Math.max(1, Math.min(lbCapLv, Number(cardInstance.cardLevel) || lbCapLv))
+        : lbCapLv;
+    const unlockLv = Number(uniqueCfg.unlockLevel ?? cardData.uniqueEffect?.unlockLevel ?? 30);
+
+    if (effectiveLv >= unlockLv) {
+      const uptimeMap = metaWeights.uniqueEffectUptime || {};
+      const uptime = Number(uptimeMap[uniqueCfg.uptimeKey] ?? uptimeMap.default ?? 0.8);
+      const round1 = (n) => Math.round(n * 10) / 10;
+      for (const [k, rawVal] of Object.entries(uniqueCfg.effects)) {
+        if (k === 'statBonus' && rawVal && typeof rawVal === 'object') {
+          for (const [sKey, sVal] of Object.entries(rawVal)) {
+            statBonus[sKey] = round1((Number(statBonus[sKey]) || 0) + (Number(sVal) || 0) * uptime);
+          }
+        } else if (k in stats && typeof stats[k] === 'number') {
+          stats[k] = round1(stats[k] + (Number(rawVal) || 0) * uptime);
+        }
+      }
+      uniqueEffectApplied = {
+        conditionType: uniqueCfg.conditionType || uniqueCfg.uptimeKey || 'conditional',
+        uptime,
+      };
+    }
+  }
+
+  stats.statBonusEntries = Object.entries(statBonus).filter(([, val]) => (Number(val) || 0) > 0);
 
   const alignmentCfg = metaWeights.cardAlignment || {};
   const rarityMults = metaWeights.rarityMultipliers || {};
@@ -214,8 +255,10 @@ export function getCardPowerBreakdown(cardInstance, distance, uma = null, option
     score += gain * (alignmentCfg.umaStatGainBonus ?? 0.6);
   }
 
-  if (cardData.rarity === 'SSR') score *= rarityMults.SSR ?? 1.15;
-  else if (cardData.rarity === 'SR') score *= rarityMults.SR ?? 1.0;
+  if (cardData.rarity === 'SSR') {
+    const ssrByLB = Array.isArray(rarityMults.ssrByLB) ? rarityMults.ssrByLB : null;
+    score *= ssrByLB && ssrByLB[lb] !== undefined ? ssrByLB[lb] : rarityMults.SSR ?? 1.15;
+  } else if (cardData.rarity === 'SR') score *= rarityMults.SR ?? 1.0;
   else score *= rarityMults.R ?? 0.85;
 
   if (cardInstance.cardLevel !== undefined && cardInstance.cardLevel !== null) {
@@ -238,6 +281,7 @@ export function getCardPowerBreakdown(cardInstance, distance, uma = null, option
     powerScore: Math.round(score),
     uncapLevel: lb,
     stats,
+    uniqueEffectApplied,
     contributions: {
       friendship: Math.round(friendshipPts),
       specialty: Math.round(specialtyPts),
@@ -573,14 +617,26 @@ export function evaluateCardEventsAndEnergy(master, uncapLevel = 4, options = {}
 
 export function evaluateCardComplete(
   cardId,
-  { distance = 'Mile', style = 'ALL', ownedCards = [], scenarioId = null, goalMode = 'career' } = {}
+  {
+    distance = 'Mile',
+    style = 'ALL',
+    ownedCards = [],
+    scenarioId = null,
+    goalMode = 'career',
+    uncapOverride = null,
+  } = {}
 ) {
   const master = this.repo.getSupportCard(cardId);
   if (!master) return null;
 
   const owned = (ownedCards || []).find((c) => c.cardId === cardId) || null;
-  const effectiveUncap = owned ? owned.uncapLevel : 4;
-  const effectiveLevel = owned?.cardLevel;
+  const hasOverride = uncapOverride !== null && uncapOverride !== undefined;
+  const effectiveUncap = hasOverride
+    ? Math.max(0, Math.min(4, Number(uncapOverride) || 0))
+    : owned
+      ? owned.uncapLevel
+      : 4;
+  const effectiveLevel = hasOverride ? undefined : owned?.cardLevel;
 
   const powerBreakdown = this.getCardPowerBreakdown(
     { cardId, uncapLevel: effectiveUncap, cardLevel: effectiveLevel },
@@ -793,7 +849,9 @@ export function scoreCardForBuild(
       memoCache.events.set(evKey, eventEval);
     }
   }
-  const eventAdj = Math.round((eventEval.eventEnergyScore - 45) * 0.35);
+  const blendCfg = metaWeights.cardScoreBlend || {};
+  const eventWeight = blendCfg.eventWeight ?? 0.35;
+  const eventAdj = Math.round((eventEval.eventEnergyScore - 45) * eventWeight);
 
   // Bônus modesto quando a Uma tem lacuna B/C/D e a carta entrega hints alinhados exatos
   const distRank = uma?.distanceAptitude?.[distance];
@@ -819,7 +877,12 @@ export function scoreCardForBuild(
   });
 
   const goldExpected = goldSummary?.bestCompatibleGold?.expectedScore || 0;
-  const totalScore = Math.round(trainingScore + synergyScore + eventAdj + aptitudeBonus);
+  const totalScore = Math.round(
+    trainingScore * (blendCfg.trainingWeight ?? 1.0) +
+      synergyScore * (blendCfg.synergyWeight ?? 0.65) +
+      eventAdj +
+      aptitudeBonus
+  );
 
   const result = {
     cardId: cardInstance.cardId,

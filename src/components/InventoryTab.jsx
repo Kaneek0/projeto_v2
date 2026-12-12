@@ -64,6 +64,7 @@ export default function InventoryTab({
   handleRemoveCard,
   handleRemoveParent,
   setEditingUma,
+  openBulkEditUmasModal,
   openEditCardModal,
   openBulkEditCardsModal,
   openAddModal,
@@ -118,10 +119,11 @@ export default function InventoryTab({
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <Button
               type="button"
-              variant="primary"
+              variant="secondary"
               size="md"
               aria-label="Adicionar Umas"
               onClick={() => openAddModal('uma')}
+              className="bg-sakura-bg text-sakura border-sakura/70 border-b-sakura hover:bg-sakura-solid hover:text-sakura-on"
             >
               <Plus className="w-4 h-4 stroke-[2.75]" />
               <span>Umas</span>
@@ -129,10 +131,11 @@ export default function InventoryTab({
 
             <Button
               type="button"
-              variant="secondary"
+              variant="tertiary"
               size="md"
               aria-label="Adicionar Cartas"
               onClick={() => openAddModal('card')}
+              className="bg-sky-bg text-sky border-[1.5px] border-sky/70 border-b-sky hover:bg-sky-solid hover:text-sky-on"
             >
               <Plus className="w-4 h-4 stroke-[2.75]" />
               <span>Cartas</span>
@@ -144,8 +147,9 @@ export default function InventoryTab({
               size="md"
               aria-label="Adicionar Parentes"
               onClick={openAddParentModal}
+              className="bg-stat-group-bg text-stat-group-text border-[1.5px] border-stat-group-text/70 border-b-stat-group-text hover:opacity-90"
             >
-              <Plus className="w-4 h-4 stroke-[2.75] text-sakura" />
+              <Plus className="w-4 h-4 stroke-[2.75]" />
               <span>Parentes</span>
             </Button>
           </div>
@@ -172,6 +176,7 @@ export default function InventoryTab({
         handleBulkDeleteUmas={handleBulkDeleteUmas}
         handleRemoveUma={handleRemoveUma}
         setEditingUma={setEditingUma}
+        openBulkEditUmasModal={openBulkEditUmasModal}
         handleSelectBuildUma={handleSelectBuildUma}
         setActiveTab={setActiveTab}
       />

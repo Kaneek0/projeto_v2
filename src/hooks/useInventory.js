@@ -14,6 +14,7 @@ import { useInventoryTransfer } from './inventory/useInventoryTransfer';
 
 export function useInventory({
   repo,
+  isRepoReady = true,
   arenaStyleOverrides,
   setArenaStyleOverrides,
   refreshMeta,
@@ -37,28 +38,35 @@ export function useInventory({
     editingCard,
     parentModalState,
     bulkEdit,
+    bulkEditUmas,
     transfer,
     clearModal,
   } = state;
 
   useEffect(() => {
+    if (!isRepoReady) return;
     localStorage.setItem('umaoptima_owned_umas', JSON.stringify(ownedUmas));
-  }, [ownedUmas]);
+  }, [ownedUmas, isRepoReady]);
 
   useEffect(() => {
+    if (!isRepoReady) return;
     localStorage.setItem('umaoptima_owned_cards', JSON.stringify(ownedCards));
-  }, [ownedCards]);
+  }, [ownedCards, isRepoReady]);
 
   useEffect(() => {
+    if (!isRepoReady) return;
     localStorage.setItem('umaoptima_owned_parents', JSON.stringify(ownedParents));
-  }, [ownedParents]);
+  }, [ownedParents, isRepoReady]);
 
   const setField = (field) => (value) => dispatch({ type: 'SET_FIELD', field, value });
   const setSubField = (group, field) => (value) =>
     dispatch({ type: 'SET_SUB_FIELD', group, field, value });
 
-  const allMasterUmas = useMemo(() => repo.getAllUmas(), [repo]);
-  const allMasterCards = useMemo(() => repo.getAllSupportCards(), [repo]);
+  const allMasterUmas = useMemo(() => (isRepoReady ? repo.getAllUmas() : repo.getAllUmas()), [repo, isRepoReady]);
+  const allMasterCards = useMemo(
+    () => (isRepoReady ? repo.getAllSupportCards() : repo.getAllSupportCards()),
+    [repo, isRepoReady]
+  );
 
   const ownedUmaIdSet = useMemo(() => new Set(ownedUmas.map((u) => u.umaId)), [ownedUmas]);
   const ownedCardIdSet = useMemo(() => new Set(ownedCards.map((c) => c.cardId)), [ownedCards]);
@@ -211,6 +219,10 @@ export function useInventory({
   });
 
   const {
+    openBulkEditUmasModal,
+    updateSingleBulkUmaDraft,
+    applyBatchToBulkUmaDrafts,
+    handleSaveBulkUmaEdits,
     openBulkEditCardsModal,
     updateSingleBulkDraft,
     applyBatchToBulkDrafts,
@@ -218,6 +230,9 @@ export function useInventory({
   } = useInventoryBulkEdit({
     repo,
     dispatch,
+    ownedUmas,
+    selectedDeleteUmaIds,
+    bulkEditUmas,
     ownedCards,
     selectedDeleteCardIds,
     bulkEdit,
@@ -374,6 +389,21 @@ export function useInventory({
     applyBatchToBulkDrafts,
     updateSingleBulkDraft,
     handleSaveBulkCardEdits,
+    isBulkEditUmasOpen: bulkEditUmas.isOpen,
+    setIsBulkEditUmasOpen: setSubField('bulkEditUmas', 'isOpen'),
+    bulkEditUmasScope: bulkEditUmas.scope,
+    setBulkEditUmasScope: setSubField('bulkEditUmas', 'scope'),
+    bulkEditUmasSearch: bulkEditUmas.search,
+    setBulkEditUmasSearch: setSubField('bulkEditUmas', 'search'),
+    bulkEditUmasDrafts: bulkEditUmas.drafts,
+    bulkApplyUmaStar: bulkEditUmas.applyStar,
+    setBulkApplyUmaStar: setSubField('bulkEditUmas', 'applyStar'),
+    bulkApplyUmaPotential: bulkEditUmas.applyPotential,
+    setBulkApplyUmaPotential: setSubField('bulkEditUmas', 'applyPotential'),
+    openBulkEditUmasModal,
+    applyBatchToBulkUmaDrafts,
+    updateSingleBulkUmaDraft,
+    handleSaveBulkUmaEdits,
     isTransferModalOpen: transfer.isOpen,
     setIsTransferModalOpen: setSubField('transfer', 'isOpen'),
     transferTab: transfer.tab,

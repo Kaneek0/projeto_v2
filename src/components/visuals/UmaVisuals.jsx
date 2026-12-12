@@ -4,18 +4,23 @@ import { AptitudeCell, ThumbFrame } from '../ui';
 import { getUmaStatsAtStar } from '../gameVisualHelpers';
 import { UmaCrestIcon } from './BrandIcons';
 
+const STAT_ROWS_CONFIG = [
+  { label: 'SPD', ariaName: 'Velocidade', type: 'Speed', text: 'text-stat-speed-text', bar: 'bg-stat-speed-text' },
+  { label: 'STA', ariaName: 'Stamina', type: 'Stamina', text: 'text-stat-stamina-text', bar: 'bg-stat-stamina-text' },
+  { label: 'PWR', ariaName: 'Força', type: 'Power', text: 'text-stat-power-text', bar: 'bg-stat-power-text' },
+  { label: 'GUTS', ariaName: 'Garra', type: 'Guts', text: 'text-stat-guts-text', bar: 'bg-stat-guts-text' },
+  { label: 'WIT', ariaName: 'Inteligência', type: 'Wisdom', text: 'text-stat-wit-text', bar: 'bg-stat-wit-text' },
+];
+
 export function UmaStarStatsBar({ master, starLevel, layout = 'rows' }) {
   const stats = getUmaStatsAtStar(master, starLevel);
   if (!stats) return null;
   const gains = master?.statGains || {};
 
-  const rows = [
-    { label: 'SPD', ariaName: 'Velocidade', type: 'Speed', val: stats.Speed, text: 'text-stat-speed-text', bar: 'bg-stat-speed-text' },
-    { label: 'STA', ariaName: 'Stamina', type: 'Stamina', val: stats.Stamina, text: 'text-stat-stamina-text', bar: 'bg-stat-stamina-text' },
-    { label: 'PWR', ariaName: 'Força', type: 'Power', val: stats.Power, text: 'text-stat-power-text', bar: 'bg-stat-power-text' },
-    { label: 'GUTS', ariaName: 'Garra', type: 'Guts', val: stats.Guts, text: 'text-stat-guts-text', bar: 'bg-stat-guts-text' },
-    { label: 'WIT', ariaName: 'Inteligência', type: 'Wisdom', val: stats.Wisdom, text: 'text-stat-wit-text', bar: 'bg-stat-wit-text' },
-  ];
+  const rows = STAT_ROWS_CONFIG.map((cfg) => ({
+    ...cfg,
+    val: stats[cfg.type],
+  }));
 
   if (layout === 'tiles') {
     return (
@@ -94,6 +99,79 @@ export function UmaStarStatsBar({ master, starLevel, layout = 'rows' }) {
   );
 }
 
+export function TargetStatsBar({
+  targetStats,
+  statCap = null,
+  fallbackValue = 0,
+  title = null,
+  className = '',
+}) {
+  if (!targetStats) return null;
+
+  return (
+    <div className={`space-y-1 ${className}`.trim()}>
+      {title && (
+        <div className="text-2xs font-extrabold text-ink-muted uppercase tracking-wider mb-1">
+          {title}
+        </div>
+      )}
+      <div role="list" className="space-y-0.5">
+        {STAT_ROWS_CONFIG.map((st) => {
+          const rawVal = Number(targetStats[st.type]);
+          const numericVal =
+            Number.isFinite(rawVal) && rawVal > 0 ? Math.round(rawVal) : fallbackValue;
+          const rawCap = Number(statCap?.[st.type]);
+          const safeCap = Number.isFinite(rawCap) && rawCap > 0 ? Math.round(rawCap) : 1500;
+          const isAtCap = numericVal >= safeCap;
+          const pct = Math.min(100, Math.max(8, Math.round((numericVal / safeCap) * 100)));
+          const ariaLabel = `Meta de ${st.ariaName}: ${numericVal} de ${safeCap}`;
+
+          return (
+            <div
+              key={st.label}
+              role="listitem"
+              aria-label={ariaLabel}
+              className="grid grid-cols-[4rem_1fr_auto_auto] items-center gap-2 py-1"
+            >
+              <div className="flex items-center gap-1.5 min-w-0">
+                <SupportTypeIcon type={st.type} size="xs" />
+                <span className="text-2xs font-extrabold text-ink-secondary">{st.label}</span>
+              </div>
+              <div
+                role="meter"
+                aria-valuenow={numericVal}
+                aria-valuemin={0}
+                aria-valuemax={safeCap}
+                aria-label={ariaLabel}
+                className="h-1.5 rounded-pill bg-line overflow-hidden"
+              >
+                <div
+                  className={`h-full rounded-pill ${st.bar} motion-safe:transition-[width] motion-safe:duration-200`}
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+              <span className={`font-mono text-sm font-black tabular-nums text-right min-w-[2.5rem] ${st.text}`}>
+                {numericVal}
+              </span>
+              <div className="text-right min-w-[3.75rem]">
+                {isAtCap ? (
+                  <span className="inline-block px-1.5 py-0.5 rounded-chip bg-gold-bg border border-gold-solid text-gold-text text-2xs font-extrabold leading-none whitespace-nowrap">
+                    no limite
+                  </span>
+                ) : (
+                  <span className="text-2xs font-mono font-bold text-ink-muted tabular-nums whitespace-nowrap">
+                    / {safeCap}
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 
 export function UmaAptitudesPanel({ master, highlightDistance, highlightStyle }) {
   if (!master?.surfaceAptitude && !master?.distanceAptitude && !master?.styleAptitude) {
@@ -109,7 +187,7 @@ export function UmaAptitudesPanel({ master, highlightDistance, highlightStyle })
       {title && (
         <div className="text-2xs font-bold text-ink-muted uppercase tracking-wider">{title}</div>
       )}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="grid grid-cols-2 gap-1.5">
         {items.map((item) => {
           const rank = item.rank || 'G';
           const isHighlighted = activeKey && activeKey === item.key;
@@ -119,7 +197,9 @@ export function UmaAptitudesPanel({ master, highlightDistance, highlightStyle })
               compact
               label={item.label}
               rank={rank}
-              className={isHighlighted ? 'ring-2 ring-sakura ring-offset-1' : ''}
+              className={`w-full py-1 ${
+                isHighlighted ? 'ring-2 ring-sakura ring-offset-1 ring-offset-surface' : ''
+              }`.trim()}
             />
           );
         })}
@@ -128,21 +208,21 @@ export function UmaAptitudesPanel({ master, highlightDistance, highlightStyle })
   );
 
   return (
-    <div className="space-y-2 pt-2.5 border-t border-line">
+    <div className="space-y-2.5 pt-2.5 border-t border-line">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-2xs font-bold text-ink-muted uppercase tracking-wider">
+        <span className="text-2xs font-extrabold text-ink-secondary uppercase tracking-wider">
           Aptidões de Corrida
         </span>
+      </div>
+      <div className="space-y-2">
         {renderGroup(
-          '',
+          'Pista',
           [
             { key: 'Turf', label: 'Turf', rank: surface.Turf },
             { key: 'Dirt', label: 'Dirt', rank: surface.Dirt },
           ],
           null
         )}
-      </div>
-      <div className="grid grid-cols-1 gap-2">
         {renderGroup(
           'Distância',
           [
@@ -178,7 +258,7 @@ export function UmaAwakeningSkillsList({ master, potentialLevel, compact = false
       <div className="text-2xs font-bold text-ink-muted uppercase tracking-wider">
         Potential &amp; Evolved Skills
       </div>
-      <div className="grid grid-cols-2 gap-1.5">
+      <div className="grid grid-cols-2 gap-1.5 items-stretch">
         {skills.map((sk) => {
           const unlocked = currentLv >= sk.potentialLevel;
           const evo = sk.primaryEvolution || sk.evolvedSkills?.[0] || null;
@@ -190,7 +270,7 @@ export function UmaAwakeningSkillsList({ master, potentialLevel, compact = false
                   ? `${sk.skillName} → Evolved: ${evo.name} (${evo.desc}) · Requisito: ${evo.conditionsText}`
                   : sk.skillName
               }
-              className={`px-2 py-1.5 rounded-control border text-2xs flex flex-col gap-0.5 min-w-0 transition-colors ${
+              className={`px-2 py-1.5 rounded-control border text-2xs flex flex-col justify-start gap-0.5 min-w-0 transition-colors ${
                 unlocked
                   ? evo
                     ? 'uma-skill-evolved'

@@ -265,6 +265,9 @@ export function mapUmaToolsSupportCard(rawCard, titleLookup = {}) {
 
     if (rawCard.SupportUnique && maxLevel >= (rawCard.SupportUnique.level ?? 999)) {
       (rawCard.SupportUnique.effects || []).forEach((eff) => {
+        // IDs >= 100 no UmaTools representam gatilhos condicionais (ex.: 101 bond, 104 fãs, 111/116 escaláveis)
+        // cujo payload numérico não é exportado diretamente; preservados em uniqueEffect e avaliados no cardScoring.
+        if (Number(eff.id) >= 100) return;
         applyEffectValue(entry, eff.id, eff.value || 0);
       });
     }
@@ -274,6 +277,16 @@ export function mapUmaToolsSupportCard(rawCard, titleLookup = {}) {
 
   const rawId = String(rawCard.SupportId);
   const metaTitle = titleLookup[rawId];
+  const conditionalUniqueEffects = (rawCard.SupportUnique?.effects || [])
+    .filter((eff) => Number(eff.id) >= 100)
+    .map((eff) => ({ id: Number(eff.id), value: Number(eff.value) || 0 }));
+  const uniqueEffect =
+    conditionalUniqueEffects.length > 0
+      ? {
+          unlockLevel: Number(rawCard.SupportUnique?.level) || 30,
+          conditionalEffects: conditionalUniqueEffects,
+        }
+      : undefined;
 
   return {
     id: `card_${rawId}`,
@@ -292,6 +305,7 @@ export function mapUmaToolsSupportCard(rawCard, titleLookup = {}) {
       .filter((h) => h.Name)
       .map((h) => h.Name),
     effectsByLB,
+    ...(uniqueEffect ? { uniqueEffect } : {}),
   };
 }
 

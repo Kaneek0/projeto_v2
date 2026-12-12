@@ -1,7 +1,8 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import { UmaAvatar } from '../GameVisuals';
-import { Panel, StatMeter } from '../ui';
+import { Panel } from '../ui';
+import { TargetStatsBar } from '../GameVisuals';
 
 export default function BuildHeroSummary({
   buildParams,
@@ -67,24 +68,14 @@ export default function BuildHeroSummary({
         </div>
       </div>
 
-      {/* TARGET STATS DIRETO NO TOPO (GAME8 / GAMETORA) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 pt-3 border-t border-line">
-        {[
-          { label: 'SPD', type: 'Speed', val: activeDeck.targetStats.Speed },
-          { label: 'STA', type: 'Stamina', val: activeDeck.targetStats.Stamina },
-          { label: 'PWR', type: 'Power', val: activeDeck.targetStats.Power },
-          { label: 'GUTS', type: 'Guts', val: activeDeck.targetStats.Guts },
-          { label: 'WIT', type: 'Wisdom', val: activeDeck.targetStats.Wisdom },
-        ].map((stat) => (
-          <StatMeter
-            key={stat.label}
-            label={stat.label}
-            type={stat.type}
-            value={Number(stat.val) || 600}
-            cap={activeScenario?.statCap?.[stat.type] ?? 1500}
-          />
-        ))}
-      </div>
+      {/* TARGET STATS DIRETO NO TOPO (PADRONIZADO NO ESTILO DO INVENTÁRIO) */}
+      <TargetStatsBar
+        targetStats={activeDeck.targetStats}
+        statCap={activeScenario?.statCap}
+        fallbackValue={600}
+        title="Metas de Status"
+        className="pt-3 border-t border-line"
+      />
 
       {/* AUDITORIA HARMÔNICA DO DECK (SKILLS, GOLDS, RACE BONUS & LINK) */}
       {activeHarmony && (
@@ -106,17 +97,20 @@ export default function BuildHeroSummary({
               Cobertura de Golds
             </div>
             <div className="font-bold text-ink tabular-nums text-2xs">
-              Speed {activeHarmony.roleCounts.speed} · Accel {activeHarmony.roleCounts.accel} ·{' '}
-              Recovery{' '}
-              <span
-                className={
-                  (buildParams.distance === 'Medium' || buildParams.distance === 'Long') &&
-                  activeHarmony.roleCounts.recovery === 0
-                    ? 'text-sakura font-black'
-                    : 'text-turf font-black'
-                }
-              >
-                {activeHarmony.roleCounts.recovery}
+              <span className="whitespace-nowrap">Speed {activeHarmony.roleCounts.speed}</span> ·{' '}
+              <span className="whitespace-nowrap">Accel {activeHarmony.roleCounts.accel}</span> ·{' '}
+              <span className="whitespace-nowrap">
+                Recovery{' '}
+                <span
+                  className={
+                    (buildParams.distance === 'Medium' || buildParams.distance === 'Long') &&
+                    activeHarmony.roleCounts.recovery === 0
+                      ? 'text-sakura font-black'
+                      : 'text-turf font-black'
+                  }
+                >
+                  {activeHarmony.roleCounts.recovery}
+                </span>
               </span>
             </div>
           </div>
@@ -194,6 +188,11 @@ export default function BuildHeroSummary({
                 }
               >
                 Margem STA: {staminaMarginPct >= 0 ? `+${staminaMarginPct}%` : `${staminaMarginPct}%`}
+              </span>
+            )}
+            {staminaMarginPct !== null && portfolio.duplicates?.length > 0 && (
+              <span aria-hidden="true" className="text-ink-muted">
+                ·
               </span>
             )}
             {portfolio.duplicates?.length > 0 && (

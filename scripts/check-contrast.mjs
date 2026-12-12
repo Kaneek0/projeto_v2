@@ -40,8 +40,19 @@ function contrastRatio(fg, bg) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-const light = extractVarsFromBlock(/:root\s*\{([\s\S]*?)\n\s*\}/);
-const dark = extractVarsFromBlock(/html\.dark[^{]*\{([\s\S]*?)\n\s*\}/);
+const tracen = extractVarsFromBlock(/:root,[\s\S]*?\{([\s\S]*?)\n\s*\}/);
+const midnight = {
+  ...tracen,
+  ...extractVarsFromBlock(/html\[data-theme='midnight'\]\s*\{([\s\S]*?)\n\s*\}/),
+};
+const obsidian = {
+  ...tracen,
+  ...extractVarsFromBlock(/html\[data-theme='obsidian'\]\s*\{([\s\S]*?)\n\s*\}/),
+};
+const abyss = {
+  ...tracen,
+  ...extractVarsFromBlock(/html\[data-theme='abyss'\]\s*\{([\s\S]*?)\n\s*\}/),
+};
 
 const SCENARIO_IDS = [
   'scenario_grandmasters',
@@ -51,14 +62,10 @@ const SCENARIO_IDS = [
   'scenario_ura',
 ];
 
-const scenariosLight = {};
 const scenariosDark = {};
 for (const id of SCENARIO_IDS) {
-  scenariosLight[id] = extractVarsFromBlock(
-    new RegExp(`\\[data-scenario=['"]${id}['"]\\][^\\{]*\\{([\\s\\S]*?)\\}`)
-  );
   scenariosDark[id] = extractVarsFromBlock(
-    new RegExp(`html\\.dark\\s+\\[data-scenario=['"]${id}['"]\\][^\\{]*\\{([\\s\\S]*?)\\}`)
+    new RegExp(`\\[data-scenario=['"]${id}['"]\\][^\\{]*\\{([\\s\\S]*?)\\}`)
   );
 }
 
@@ -171,12 +178,17 @@ function checkTheme(themeLabel, vars, scenarioMap) {
   }
 }
 
-checkTheme('Dia no Tracen (Claro)', light, scenariosLight);
-checkTheme('Noite no Tracen (Escuro)', dark, scenariosDark);
+checkTheme('Noite no Tracen (Dark 1)', tracen, scenariosDark);
+checkTheme('Meia-Noite Índigo (Dark 2)', midnight, scenariosDark);
+checkTheme('Obsidiana Âmbar (Dark 3)', obsidian, scenariosDark);
+checkTheme('Abismo Profundo (Dark 4)', abyss, scenariosDark);
 
-// Verifica ausência de preto puro (#000000) e branco puro (#FFFFFF) nos tokens escuros
+// Verifica ausência de preto puro (#000000) e branco puro (#FFFFFF) nos 4 temas escuros
 const darkTokenEntries = [
-  ...Object.entries(dark),
+  ...Object.entries(tracen).map(([k, v]) => [`tracen:${k}`, v]),
+  ...Object.entries(midnight).map(([k, v]) => [`midnight:${k}`, v]),
+  ...Object.entries(obsidian).map(([k, v]) => [`obsidian:${k}`, v]),
+  ...Object.entries(abyss).map(([k, v]) => [`abyss:${k}`, v]),
   ...Object.entries(scenariosDark).flatMap(([id, map]) =>
     Object.entries(map).map(([k, v]) => [`${id}:${k}`, v])
   ),

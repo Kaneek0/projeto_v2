@@ -26,7 +26,7 @@ export function formatUncapLabel(uncapLevel) {
 
 export function getRarityBadgeClass(rarity) {
   if (rarity === 'SSR') {
-    return 'bg-rarity-ssr-bg text-rarity-ssr-text border border-rarity-ssr-border';
+    return 'uma-rarity-ssr bg-rarity-ssr-bg text-rarity-ssr-text border border-rarity-ssr-border';
   }
   if (rarity === 'SR') {
     return 'bg-rarity-sr-bg text-rarity-sr-text border border-rarity-sr-border';

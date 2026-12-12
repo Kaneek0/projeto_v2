@@ -4,178 +4,313 @@
 
 @layer base {
   /* ==========================================================================
-     Tema Tracen — Dia no Tracen (Claro) & Noite no Tracen (Escuro)
+     Temas Dark Confortáveis — CarotLabs
+     1. Noite no Tracen (tracen — padrão, floresta noturna profunda)
+     2. Meia-Noite Índigo (midnight — azul noturno profundo)
+     3. Obsidiana Âmbar (obsidian — grafite quente profundo)
      ========================================================================== */
-  :root {
-    color-scheme: light;
-
-    /* Superfícies, linhas e tintas */
-    --canvas: #F6F3E8;
-    --surface: #FFFDF7;
-    --subsurface: #F0EBDC;
-    --surface-hover: #E6E0CE;
-    --raised: #FFFDF7;
-    --line: #DCE0D2;
-    --line-strong: #C7CEBE;
-    --ink: #1C261F;
-    --ink-secondary: #48584E;
-    --ink-muted: #566659;
-    --scrim-ink: #F6F3E8;
-    --scrim-pill: rgba(20, 27, 23, 0.72);
-    --paper-shadow: 0 3px 0 0 var(--line-strong);
-    --paper-shadow-pressed: 0 1px 0 0 var(--line-strong);
-
-    /* Acentos semânticos */
-    --turf: #14703B;
-    --turf-solid: #14703B;
-    --turf-on: #FFFFFF;
-    --turf-bg: #DFF3E7;
-
-    --sakura: #B91C5C;
-    --sakura-solid: #B91C5C;
-    --sakura-on: #FFFFFF;
-    --sakura-bg: #FBE3EC;
-
-    --gold: #E09A15;
-    --gold-solid: #E09A15;
-    --gold-on: #1C261F;
-    --gold-bg: #FBF1CC;
-    --gold-text: #7A5B00;
-
-    --navy: #12355B;
-    --navy-solid: #12355B;
-    --navy-on: #FFFFFF;
-
-    --sky: #0369A1;
-    --sky-solid: #0369A1;
-    --sky-on: #FFFFFF;
-    --sky-bg: #E3F1FB;
-
-    /* Chips de status e tipos de carta (fundo + texto com contraste >= 4.5:1) */
-    --stat-speed-bg: #E3F1FB;
-    --stat-speed-text: #0B5C96;
-    --stat-stamina-bg: #FDEBDD;
-    --stat-stamina-text: #9A4A06;
-    --stat-power-bg: #FBF1CC;
-    --stat-power-text: #7A5B00;
-    --stat-guts-bg: #FBE3EC;
-    --stat-guts-text: #A3194F;
-    --stat-wit-bg: #DFF3E7;
-    --stat-wit-text: #14703B;
-    --stat-friend-bg: #E6F4EE;
-    --stat-friend-text: #146347;
-    --stat-group-bg: #EFEAFB;
-    --stat-group-text: #523699;
-
-    /* Raridades */
-    --rarity-ssr-bg: #E09A15;
-    --rarity-ssr-text: #1C261F;
-    --rarity-ssr-border: #B87A0B;
-    --rarity-sr-bg: #FFFDF7;
-    --rarity-sr-text: #7A5B00;
-    --rarity-sr-border: #D69214;
-    --rarity-r-bg: #F0EBDC;
-    --rarity-r-text: #48584E;
-    --rarity-r-border: #C7CEBE;
-
-    /* Acento padrão de cenário (herda turf fora de [data-scenario]) */
-    --scn-accent: #14703B;
-    --scn-accent-bg: #DFF3E7;
-    --scn-accent-on: #FFFFFF;
-  }
-
+  :root,
   html.dark,
+  html[data-theme='tracen'],
   .tracen-dark {
     color-scheme: dark;
 
-    /* Superfícies, linhas e tintas (escuro mais suave, sem #000/#FFF) */
-    --canvas: #141B17;
-    --surface: #1B2420;
-    --subsurface: #232E28;
-    --surface-hover: #2A362F;
-    --raised: #2A362F;
-    --line: #33423A;
-    --line-strong: #46584D;
-    --ink: #E6E2D3;
-    --ink-secondary: #BAC4B8;
-    --ink-muted: #96A499;
-    --scrim-ink: #E6E2D3;
-    --scrim-pill: rgba(20, 27, 23, 0.78);
-    --paper-shadow: none;
-    --paper-shadow-pressed: none;
+    /* Superfícies, linhas e tintas (Noite no Tracen — floresta esmeralda noturna) */
+    --canvas: #0C1410;
+    --surface: #131F19;
+    --subsurface: #1A2922;
+    --surface-hover: #22352C;
+    --raised: #22352C;
+    --line: #2A4035;
+    --line-strong: #3C594B;
+    --ink: #EAE7DC;
+    --ink-secondary: #BCC8BC;
+    --ink-muted: #96A79A;
+    --scrim-ink: #EAE7DC;
+    --scrim-pill: rgba(12, 20, 16, 0.84);
+    --paper-shadow: 0 4px 14px -2px rgba(4, 8, 6, 0.44), 0 1px 3px rgba(4, 8, 6, 0.32);
+    --paper-shadow-pressed: 0 2px 6px -1px rgba(4, 8, 6, 0.38), 0 1px 2px rgba(4, 8, 6, 0.28);
 
     /* Acentos semânticos */
-    --turf: #5FCB8C;
-    --turf-solid: #5FCB8C;
-    --turf-on: #11201A;
-    --turf-bg: #1F4132;
+    --turf: #5DD694;
+    --turf-solid: #5DD694;
+    --turf-on: #0C1D14;
+    --turf-bg: #173B2A;
 
-    --sakura: #F08BB0;
-    --sakura-solid: #F08BB0;
-    --sakura-on: #2A0F1B;
-    --sakura-bg: #47263A;
+    --sakura: #F38DB3;
+    --sakura-solid: #F38DB3;
+    --sakura-on: #260D18;
+    --sakura-bg: #442136;
 
-    --gold: #E8B85A;
-    --gold-solid: #E8B85A;
-    --gold-on: #141B17;
-    --gold-bg: #423820;
-    --gold-text: #EDCB6A;
+    --gold: #ECBE5C;
+    --gold-solid: #ECBE5C;
+    --gold-on: #0C1410;
+    --gold-bg: #3F341C;
+    --gold-text: #F4D374;
 
-    --navy: #6DB5E3;
-    --navy-solid: #6DB5E3;
-    --navy-on: #141B17;
+    --navy: #6EC0F2;
+    --navy-solid: #6EC0F2;
+    --navy-on: #0C1410;
 
-    --sky: #6DB5E3;
-    --sky-solid: #6DB5E3;
-    --sky-on: #141B17;
-    --sky-bg: #1F3A4F;
+    --sky: #6EC0F2;
+    --sky-solid: #6EC0F2;
+    --sky-on: #0C1410;
+    --sky-bg: #19364E;
 
-    /* Chips de status e tipos de carta */
-    --stat-speed-bg: #1F3A4F;
-    --stat-speed-text: #7CC4F5;
-    --stat-stamina-bg: #47301D;
-    --stat-stamina-text: #F2A765;
-    --stat-power-bg: #423820;
-    --stat-power-text: #EDCB6A;
-    --stat-guts-bg: #47263A;
-    --stat-guts-text: #F59BBB;
-    --stat-wit-bg: #1F4132;
-    --stat-wit-text: #7FDDA6;
-    --stat-friend-bg: #1F3D34;
-    --stat-friend-text: #7CD6B3;
-    --stat-group-bg: #2E2747;
-    --stat-group-text: #C4B4F5;
+    /* Chips de status e tipos de carta (contraste >= 4.5:1) */
+    --stat-speed-bg: #19364E;
+    --stat-speed-text: #80CBFA;
+    --stat-stamina-bg: #452B19;
+    --stat-stamina-text: #F5AC68;
+    --stat-power-bg: #3F341C;
+    --stat-power-text: #F4D374;
+    --stat-guts-bg: #442136;
+    --stat-guts-text: #F8A1C2;
+    --stat-wit-bg: #173B2A;
+    --stat-wit-text: #7EE4AE;
+    --stat-friend-bg: #173930;
+    --stat-friend-text: #7ADCB9;
+    --stat-group-bg: #2A2346;
+    --stat-group-text: #C9B9FA;
 
-    /* Raridades */
-    --rarity-ssr-bg: #E8B85A;
-    --rarity-ssr-text: #141B17;
-    --rarity-ssr-border: #E8B85A;
-    --rarity-sr-bg: #1B2420;
-    --rarity-sr-text: #EDCB6A;
-    --rarity-sr-border: #E8B85A;
-    --rarity-r-bg: #232E28;
-    --rarity-r-text: #BAC4B8;
-    --rarity-r-border: #46584D;
+    /* Raridades (padrão Umamusume: SSR prismático, SR ouro, R prata) */
+    --rarity-ssr-bg: #F4C44E;
+    --rarity-ssr-text: #121014;
+    --rarity-ssr-border: #FFE184;
+    --rarity-sr-bg: #E8B548;
+    --rarity-sr-text: #14110A;
+    --rarity-sr-border: #F5D47A;
+    --rarity-r-bg: #A0B3C5;
+    --rarity-r-text: #0C1410;
+    --rarity-r-border: #C4D4E3;
 
     /* Acento padrão de cenário */
-    --scn-accent: #5FCB8C;
-    --scn-accent-bg: #1F4132;
-    --scn-accent-on: #11201A;
+    --scn-accent: #5DD694;
+    --scn-accent-bg: #173B2A;
+    --scn-accent-on: #0C1D14;
+  }
+
+  /* Tema 2: Meia-Noite Índigo (safira noturno profundo e sereno) */
+  html[data-theme='midnight'] {
+    color-scheme: dark;
+
+    --canvas: #0B101C;
+    --surface: #121A2B;
+    --subsurface: #19243A;
+    --surface-hover: #22304D;
+    --raised: #22304D;
+    --line: #2B3B5C;
+    --line-strong: #3E537D;
+    --ink: #ECF0FA;
+    --ink-secondary: #BCC7DF;
+    --ink-muted: #98A8C6;
+    --scrim-ink: #ECF0FA;
+    --scrim-pill: rgba(11, 16, 28, 0.86);
+
+    --turf: #56D4A8;
+    --turf-solid: #56D4A8;
+    --turf-on: #0A1D16;
+    --turf-bg: #153B31;
+
+    --sakura: #F48FB9;
+    --sakura-solid: #F48FB9;
+    --sakura-on: #280E1B;
+    --sakura-bg: #46223A;
+
+    --gold: #F0C264;
+    --gold-solid: #F0C264;
+    --gold-on: #0B101C;
+    --gold-bg: #40351F;
+    --gold-text: #F6D57B;
+
+    --navy: #75BEFA;
+    --navy-solid: #75BEFA;
+    --navy-on: #0B101C;
+
+    --sky: #75BEFA;
+    --sky-solid: #75BEFA;
+    --sky-on: #0B101C;
+    --sky-bg: #193758;
+
+    --stat-speed-bg: #193758;
+    --stat-speed-text: #8AD0FF;
+    --stat-stamina-bg: #462D1C;
+    --stat-stamina-text: #F6B170;
+    --stat-power-bg: #40351F;
+    --stat-power-text: #F6D57B;
+    --stat-guts-bg: #46223A;
+    --stat-guts-text: #FAA5C6;
+    --stat-wit-bg: #153B31;
+    --stat-wit-text: #7EE6C1;
+    --stat-friend-bg: #173A3A;
+    --stat-friend-text: #80DFD4;
+    --stat-group-bg: #2B264F;
+    --stat-group-text: #CBBDFC;
+
+    --rarity-ssr-bg: #F4C44E;
+    --rarity-ssr-text: #121014;
+    --rarity-ssr-border: #FFE184;
+    --rarity-sr-bg: #E8B548;
+    --rarity-sr-text: #14110A;
+    --rarity-sr-border: #F5D47A;
+    --rarity-r-bg: #A2B6CC;
+    --rarity-r-text: #0B101C;
+    --rarity-r-border: #C7D7E8;
+
+    --scn-accent: #75BEFA;
+    --scn-accent-bg: #193758;
+    --scn-accent-on: #0B101C;
+  }
+
+  /* Tema 3: Obsidiana Âmbar (grafite quente e bronze dourado) */
+  html[data-theme='obsidian'] {
+    color-scheme: dark;
+
+    --canvas: #110F0E;
+    --surface: #1A1715;
+    --subsurface: #24201C;
+    --surface-hover: #2F2A24;
+    --raised: #2F2A24;
+    --line: #3E3730;
+    --line-strong: #554C42;
+    --ink: #F0EAE0;
+    --ink-secondary: #CCC2B5;
+    --ink-muted: #A99E91;
+    --scrim-ink: #F0EAE0;
+    --scrim-pill: rgba(17, 15, 14, 0.86);
+
+    --turf: #6BD192;
+    --turf-solid: #6BD192;
+    --turf-on: #101E15;
+    --turf-bg: #1D3D2C;
+
+    --sakura: #F28DAA;
+    --sakura-solid: #F28DAA;
+    --sakura-on: #280F18;
+    --sakura-bg: #482434;
+
+    --gold: #F0BE5C;
+    --gold-solid: #F0BE5C;
+    --gold-on: #110F0E;
+    --gold-bg: #45371E;
+    --gold-text: #F6D57A;
+
+    --navy: #78BEEA;
+    --navy-solid: #78BEEA;
+    --navy-on: #110F0E;
+
+    --sky: #78BEEA;
+    --sky-solid: #78BEEA;
+    --sky-on: #110F0E;
+    --sky-bg: #1D384E;
+
+    --stat-speed-bg: #1D384E;
+    --stat-speed-text: #88CCF6;
+    --stat-stamina-bg: #492E1A;
+    --stat-stamina-text: #F6B16C;
+    --stat-power-bg: #45371E;
+    --stat-power-text: #F6D57A;
+    --stat-guts-bg: #482434;
+    --stat-guts-text: #FAA2BC;
+    --stat-wit-bg: #1D3D2C;
+    --stat-wit-text: #87E5AD;
+    --stat-friend-bg: #1D3C34;
+    --stat-friend-text: #83DEC0;
+    --stat-group-bg: #332746;
+    --stat-group-text: #CFBBF8;
+
+    --rarity-ssr-bg: #F4C44E;
+    --rarity-ssr-text: #121014;
+    --rarity-ssr-border: #FFE184;
+    --rarity-sr-bg: #E8B548;
+    --rarity-sr-text: #14110A;
+    --rarity-sr-border: #F5D47A;
+    --rarity-r-bg: #A8B4C0;
+    --rarity-r-text: #110F0E;
+    --rarity-r-border: #CDD7E0;
+
+    --scn-accent: #F0BE5C;
+    --scn-accent-bg: #45371E;
+    --scn-accent-on: #110F0E;
+  }
+
+  /* Tema 4: Abismo Profundo (OLED violeta-grafite profundo e acentos joia) */
+  html[data-theme='abyss'] {
+    color-scheme: dark;
+
+    --canvas: #08090E;
+    --surface: #0F1119;
+    --subsurface: #161924;
+    --surface-hover: #1F2333;
+    --raised: #1F2333;
+    --line: #292E42;
+    --line-strong: #3B425E;
+    --ink: #E8ECF5;
+    --ink-secondary: #B7C0D4;
+    --ink-muted: #93A0B8;
+    --scrim-ink: #E8ECF5;
+    --scrim-pill: rgba(8, 9, 14, 0.88);
+
+    --turf: #58D19A;
+    --turf-solid: #58D19A;
+    --turf-on: #091A12;
+    --turf-bg: #133427;
+
+    --sakura: #F28AB6;
+    --sakura-solid: #F28AB6;
+    --sakura-on: #240C17;
+    --sakura-bg: #401E34;
+
+    --gold: #ECC062;
+    --gold-solid: #ECC062;
+    --gold-on: #08090E;
+    --gold-bg: #3A301A;
+    --gold-text: #F4D378;
+
+    --navy: #72BCFA;
+    --navy-solid: #72BCFA;
+    --navy-on: #08090E;
+
+    --sky: #72BCFA;
+    --sky-solid: #72BCFA;
+    --sky-on: #08090E;
+    --sky-bg: #16324E;
+
+    --stat-speed-bg: #16324E;
+    --stat-speed-text: #86CCFF;
+    --stat-stamina-bg: #402917;
+    --stat-stamina-text: #F5AC6A;
+    --stat-power-bg: #3A301A;
+    --stat-power-text: #F4D378;
+    --stat-guts-bg: #401E34;
+    --stat-guts-text: #F9A0C6;
+    --stat-wit-bg: #133427;
+    --stat-wit-text: #7BE4B2;
+    --stat-friend-bg: #143232;
+    --stat-friend-text: #7BDCD0;
+    --stat-group-bg: #272148;
+    --stat-group-text: #C9B9FC;
+
+    --rarity-ssr-bg: #F4C44E;
+    --rarity-ssr-text: #121014;
+    --rarity-ssr-border: #FFE184;
+    --rarity-sr-bg: #E8B548;
+    --rarity-sr-text: #14110A;
+    --rarity-sr-border: #F5D47A;
+    --rarity-r-bg: #A0B3C6;
+    --rarity-r-text: #08090E;
+    --rarity-r-border: #C4D4E4;
+
+    --scn-accent: #F28AB6;
+    --scn-accent-bg: #401E34;
+    --scn-accent-on: #240C17;
   }
 
   /* ==========================================================================
-     Acentos por cenário ([data-scenario="..."]) — derivados dos 5 banners
+     Acentos por cenário ([data-scenario="..."]) — otimizados para temas dark
      ========================================================================== */
   [data-scenario='scenario_grandmasters'],
   [data-scenario='grandmasters'] {
-    --scn-accent: #924D05;
-    --scn-accent-bg: #FDF2DE;
-    --scn-accent-on: #FFFFFF;
-  }
-  html.dark [data-scenario='scenario_grandmasters'],
-  html.dark [data-scenario='grandmasters'],
-  .tracen-dark [data-scenario='scenario_grandmasters'],
-  .tracen-dark [data-scenario='grandmasters'] {
     --scn-accent: #E8B85A;
     --scn-accent-bg: #423820;
     --scn-accent-on: #141B17;
@@ -183,14 +318,6 @@
 
   [data-scenario='scenario_grand_live'],
   [data-scenario='grand_live'] {
-    --scn-accent: #8B2282;
-    --scn-accent-bg: #F8E8F7;
-    --scn-accent-on: #FFFFFF;
-  }
-  html.dark [data-scenario='scenario_grand_live'],
-  html.dark [data-scenario='grand_live'],
-  .tracen-dark [data-scenario='scenario_grand_live'],
-  .tracen-dark [data-scenario='grand_live'] {
     --scn-accent: #DE95DA;
     --scn-accent-bg: #3A243B;
     --scn-accent-on: #141B17;
@@ -198,14 +325,6 @@
 
   [data-scenario='scenario_mnt'],
   [data-scenario='trackblazer'] {
-    --scn-accent: #A8350E;
-    --scn-accent-bg: #FCECE4;
-    --scn-accent-on: #FFFFFF;
-  }
-  html.dark [data-scenario='scenario_mnt'],
-  html.dark [data-scenario='trackblazer'],
-  .tracen-dark [data-scenario='scenario_mnt'],
-  .tracen-dark [data-scenario='trackblazer'] {
     --scn-accent: #F09C75;
     --scn-accent-bg: #45291E;
     --scn-accent-on: #141B17;
@@ -213,14 +332,6 @@
 
   [data-scenario='scenario_unity_cup'],
   [data-scenario='unity_cup'] {
-    --scn-accent: #0B6684;
-    --scn-accent-bg: #E1F4FA;
-    --scn-accent-on: #FFFFFF;
-  }
-  html.dark [data-scenario='scenario_unity_cup'],
-  html.dark [data-scenario='unity_cup'],
-  .tracen-dark [data-scenario='scenario_unity_cup'],
-  .tracen-dark [data-scenario='unity_cup'] {
     --scn-accent: #6DC7E8;
     --scn-accent-bg: #1B3844;
     --scn-accent-on: #141B17;
@@ -228,14 +339,6 @@
 
   [data-scenario='scenario_ura'],
   [data-scenario='ura_finale'] {
-    --scn-accent: #B91C5C;
-    --scn-accent-bg: #FBE4EE;
-    --scn-accent-on: #FFFFFF;
-  }
-  html.dark [data-scenario='scenario_ura'],
-  html.dark [data-scenario='ura_finale'],
-  .tracen-dark [data-scenario='scenario_ura'],
-  .tracen-dark [data-scenario='ura_finale'] {
     --scn-accent: #F08BB0;
     --scn-accent-bg: #47263A;
     --scn-accent-on: #2A0F1B;
@@ -294,22 +397,177 @@
     image-rendering: pixelated;
   }
 
-  /* Faixa de pista no cabeçalho (CSS puro, sem imagem) */
+  /* Fundo inspirado na UI do Umamusume (listras diagonais sutis + textura pontilhada + iluminação de estádio) */
+  .uma-app-canvas {
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(
+        ellipse 58% 38% at 14% 0%,
+        color-mix(in srgb, var(--turf) 11%, transparent) 0%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 48% 34% at 88% 10%,
+        color-mix(in srgb, var(--sakura) 7.5%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 56% 32% at 52% 100%,
+        color-mix(in srgb, var(--gold) 6.5%, transparent) 0%,
+        transparent 74%
+      ),
+      radial-gradient(
+        color-mix(in srgb, var(--ink-muted) 9%, transparent) 1px,
+        transparent 1px
+      ),
+      repeating-linear-gradient(
+        -32deg,
+        transparent 0px,
+        transparent 34px,
+        color-mix(in srgb, var(--line) 22%, transparent) 34px,
+        color-mix(in srgb, var(--line) 22%, transparent) 35px,
+        transparent 35px,
+        transparent 70px,
+        color-mix(in srgb, var(--turf) 3.5%, transparent) 70px,
+        color-mix(in srgb, var(--turf) 3.5%, transparent) 80px
+      );
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      28px 28px,
+      auto;
+    background-attachment: fixed;
+  }
+
+  html[data-theme='midnight'] .uma-app-canvas {
+    background-image:
+      radial-gradient(
+        ellipse 58% 38% at 14% 0%,
+        color-mix(in srgb, var(--sky) 12%, transparent) 0%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 48% 34% at 88% 10%,
+        color-mix(in srgb, var(--turf) 7.5%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 56% 32% at 52% 100%,
+        color-mix(in srgb, var(--sakura) 6.5%, transparent) 0%,
+        transparent 74%
+      ),
+      radial-gradient(
+        color-mix(in srgb, var(--ink-muted) 9%, transparent) 1px,
+        transparent 1px
+      ),
+      repeating-linear-gradient(
+        -32deg,
+        transparent 0px,
+        transparent 34px,
+        color-mix(in srgb, var(--line) 22%, transparent) 34px,
+        color-mix(in srgb, var(--line) 22%, transparent) 35px,
+        transparent 35px,
+        transparent 70px,
+        color-mix(in srgb, var(--sky) 3.5%, transparent) 70px,
+        color-mix(in srgb, var(--sky) 3.5%, transparent) 80px
+      );
+  }
+
+  html[data-theme='obsidian'] .uma-app-canvas {
+    background-image:
+      radial-gradient(
+        ellipse 58% 38% at 14% 0%,
+        color-mix(in srgb, var(--gold) 11%, transparent) 0%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 48% 34% at 88% 10%,
+        color-mix(in srgb, var(--stat-stamina-text) 7.5%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 56% 32% at 52% 100%,
+        color-mix(in srgb, var(--turf) 5.5%, transparent) 0%,
+        transparent 74%
+      ),
+      radial-gradient(
+        color-mix(in srgb, var(--ink-muted) 9%, transparent) 1px,
+        transparent 1px
+      ),
+      repeating-linear-gradient(
+        -32deg,
+        transparent 0px,
+        transparent 34px,
+        color-mix(in srgb, var(--line) 22%, transparent) 34px,
+        color-mix(in srgb, var(--line) 22%, transparent) 35px,
+        transparent 35px,
+        transparent 70px,
+        color-mix(in srgb, var(--gold) 3.5%, transparent) 70px,
+        color-mix(in srgb, var(--gold) 3.5%, transparent) 80px
+      );
+  }
+
+  html[data-theme='abyss'] .uma-app-canvas {
+    background-image:
+      radial-gradient(
+        ellipse 58% 38% at 14% 0%,
+        color-mix(in srgb, var(--sakura) 10%, transparent) 0%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 48% 34% at 88% 10%,
+        color-mix(in srgb, var(--sky) 7.5%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 56% 32% at 52% 100%,
+        color-mix(in srgb, var(--turf) 5.5%, transparent) 0%,
+        transparent 74%
+      ),
+      radial-gradient(
+        color-mix(in srgb, var(--ink-muted) 8.5%, transparent) 1px,
+        transparent 1px
+      ),
+      repeating-linear-gradient(
+        -32deg,
+        transparent 0px,
+        transparent 34px,
+        color-mix(in srgb, var(--line) 20%, transparent) 34px,
+        color-mix(in srgb, var(--line) 20%, transparent) 35px,
+        transparent 35px,
+        transparent 70px,
+        color-mix(in srgb, var(--sakura) 3.2%, transparent) 70px,
+        color-mix(in srgb, var(--sakura) 3.2%, transparent) 80px
+      );
+  }
+
+  .uma-bg-float {
+    animation: umaBgFloat 6.5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .uma-bg-float-slow {
+    animation: umaBgFloat 9s ease-in-out infinite reverse;
+    transform-origin: center;
+  }
+
+  /* Cabeçalho limpo sem linhas horizontais com elevação sutil */
   .tracen-track-header {
-    background-color: var(--surface);
-    background-image: repeating-linear-gradient(
-      180deg,
-      transparent 0px,
-      transparent 13px,
-      var(--line) 13px,
-      var(--line) 14px
-    );
+    background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
+    box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.42);
   }
 
   /* Flâmula recortada */
   .tracen-pennant {
     clip-path: polygon(0 0, 100% 0, 86% 50%, 100% 100%, 0 100%);
+  }
+
+  /* Destaque prismático de raridade SSR (estilo Umamusume) */
+  .uma-rarity-ssr {
+    background: linear-gradient(115deg, #F59EC4 0%, #F7D16C 52%, #7CDFD4 100%);
   }
 
   /* Scrim legível sobre banners de cenário (sem blur, contraste >= 4,5:1) */
@@ -322,13 +580,21 @@
     );
   }
 
-  /* Overlay semântico para modais (sem #000/#FFF) */
+  /* Overlay semântico para modais + entrada fluida rápida */
   .tracen-modal-backdrop {
     background-color: rgba(20, 27, 23, 0.56);
+    backdrop-filter: blur(4px);
+    animation: tracenBackdropIn 150ms ease-out;
   }
   html.dark .tracen-modal-backdrop,
   .tracen-dark .tracen-modal-backdrop {
-    background-color: rgba(12, 17, 14, 0.74);
+    background-color: rgba(10, 14, 12, 0.72);
+  }
+  .tracen-modal-backdrop > div {
+    box-shadow:
+      0 22px 48px -12px rgba(0, 0, 0, 0.68),
+      0 6px 18px -4px rgba(0, 0, 0, 0.45);
+    animation: tracenModalPop 190ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* Acento restrito de cenário: linha sob título e links */
@@ -353,9 +619,22 @@
     animation: tracenTrackPulse 1.4s ease-in-out infinite;
   }
 
-  /* Transição curta de opacidade na troca de abas */
+  /* Transição curta e fluida na troca de abas */
   .tracen-tab-panel {
-    animation: tracenTabFade 180ms ease-out;
+    animation: tracenTabFade 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Abertura fluida de gavetas e menus suspensos */
+  .tracen-drawer-body {
+    animation: tracenDrawerIn 170ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tracen-menu-pop {
+    box-shadow:
+      0 14px 32px -6px rgba(0, 0, 0, 0.58),
+      0 4px 10px -2px rgba(0, 0, 0, 0.4);
+    animation: tracenMenuPop 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top right;
   }
 
   /* Pétalas de sakura decorativas (<= 6 elementos, transform + opacity) */
@@ -380,9 +659,65 @@
 @keyframes tracenTabFade {
   from {
     opacity: 0;
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tracenBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tracenModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tracenDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tracenMenuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes umaBgFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.34;
   }
 }
 
@@ -468,6 +803,39 @@
 
   .tracen-no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Contorno pixel art (stroke), sombreado limpo e saturação calibrada para combinar com carot/labs e os 4 temas */
+  .uma-brand-carrot {
+    image-rendering: pixelated;
+    filter: saturate(0.74) brightness(1.08) contrast(0.95) drop-shadow(1px 0 0 var(--canvas))
+      drop-shadow(-1px 0 0 var(--canvas)) drop-shadow(0 1px 0 var(--canvas))
+      drop-shadow(0 -1px 0 var(--canvas)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+  }
+
+  html[data-theme='midnight'] .uma-brand-carrot {
+    filter: saturate(0.72) brightness(1.09) contrast(0.94) hue-rotate(-3deg)
+      drop-shadow(1px 0 0 var(--canvas)) drop-shadow(-1px 0 0 var(--canvas))
+      drop-shadow(0 1px 0 var(--canvas)) drop-shadow(0 -1px 0 var(--canvas))
+      drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+  }
+
+  html[data-theme='obsidian'] .uma-brand-carrot {
+    filter: saturate(0.78) brightness(1.08) contrast(0.96)
+      drop-shadow(1px 0 0 var(--canvas)) drop-shadow(-1px 0 0 var(--canvas))
+      drop-shadow(0 1px 0 var(--canvas)) drop-shadow(0 -1px 0 var(--canvas))
+      drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+  }
+
+  html[data-theme='abyss'] .uma-brand-carrot {
+    filter: saturate(0.7) brightness(1.07) contrast(0.95) hue-rotate(-5deg)
+      drop-shadow(1px 0 0 var(--canvas)) drop-shadow(-1px 0 0 var(--canvas))
+      drop-shadow(0 1px 0 var(--canvas)) drop-shadow(0 -1px 0 var(--canvas))
+      drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+  }
+
+  .uma-brand-wordmark {
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
   }
 }
 

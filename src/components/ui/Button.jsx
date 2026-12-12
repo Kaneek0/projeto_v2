@@ -15,7 +15,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-pill font-bold whitespace-nowrap transition-transform disabled:opacity-50 disabled:cursor-not-allowed ${variantClass} ${sizeClass} ${className}`.trim()}
+      className={`inline-flex items-center justify-center rounded-pill font-bold whitespace-nowrap transition-all duration-150 ease-out hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 ${variantClass} ${sizeClass} ${className}`.trim()}
       {...rest}
     >
       {children}

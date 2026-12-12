@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09",
+  "source": "Complemento de Unique Effects condicionais/escaláveis (GameTora / master.mdb) não exportados numericamente pelo UmaTools (effectId >= 100)",
+  "cards": {
+    "card_30134": {
+      "name": "Mejiro Ramonu (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "scalingSkills",
+      "uptimeKey": "scalingSkills",
+      "effects": { "trainingBonus": 20 },
+      "note": "Até +20% Training Effectiveness conforme diversidade de skills de velocidade/atributos (Effect #116)."
+    },
+    "card_30107": {
+      "name": "Maruzensky (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "scalingTrainings",
+      "uptimeKey": "scalingTrainings",
+      "effects": { "trainingBonus": 20 },
+      "note": "Até +20% Training Effectiveness após 5 treinos de Speed (Effect #111)."
+    },
+    "card_30086": {
+      "name": "Narita Top Road (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "scalingFans",
+      "uptimeKey": "scalingFans",
+      "effects": { "trainingBonus": 20 },
+      "note": "Até +20% Training Effectiveness escalando com número de fãs (Effect #104)."
+    },
+    "card_30101": {
+      "name": "Agnes Tachyon (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond100",
+      "uptimeKey": "bond100",
+      "effects": { "statBonus": { "Speed": 2 } },
+      "note": "+2 Speed Bonus com bond >= 100 (Effect #101)."
+    },
+    "card_30118": {
+      "name": "Symboli Kris S (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "statBonus": { "Stamina": 3 } },
+      "note": "+3 Stamina Bonus com bond >= 80 (Effect #101)."
+    },
+    "card_30125": {
+      "name": "Sakura Laurel (SSR)",
+      "unlockLevel": 40,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 15, "statBonus": { "Stamina": 1 } },
+      "note": "Desbloqueia no Lv 40 (2LB+): +15% Training Effectiveness e bônus de Stamina com bond >= 80 (Effect #101)."
+    },
+    "card_30114": {
+      "name": "Daiichi Ruby (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10, "statBonus": { "Power": 2 } },
+      "note": "+2 Power Bonus e bônus de treino com bond >= 80 (Effect #101)."
+    },
+    "card_30130": {
+      "name": "K.S.Miracle (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10, "statBonus": { "Speed": 1, "Power": 1 } },
+      "note": "+1 Speed / +1 Power Bonus e treino com bond >= 80 (Effect #101)."
+    },
+    "card_30136": {
+      "name": "Symboli Kris S (SSR)",
+      "unlockLevel": 40,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10, "statBonus": { "Power": 2, "Guts": 1 } },
+      "note": "Desbloqueia no Lv 40 (2LB+): bônus de Power/Guts e treino com bond >= 80 (Effect #101)."
+    },
+    "card_30126": {
+      "name": "Yamanin Zephyr (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10, "statBonus": { "Speed": 1, "Guts": 1 } },
+      "note": "Bônus de Speed/Guts e treino com bond >= 80 (Effect #101)."
+    },
+    "card_30135": {
+      "name": "Katsuragi Ace (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10, "statBonus": { "Speed": 2 } },
+      "note": "+2 Speed Bonus e treino com bond >= 80 (Effect #101)."
+    },
+    "card_30137": {
+      "name": "Ancestors & Guides (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond100",
+      "uptimeKey": "bond100",
+      "effects": { "trainingBonus": 15, "energyCostReduction": 10, "failureProtection": 10 },
+      "note": "Bônus condicional de Group card (Three Goddesses) com bond alto (Effect #101)."
+    },
+    "card_30097": {
+      "name": "Mr. C.B. (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "statBonus": { "Speed": 1, "Wisdom": 1 } },
+      "note": "Bônus condicional de Speed/Wit com bond >= 80."
+    },
+    "card_30116": {
+      "name": "Daitaku Helios (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "statBonus": { "Power": 2 } },
+      "note": "+2 Power Bonus condicional com bond >= 80."
+    },
+    "card_30079": {
+      "name": "Meisho Doto (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10, "statBonus": { "Stamina": 1 } },
+      "note": "Bônus condicional de treino e Stamina com bond >= 80."
+    },
+    "card_30087": {
+      "name": "Mejiro Bright (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10, "statBonus": { "Stamina": 2 } },
+      "note": "Bônus condicional de treino e Stamina com bond >= 80."
+    },
+    "card_30094": {
+      "name": "Bamboo Memory (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 15 },
+      "note": "+15% Training Effectiveness condicional com bond >= 80."
+    },
+    "card_30078": {
+      "name": "Matikanefukukitaru (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "alwaysActive",
+      "uptimeKey": "alwaysActive",
+      "effects": { "trainingBonus": 10, "initialStatGauge": 15 },
+      "note": "Bônus inicial de todos os atributos e treino."
+    },
+    "card_30121": {
+      "name": "Mihono Bourbon (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "bond80",
+      "uptimeKey": "bond80",
+      "effects": { "trainingBonus": 10 },
+      "note": "[U & Me] +10% Training Effectiveness com bond >= 80."
+    },
+    "card_30083": {
+      "name": "Sakura Bakushin O (SSR)",
+      "unlockLevel": 30,
+      "conditionType": "roamingBond80",
+      "uptimeKey": "roamingBond80",
+      "effects": { "trainingBonus": 20 },
+      "note": "[Super! Sonic! Flower Power!] +20% Training Effectiveness fora do próprio treino com bond >= 80."
+    },
+    "card_30066": {
+      "name": "Mihono Bourbon (SSR)",
+      "unlockLevel": 40,
+      "conditionType": "alwaysActive",
+      "uptimeKey": "alwaysActive",
+      "effects": { "trainingBonus": 5, "initialStatGauge": 20 },
+      "note": "[Halloween] +5% Training Effectiveness e +20 Initial Speed desbloqueados no Lv 40."
+    }
+  }
+}

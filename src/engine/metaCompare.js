@@ -10,12 +10,33 @@ export function findExplicitMetaEntry({
   distance,
   style,
   goalMode = 'career',
+  umaId = null,
 } = {}) {
   const entries = Array.isArray(metaDecksData?.entries) ? metaDecksData.entries : [];
   if (entries.length === 0) return null;
+  if (umaId) {
+    const exactUma =
+      entries.find(
+        (e) =>
+          e.umaId === umaId &&
+          e.scenarioId === scenarioId &&
+          e.distance === distance &&
+          e.style === style &&
+          (e.goalMode || 'career') === goalMode
+      ) ||
+      entries.find(
+        (e) =>
+          e.umaId === umaId &&
+          e.scenarioId === scenarioId &&
+          e.distance === distance &&
+          (e.goalMode || 'career') === goalMode
+      );
+    if (exactUma) return exactUma;
+  }
   return (
     entries.find(
       (e) =>
+        !e.umaId &&
         e.scenarioId === scenarioId &&
         e.distance === distance &&
         e.style === style &&
@@ -23,6 +44,7 @@ export function findExplicitMetaEntry({
     ) ||
     entries.find(
       (e) =>
+        !e.umaId &&
         e.scenarioId === scenarioId &&
         e.distance === distance &&
         (e.goalMode || 'career') === goalMode
@@ -58,17 +80,21 @@ export function compareToMeta(deck, explicitMetaOrContext = null, options = {}) 
   const uma = umaId && repo ? repo.getUma(umaId) : null;
 
   // Determina se foi passada entrada explícita direta ou busca no meta_decks.json
+  const forceAppFallback = Boolean(options.forceAppFallback);
   const looksLikeExplicitEntry = Boolean(
-    explicitMetaOrContext &&
+    !forceAppFallback &&
+      explicitMetaOrContext &&
       (Array.isArray(explicitMetaOrContext.keyCardIds) ||
         Array.isArray(explicitMetaOrContext.cards)) &&
       explicitMetaOrContext.sourceMode !== 'app_ideal_fallback' &&
       !explicitMetaOrContext.isAppFallback
   );
 
-  let explicitEntry = looksLikeExplicitEntry
-    ? explicitMetaOrContext
-    : findExplicitMetaEntry({ scenarioId, distance, style, goalMode });
+  let explicitEntry = forceAppFallback
+    ? null
+    : looksLikeExplicitEntry
+      ? explicitMetaOrContext
+      : findExplicitMetaEntry({ scenarioId, distance, style, goalMode, umaId });
 
   let sourceMode = 'explicit_meta';
   let sourceLabel = 'Meta de referência';
@@ -149,7 +175,14 @@ export function compareToMeta(deck, explicitMetaOrContext = null, options = {}) 
     }
 
     const ownedCopy = ownedById.get(cid) || null;
+    const curatedAltSet = new Set(explicitEntry?.alternativeCardIds || []);
     const sameTypeBestAlt =
+      scoredOwnedPool.find(
+        (sc) =>
+          sc.master.cardType === cardType &&
+          curatedAltSet.has(sc.cardId) &&
+          !deckCardIds.has(sc.cardId)
+      ) ||
       scoredOwnedPool.find((sc) => sc.master.cardType === cardType && !deckCardIds.has(sc.cardId)) ||
       scoredOwnedPool.find((sc) => sc.master.cardType === cardType) ||
       null;

@@ -73,6 +73,7 @@ describe('Consistência do meta, Worker do Team Trials e Penalidade de duplicata
             surface: 'Turf',
             goalMode: 'career',
             ownedCards: inventory.ownedCards,
+            forceAppFallback: true,
           });
 
           expect(comp.sourceMode).toBe('app_ideal_fallback');
@@ -123,6 +124,7 @@ describe('Consistência do meta, Worker do Team Trials e Penalidade de duplicata
         distance: 'Mile',
         style: 'FrontRunner',
         ownedCards: inventory.ownedCards,
+        forceAppFallback: true,
       });
 
       expect(comp.sourceMode).toBe('app_ideal_fallback');

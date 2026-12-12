@@ -6,6 +6,7 @@ import {
   SupportCardStatsStrip,
 } from '../GameVisuals';
 import SectionDrawer from '../SectionDrawer';
+import { getSupportCardLevel } from '../gameVisualHelpers';
 import { Panel, ProgressTrack } from '../ui';
 
 const MATCH_STATUS_BADGE = {
@@ -138,7 +139,7 @@ export default function ArenaMetaCompareTab({
                             </span>
                           </div>
                           <span className="text-2xs font-extrabold text-turf shrink-0">
-                            Fit {sl.suitabilityScore}%
+                            Afinidade {sl.suitabilityScore}%
                           </span>
                         </div>
                       );
@@ -175,7 +176,7 @@ export default function ArenaMetaCompareTab({
                         </span>
                       </div>
                       <span className="text-2xs font-extrabold text-gold-text shrink-0">
-                        Fit {mu.suitability}%
+                        Afinidade {mu.suitability}%
                       </span>
                     </div>
                   ))}
@@ -244,9 +245,18 @@ export default function ArenaMetaCompareTab({
                                 <div className="text-2xs text-ink-secondary">
                                   {pair.myCard.isRental
                                     ? 'Empréstimo MLB'
-                                    : pair.myCard.uncapLevel === 4
-                                      ? 'MLB'
-                                      : `${pair.myCard.uncapLevel}LB`}{' '}
+                                    : (() => {
+                                        const { level, lbCap } = getSupportCardLevel(
+                                          pair.myCard.master?.rarity || 'SR',
+                                          pair.myCard.uncapLevel,
+                                          pair.myCard.cardLevel
+                                        );
+                                        const lbLabel =
+                                          pair.myCard.uncapLevel === 4
+                                            ? 'MLB'
+                                            : `${pair.myCard.uncapLevel}LB`;
+                                        return level < lbCap ? `${lbLabel} Lv${level}` : lbLabel;
+                                      })()}{' '}
                                   · {pair.myCard.trainingScore} pts
                                 </div>
                               </div>

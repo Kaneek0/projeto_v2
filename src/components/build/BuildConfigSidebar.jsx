@@ -261,7 +261,7 @@ export default function BuildConfigSidebar({
           }}
           className="w-full"
         >
-          Aplicar Melhor Fit ({activeAnalysis.verdict.bestFit.surface} ·{' '}
+          Aplicar Melhor Afinidade ({activeAnalysis.verdict.bestFit.surface} ·{' '}
           {activeAnalysis.verdict.bestFit.distance} ·{' '}
           {activeAnalysis.verdict.bestFit.styleLabel})
         </Button>

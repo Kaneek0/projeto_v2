@@ -4,7 +4,7 @@ exports[`assembleDeckFromStrategy e cardConflictsWithUsedChars (caracterização
 {
   "cardIds": [
     {
-      "cardId": "card_30005",
+      "cardId": "card_30003",
       "cardType": undefined,
       "isRental": false,
     },
@@ -14,7 +14,7 @@ exports[`assembleDeckFromStrategy e cardConflictsWithUsedChars (caracterização
       "isRental": false,
     },
     {
-      "cardId": "card_30003",
+      "cardId": "card_30010",
       "cardType": undefined,
       "isRental": false,
     },
@@ -24,18 +24,18 @@ exports[`assembleDeckFromStrategy e cardConflictsWithUsedChars (caracterização
       "isRental": false,
     },
     {
-      "cardId": "card_30010",
+      "cardId": "card_30005",
       "cardType": undefined,
       "isRental": false,
     },
     {
-      "cardId": "card_30028",
+      "cardId": "card_30137",
       "cardType": undefined,
       "isRental": true,
     },
   ],
-  "deckScore": 1704,
-  "skillSynergyScore": 425,
-  "trainingScore": 1251,
+  "deckScore": 1749,
+  "skillSynergyScore": 325,
+  "trainingScore": 1142,
 }
 `;

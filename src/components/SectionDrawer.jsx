@@ -47,19 +47,21 @@ export default function SectionDrawer({
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              {icon && <span className="shrink-0 flex items-center">{icon}</span>}
-              <span
-                title={typeof title === 'string' ? title : undefined}
-                className="text-sm font-display font-extrabold text-ink line-clamp-2 sm:truncate leading-snug"
-              >
-                {title}
+              <span className="inline-flex items-center gap-1.5 min-w-0">
+                {icon && <span className="shrink-0 flex items-center">{icon}</span>}
+                <span
+                  title={typeof title === 'string' ? title : undefined}
+                  className="text-sm font-display font-extrabold text-ink line-clamp-2 sm:truncate leading-snug"
+                >
+                  {title}
+                </span>
               </span>
               {summary && (
                 <>
-                  <span aria-hidden="true" className="text-ink-muted text-xs">
+                  <span aria-hidden="true" className="hidden sm:inline text-ink-muted text-xs">
                     ·
                   </span>
-                  <span className="text-xs font-semibold text-ink-secondary truncate max-w-full">
+                  <span className="basis-full sm:basis-auto text-xs font-semibold text-ink-secondary truncate max-w-full">
                     {summary}
                   </span>
                 </>
@@ -86,7 +88,7 @@ export default function SectionDrawer({
         </div>
       </div>
 
-      {isOpen && <div className={bodyPadClass}>{children}</div>}
+      {isOpen && <div className={`${bodyPadClass} tracen-drawer-body`}>{children}</div>}
     </>
   );
 

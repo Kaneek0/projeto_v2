@@ -1,74 +1,67 @@
 import { useState, useEffect, useCallback } from 'react';
 
 export const THEME_STORAGE_KEY = 'umaoptima_theme';
-export const THEME_MODES = ['system', 'light', 'dark'];
+export const THEME_MODES = ['tracen', 'midnight', 'obsidian', 'abyss'];
 
-function normalizeThemeMode(value) {
-  if (value === 'dark' || value === 'light') return value;
-  return 'system';
+export const THEME_META = {
+  tracen: {
+    id: 'tracen',
+    shortLabel: 'Tracen',
+    label: 'Noite no Tracen',
+    description: 'Verde floresta profundo',
+  },
+  midnight: {
+    id: 'midnight',
+    shortLabel: 'Índigo',
+    label: 'Meia-Noite Índigo',
+    description: 'Azul noturno profundo',
+  },
+  obsidian: {
+    id: 'obsidian',
+    shortLabel: 'Obsidiana',
+    label: 'Obsidiana Âmbar',
+    description: 'Grafite quente profundo',
+  },
+  abyss: {
+    id: 'abyss',
+    shortLabel: 'Abismo',
+    label: 'Abismo Profundo',
+    description: 'Ultra escuro suave (OLED)',
+  },
+};
+
+export function normalizeThemeMode(value) {
+  if (THEME_MODES.includes(value)) return value;
+  return 'tracen';
 }
 
 function readSavedThemeMode() {
   try {
     return normalizeThemeMode(localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
-    return 'system';
+    return 'tracen';
   }
-}
-
-function readSystemPrefersDark() {
-  try {
-    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-  } catch {
-    // matchMedia indisponível
-  }
-  return false;
 }
 
 export function useTheme() {
   const [themeMode, setThemeModeState] = useState(readSavedThemeMode);
-  const [systemPrefersDark, setSystemPrefersDark] = useState(readSystemPrefersDark);
-
-  const isDarkMode = themeMode === 'system' ? systemPrefersDark : themeMode === 'dark';
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.toggle('dark', isDarkMode);
+    root.classList.add('dark');
+    root.dataset.theme = themeMode;
     root.dataset.themeMode = themeMode;
     try {
-      if (themeMode === 'system') {
-        localStorage.removeItem(THEME_STORAGE_KEY);
-      } else {
-        localStorage.setItem(THEME_STORAGE_KEY, themeMode);
-      }
+      localStorage.setItem(THEME_STORAGE_KEY, themeMode);
     } catch {
       // armazenamento indisponível
     }
-  }, [themeMode, isDarkMode]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (event) => setSystemPrefersDark(Boolean(event.matches));
-
-    if (typeof media.addEventListener === 'function') {
-      media.addEventListener('change', onChange);
-      return () => media.removeEventListener('change', onChange);
-    }
-    if (typeof media.addListener === 'function') {
-      media.addListener(onChange);
-      return () => media.removeListener(onChange);
-    }
-    return undefined;
-  }, []);
+  }, [themeMode]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const syncFromStorage = () => {
       setThemeModeState(readSavedThemeMode());
-      setSystemPrefersDark(readSystemPrefersDark());
     };
     window.addEventListener('carotlabs-theme-sync', syncFromStorage);
     window.addEventListener('storage', syncFromStorage);
@@ -89,16 +82,12 @@ export function useTheme() {
     });
   }, []);
 
-  const setIsDarkMode = useCallback((nextDark) => {
-    setThemeModeState(nextDark ? 'dark' : 'light');
-  }, []);
-
   return {
     themeMode,
+    themeMeta: THEME_META[themeMode] || THEME_META.tracen,
     setThemeMode,
     cycleTheme,
-    isDarkMode,
-    setIsDarkMode,
+    isDarkMode: true,
     toggleTheme: cycleTheme,
   };
 }

@@ -327,14 +327,14 @@ export default function ScenarioGuideTab({
                 aria-pressed={isSelected}
                 data-scenario={sc.id}
                 onClick={() => setSelectedScenarioId(sc.id)}
-                className={`text-left rounded-card border overflow-hidden transition-transform active:translate-y-[1px] flex flex-col justify-between ${
+                className={`group text-left rounded-card border border-b-[3px] overflow-hidden transition-colors flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-surface border-scn-accent border-b-[3px] shadow-paper-pressed'
+                    ? 'bg-surface border-scn-accent shadow-paper-pressed'
                     : 'bg-subsurface border-line hover:border-line-strong hover:bg-surface'
                 }`}
               >
                 {bannerImg && (
-                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-subsurface">
+                  <div className="relative isolate w-full aspect-[4/3] overflow-hidden bg-subsurface">
                     <img
                       src={bannerImg}
                       alt={g?.shortName || sc.name}
@@ -342,13 +342,16 @@ export default function ScenarioGuideTab({
                       onError={() =>
                         setFailedImgSrcs((prev) => ({ ...prev, [bannerImg]: true }))
                       }
-                      className={`relative z-10 w-full h-full object-cover object-top transition-transform duration-200 ${
-                        isSelected ? 'scale-105' : 'hover:scale-105'
+                      className={`relative z-0 w-full h-full object-cover object-top transition-transform duration-200 ${
+                        isSelected ? 'scale-105' : 'group-hover:scale-105'
                       }`}
                     />
-                    <div className="absolute inset-0 z-10 uma-scrim" aria-hidden="true" />
+                    <div
+                      className="absolute inset-0 z-10 uma-scrim pointer-events-none"
+                      aria-hidden="true"
+                    />
                     {g?.badge && (
-                      <span className="absolute left-2 bottom-2 z-20 text-2xs font-black px-2 py-0.5 rounded-chip bg-scrim-pill text-scrim-ink border border-scrim-ink/25">
+                      <span className="absolute left-2 bottom-2 z-20 pointer-events-none text-2xs font-black px-2 py-0.5 rounded-chip bg-scrim-pill text-scrim-ink border border-scrim-ink/25">
                         {g.badge}
                       </span>
                     )}
@@ -391,7 +394,7 @@ export default function ScenarioGuideTab({
         {(() => {
           const heroImg = resolveScenarioImage(activeScenario?.id, false);
           return (
-            <div className="relative w-full min-h-[210px] sm:min-h-[250px] bg-subsurface overflow-hidden flex items-end border-b border-line">
+            <div className="relative isolate w-full min-h-[210px] sm:min-h-[250px] bg-subsurface overflow-hidden flex items-end border-b border-line">
               {heroImg && (
                 <img
                   src={heroImg}
@@ -400,11 +403,14 @@ export default function ScenarioGuideTab({
                   onError={() =>
                     setFailedImgSrcs((prev) => ({ ...prev, [heroImg]: true }))
                   }
-                  className="absolute inset-0 w-full h-full object-cover object-center"
+                  className="absolute inset-0 z-0 w-full h-full object-cover object-center"
                 />
               )}
-              <div className="absolute inset-0 uma-scrim" aria-hidden="true" />
-              <div className="relative z-10 w-full p-5 sm:p-6 flex flex-col justify-end gap-2.5">
+              <div
+                className="absolute inset-0 z-10 uma-scrim pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="relative z-20 w-full p-5 sm:p-6 flex flex-col justify-end gap-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Pennant tone="scenario" size="md">
                     {guide.shortName || activeScenario?.name}
@@ -856,7 +862,7 @@ export default function ScenarioGuideTab({
         </SectionDrawer>
 
         {/* DECKS RECOMENDADOS + SKILLS DO CENÁRIO */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <Panel variant="subpanel" className="p-4 space-y-3">
             <div className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-2">
               <Trophy className="w-4 h-4 text-sky" />
@@ -912,7 +918,7 @@ export default function ScenarioGuideTab({
         </div>
 
         {/* DICAS PRO VS ERROS COMUNS */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <div className="p-4 rounded-card border border-turf/30 bg-turf-bg space-y-2.5">
             <div className="text-xs font-extrabold text-turf flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />

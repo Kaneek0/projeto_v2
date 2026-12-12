@@ -92,13 +92,23 @@ describe('Regressão Fase 2 — Bugs de lógica (A1–A4)', () => {
       );
     });
 
-    const text = container.textContent || '';
+    const initialText = container.textContent || '';
     for (let b = 1; b <= 6; b += 1) {
-      expect(text).toContain(`BAIA ${b}`);
+      expect(initialText).toContain(`BAIA ${b}`);
+      expect(container.querySelector(`[data-testid="deck-slot-empty-${b}"]`)).not.toBeNull();
     }
     expect(container.querySelector('[data-testid="build-deck-bays-grid"]')?.className).toContain(
       'grid-flow-row-dense'
     );
+
+    // Clicar em "Recomendar Melhor Build" preenche as baias com base no inventário
+    const autoRecBtn = container.querySelector('[data-testid="btn-auto-recommend-deck"]');
+    expect(autoRecBtn).not.toBeNull();
+    act(() => {
+      autoRecBtn.click();
+    });
+
+    const text = container.textContent || '';
     expect(container.querySelector('[data-testid="deck-slot-empty-3"]')).not.toBeNull();
 
     // Clicar em "Trocar" abre a gaveta em largura total (col-span-full) abaixo da fileira

@@ -184,3 +184,29 @@ Correções de consistência entre o montador do usuário, a referência ideal d
 - `src/engine/__tests__/__snapshots__/motorBaselineSnapshots.test.js.snap`: atualização esperada na matriz de 80 builds (novos scores/cartas sem distorção de `-16` em hints brancas) e no Team Trials (`teamTrials.deckSearchOverrides` + penalidade calibrada).
 - **Comandos de verificação**: `npm run lint`, `npm test`, `npm run check:contrast`, `npm run check:style-debt`, `npm run build`, `npm run check:bundle`.
 
+---
+
+## Calibração Global (`meta_decks.json`, `reference_rankings.json` e `support_unique_effects.json`)
+
+- **`src/data/meta_decks.json`**: preenchido com **43 builds curadas do Global** (Game8 / GameTora / comunidade Global, cobrindo **todos os 5 cenários × 4 distâncias**, `team_trials`, `alternativeCardIds` com substitutas SSR/SR e curadoria específica por Uma para *Gold Ship*, *Sakura Bakushin O*, *Oguri Cap*, *Silence Suzuka*, *Mejiro McQueen*, *Tokai Teio* e *Maruzensky*).
+- **Montagem guiada pelo meta (`deckBuilder.js` + `metaCompare.js`)**:
+  - `findExplicitMetaEntry` prioriza curadoria específica por `umaId` antes do arquétipo genérico de cenário/distância/estilo.
+  - `assembleDeckFromStrategy` usa `ratio`, `keyCardIds` e `alternativeCardIds` (pesos `metaGuidance` em `meta_weights.json`) para alinhar o deck ao meta e adaptar ao inventário real do usuário.
+  - Correção no slot de Empréstimo (`ownedUsedChars` / `ownedHasSupport`) + `scenarioLinkDeckBonusByScenario` em `meta_weights.json`, garantindo que a carta Link do cenário (`Ancestors & Guides` no Grandmasters, `Light Hello` no Grand Live, `Riko Kashimoto` na Unity Cup) entre nos decks #1 e #2 mesmo quando o usuário não a possui no inventário.
+- **Resultados (`node scripts/calibrate-engine.mjs`)**:
+
+| Categoria | Baseline | Pós-calibração + Unique Effects + Meta-Guided | Top-5 / Sobreposição |
+| --- | ---: | ---: | ---: |
+| GM Speed | `0.3939` | **`0.8303`** | 40% |
+| GM Wisdom / Wit | `0.8167` | **`0.8167`** | 60% |
+| GM Guts | `0.4524` | **`0.7143`** | **80%** |
+| Grand Live Speed | `0.6071` | `0.5714` | **80%** |
+| GM Power | `0.1429` | **`0.4286`** | 40% |
+| MNT Speed Race Bonus | `0.0857` | **`0.4286`** | 40% |
+| GM Stamina | `0.0000` | **`0.1905`** | 20% |
+| **Spearman médio (cartas)** | `0.3570` | **`0.5686`** | — |
+| **Sobreposição média (decks)** | `25.0%` | **`77.8%`** | **4–5/6** cartas |
+
+- **Invariante 80 builds (`5×4×4`)**: **0 violações** (`80/80` cobertas por `explicit_meta` e `80/80` respeitando `scoreDelta <= 0` sob `forceAppFallback: true`).
+
+

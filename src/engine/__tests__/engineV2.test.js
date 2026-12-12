@@ -12,6 +12,8 @@ import {
 import { analyzeDeckPortfolio } from '../deckPortfolio';
 import { solveMaxWeightAssignment } from '../hungarian';
 import { validateMetaDecks } from '../validateMaster';
+import { findExplicitMetaEntry } from '../metaCompare';
+import metaDecksData from '../../data/meta_decks.json';
 import { buildRealTestInventory } from './testInventoryFixture';
 
 describe('Motor v2 — Testes unitários e de integração (Fases 1–8)', () => {
@@ -314,12 +316,23 @@ describe('Motor v2 — Testes unitários e de integração (Fases 1–8)', () =>
         'career'
       );
 
+      const curatedComp = engine.compareToMeta(bundle.primaryDeck, null, {
+        umaId,
+        scenarioId: 'scenario_grandmasters',
+        distance: 'Mile',
+        style: 'FrontRunner',
+        ownedCards: inventory.ownedCards,
+      });
+      expect(curatedComp.sourceMode).toBe('explicit_meta');
+      expect(curatedComp.sourceLabel).toBe('Meta de referência');
+
       const fallbackComp = engine.compareToMeta(bundle.primaryDeck, null, {
         umaId,
         scenarioId: 'scenario_grandmasters',
         distance: 'Mile',
         style: 'FrontRunner',
         ownedCards: inventory.ownedCards,
+        forceAppFallback: true,
       });
       expect(fallbackComp.sourceMode).toBe('app_ideal_fallback');
       expect(fallbackComp.sourceLabel).toBe('Referência ideal do app');
@@ -356,6 +369,55 @@ describe('Motor v2 — Testes unitários e de integração (Fases 1–8)', () =>
       );
       expect(explicitComp.scoreDelta).toBe(Math.round(bundle.primaryDeck.deckScore - 2200));
     });
+
+    it('meta_decks.json curado passa na validação, cobre todos os 5 cenários e prioriza curadoria por Uma + carta Link no Grandmasters', () => {
+      const validation = validateMetaDecks(metaDecksData);
+      expect(validation.valid).toBe(true);
+      expect(metaDecksData.entries.length).toBeGreaterThanOrEqual(40);
+
+      // Todos os cardIds referenciados em keyCardIds e alternativeCardIds existem no catálogo
+      for (const entry of metaDecksData.entries) {
+        for (const cid of [...(entry.keyCardIds || []), ...(entry.alternativeCardIds || [])]) {
+          expect(repo.getSupportCard(cid)).toBeTruthy();
+        }
+      }
+
+      // Curadoria específica por Uma prevalece sobre a genérica
+      const goldShipEntry = findExplicitMetaEntry({
+        umaId: 'uma_100701',
+        scenarioId: 'scenario_grandmasters',
+        distance: 'Long',
+        style: 'EndRunner',
+        goalMode: 'career',
+      });
+      expect(goldShipEntry?.id).toBe('uma_goldship_gm_long_end');
+
+      const maruEntry = findExplicitMetaEntry({
+        umaId: 'uma_100401',
+        scenarioId: 'scenario_grandmasters',
+        distance: 'Mile',
+        style: 'FrontRunner',
+        goalMode: 'career',
+      });
+      expect(maruEntry?.id).toBe('uma_maruzensky_gm_mile_front');
+      expect(maruEntry?.keyCardIds).not.toContain('card_30107');
+
+      // Mesmo sem possuir Ancestors & Guides (card_30137), o #1 do Grandmasters inclui a carta Link via Empréstimo
+      // (e o #2 também, quando não deduplicado com o #1)
+      const gmBundle = engine.generateBestDecks(
+        inventory,
+        'uma_100301',
+        'scenario_grandmasters',
+        'Medium',
+        'PaceChaser',
+        'Turf',
+        'career'
+      );
+      expect(gmBundle.decks[0].recommendedDeck.some((c) => c.cardId === 'card_30137')).toBe(true);
+      if (gmBundle.decks.length >= 3) {
+        expect(gmBundle.decks[1].recommendedDeck.some((c) => c.cardId === 'card_30137')).toBe(true);
+      }
+    });
   });
 
   describe('Fase 7 & 8 — Algoritmo Húngaro e Team Trials v2', () => {
@@ -388,7 +450,7 @@ describe('Motor v2 — Testes unitários e de integração (Fases 1–8)', () =>
     it('optimizeTeamTrials expõe algoritmo Húngaro, portfolio, explanation e sourceLabel honesto', () => {
       const team = engine.optimizeTeamTrials(inventory, 'scenario_grandmasters');
       expect(team.assignmentAlgorithm).toBe('hungarian_bipartite_optimal');
-      expect(team.metaBenchmark.sourceLabel).toBe('Referência ideal do app');
+      expect(team.metaBenchmark.sourceLabel).toBe('Meta de referência');
 
       const allSlots = Object.values(team.divisions).flat();
       expect(allSlots.length).toBe(15);

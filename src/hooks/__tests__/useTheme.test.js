@@ -4,37 +4,10 @@ import { act } from 'react';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { useTheme, THEME_STORAGE_KEY } from '../useTheme';
 
-function createMatchMediaMock(initialMatches = false) {
-  let matches = initialMatches;
-  const listeners = new Set();
-
-  const mql = {
-    media: '(prefers-color-scheme: dark)',
-    get matches() {
-      return matches;
-    },
-    addEventListener(type, fn) {
-      if (type === 'change') listeners.add(fn);
-    },
-    removeEventListener(type, fn) {
-      if (type === 'change') listeners.delete(fn);
-    },
-    dispatch(nextMatches) {
-      matches = nextMatches;
-      for (const fn of listeners) {
-        fn({ matches: nextMatches, media: mql.media });
-      }
-    },
-  };
-
-  return mql;
-}
-
-describe('useTheme (3 estados: system / light / dark)', () => {
+describe('useTheme (3 temas dark: tracen / midnight / obsidian)', () => {
   let container;
   let root;
   let latest;
-  let mql;
 
   function Harness() {
     latest = useTheme();
@@ -44,9 +17,8 @@ describe('useTheme (3 estados: system / light / dark)', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.classList.remove('dark');
+    delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.themeMode;
-    mql = createMatchMediaMock(false);
-    window.matchMedia = () => mql;
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -60,74 +32,70 @@ describe('useTheme (3 estados: system / light / dark)', () => {
     container.remove();
   });
 
-  it('inicia em system quando umaoptima_theme está ausente e reage ao prefers-color-scheme', () => {
-    mql = createMatchMediaMock(true);
-    window.matchMedia = () => mql;
-
+  it('inicia em tracen por padrão e mantém html.dark sempre ativo', () => {
     act(() => {
       root.render(React.createElement(Harness));
     });
 
-    expect(latest.themeMode).toBe('system');
+    expect(latest.themeMode).toBe('tracen');
     expect(latest.isDarkMode).toBe(true);
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
-
-    act(() => {
-      mql.dispatch(false);
-    });
-    expect(latest.isDarkMode).toBe(false);
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(document.documentElement.dataset.theme).toBe('tracen');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('tracen');
   });
 
-  it('mantém compatibilidade com dark e light já salvos em umaoptima_theme', () => {
-    localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+  it('migra valores legados (light / system / dark) para tracen e preserva temas dark salvos', () => {
+    localStorage.setItem(THEME_STORAGE_KEY, 'light');
 
     act(() => {
       root.render(React.createElement(Harness));
     });
 
-    expect(latest.themeMode).toBe('dark');
+    expect(latest.themeMode).toBe('tracen');
     expect(latest.isDarkMode).toBe(true);
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(document.documentElement.dataset.theme).toBe('tracen');
 
-    // Mudanças do sistema não sobrescrevem escolha explícita
     act(() => {
-      mql.dispatch(false);
+      latest.setThemeMode('midnight');
     });
-    expect(latest.themeMode).toBe('dark');
-    expect(latest.isDarkMode).toBe(true);
+    expect(latest.themeMode).toBe('midnight');
+    expect(document.documentElement.dataset.theme).toBe('midnight');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('midnight');
   });
 
-  it('alterna system -> light -> dark -> system removendo a chave ao voltar para system', () => {
+  it('alterna tracen -> midnight -> obsidian -> abyss -> tracen mantendo modo dark', () => {
     act(() => {
       root.render(React.createElement(Harness));
     });
 
-    expect(latest.themeMode).toBe('system');
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
+    expect(latest.themeMode).toBe('tracen');
 
     act(() => {
       latest.cycleTheme();
     });
-    expect(latest.themeMode).toBe('light');
-    expect(latest.isDarkMode).toBe(false);
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
-
-    act(() => {
-      latest.cycleTheme();
-    });
-    expect(latest.themeMode).toBe('dark');
+    expect(latest.themeMode).toBe('midnight');
     expect(latest.isDarkMode).toBe(true);
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(document.documentElement.dataset.theme).toBe('midnight');
 
     act(() => {
       latest.cycleTheme();
     });
-    expect(latest.themeMode).toBe('system');
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
-    expect(latest.isDarkMode).toBe(false);
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(latest.themeMode).toBe('obsidian');
+    expect(latest.isDarkMode).toBe(true);
+    expect(document.documentElement.dataset.theme).toBe('obsidian');
+
+    act(() => {
+      latest.cycleTheme();
+    });
+    expect(latest.themeMode).toBe('abyss');
+    expect(latest.isDarkMode).toBe(true);
+    expect(document.documentElement.dataset.theme).toBe('abyss');
+
+    act(() => {
+      latest.cycleTheme();
+    });
+    expect(latest.themeMode).toBe('tracen');
+    expect(document.documentElement.dataset.theme).toBe('tracen');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 });

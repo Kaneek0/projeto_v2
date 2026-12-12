@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Clock,
   CheckCircle2,
+  ShieldAlert,
 } from 'lucide-react';
 import {
   InventoryTabIcon,
@@ -377,6 +378,31 @@ export default function InfoTab({
               </Panel>
             );
           })}
+        </div>
+      </Panel>
+
+      <Panel as="section" accent="gold" className="p-3.5 sm:p-5 space-y-2.5">
+        <div className="flex items-center gap-2">
+          <span className="w-7 h-7 rounded-control bg-gold-bg border border-gold-solid/50 flex items-center justify-center text-gold-text shrink-0">
+            <ShieldAlert className="w-4 h-4" />
+          </span>
+          <h3 className="text-sm sm:text-base font-display font-extrabold text-ink">
+            Disclaimer &amp; Direitos Autorais
+          </h3>
+        </div>
+        <div className="text-xs text-ink-secondary leading-relaxed space-y-1.5">
+          <p>
+            <strong className="text-ink">Umamusume: Pretty Derby</strong>, todos os seus
+            personagens, nomes, ilustrações, ícones, marcas registradas e demais conteúdos originais
+            são propriedade exclusiva da <strong className="text-gold-text">Cygames, Inc.</strong>
+          </p>
+          <p>
+            O <strong className="text-ink">CarotLabs</strong> é um{' '}
+            <strong className="text-ink">projeto independente feito pela comunidade</strong>, sem
+            fins lucrativos e sem qualquer vínculo oficial, afiliação, patrocínio ou endosso da
+            Cygames. Todo o conteúdo de apoio e dados estruturados têm caráter exclusivamente
+            informativo para jogadores.
+          </p>
         </div>
       </Panel>
     </div>

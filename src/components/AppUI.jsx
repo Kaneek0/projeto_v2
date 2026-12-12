@@ -8,7 +8,7 @@ import React, {
   useRef,
   useCallback,
 } from 'react';
-import { X, Sun, Moon, Monitor, Info } from 'lucide-react';
+import { X, Info, Palette, ChevronDown, Check } from 'lucide-react';
 
 import {
   analyzeUmaForRace,
@@ -17,7 +17,7 @@ import {
   compareTwoSkills,
 } from '../engine/SkillRecommender';
 import { useRepository } from '../hooks/useRepository';
-import { useTheme } from '../hooks/useTheme';
+import { useTheme, THEME_META } from '../hooks/useTheme';
 import { useArenaOverrides } from '../hooks/useArenaOverrides';
 import { useInventory } from '../hooks/useInventory';
 import { useTeamTrialsOptimizer } from '../hooks/useTeamTrialsOptimizer';
@@ -31,6 +31,7 @@ import {
   CarotLabsLogo,
 } from './GameVisuals';
 import { SakuraPetals } from './ui';
+import UmaBackgroundShapes from './ui/UmaBackgroundShapes';
 
 const InventoryTab = lazy(() => import('./InventoryTab'));
 const BuildTab = lazy(() => import('./BuildTab'));
@@ -157,13 +158,35 @@ const NAV_ITEMS = [
   { id: 'inventory', label: 'Inventário', icon: InventoryTabIcon },
   { id: 'build', label: 'Simulador', icon: BuildSimTabIcon },
   { id: 'arena', label: 'Team Trials', icon: TeamTrialsTabIcon },
-  { id: 'compare', label: 'Cartas & Meta', icon: CompareMetaTabIcon },
+  { id: 'compare', label: 'Guias', icon: CompareMetaTabIcon },
   { id: 'scenarios', label: 'Cenários', icon: ScenarioGuideTabIcon },
 ];
 
 export default function AppUI() {
   const [statusBanner, setStatusBanner] = useState(null);
-  const { themeMode, cycleTheme, isDarkMode } = useTheme();
+  const { themeMode, themeMeta, setThemeMode } = useTheme();
+  const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
+  const themeMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!isThemeMenuOpen) return undefined;
+    const handlePointerDown = (event) => {
+      if (themeMenuRef.current && !themeMenuRef.current.contains(event.target)) {
+        setIsThemeMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsThemeMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isThemeMenuOpen]);
   const { repo, engine, isRepoReady, isSyncing, dbMeta, refreshMeta, handleSyncRemote } =
     useRepository({ onStatus: setStatusBanner });
   const {
@@ -200,6 +223,7 @@ export default function AppUI() {
 
   const inventory = useInventory({
     repo,
+    isRepoReady,
     arenaStyleOverrides,
     setArenaStyleOverrides,
     refreshMeta,
@@ -330,9 +354,11 @@ export default function AppUI() {
   const allScenarios = repo.getAllScenarios();
 
   // Only compute heavy Team Trials / Upgrade Guide analyses when their tabs are active (B1)
-  const needsArenaData =
-    ui.activeTab === 'arena' || (ui.activeTab === 'compare' && ui.compare.mode === 'priority');
-  const needsUpgradeGuide = ui.activeTab === 'compare' && ui.compare.mode === 'priority';
+  const isUpgradeGuideActive =
+    ui.activeTab === 'compare' &&
+    (ui.compare.mode === 'upgrades' || ui.compare.mode === 'priority');
+  const needsArenaData = ui.activeTab === 'arena' || isUpgradeGuideActive;
+  const needsUpgradeGuide = isUpgradeGuideActive;
 
   const handleArenaOptimized = useCallback(
     (result) => {
@@ -421,7 +447,7 @@ export default function AppUI() {
 
   if (!isRepoReady) {
     return (
-      <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans">
+      <div className="min-h-screen uma-app-canvas text-ink flex flex-col font-sans">
         <h1 className="sr-only">CarotLabs — Otimizador de Builds para Uma Musume</h1>
         <header className="sticky top-0 z-40 tracen-track-header">
           <div aria-hidden="true" className="h-1 w-full bg-turf-solid" />
@@ -466,7 +492,8 @@ export default function AppUI() {
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans">
+    <div className="min-h-screen uma-app-canvas text-ink flex flex-col font-sans relative">
+      <UmaBackgroundShapes />
       <header className="sticky top-0 z-40 tracen-track-header">
         <div aria-hidden="true" className="h-1 w-full bg-turf-solid" />
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
@@ -512,42 +539,79 @@ export default function AppUI() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={cycleTheme}
-              aria-label={
-                themeMode === 'system'
-                  ? `Tema: Sistema (${isDarkMode ? 'Noite' : 'Dia'} no Tracen). Clique para mudar para Dia`
-                  : themeMode === 'light'
-                    ? 'Tema: Dia no Tracen (Claro). Clique para mudar para Noite'
-                    : 'Tema: Noite no Tracen (Escuro). Clique para voltar ao Sistema'
-              }
-              title={
-                themeMode === 'system'
-                  ? `Sistema (${isDarkMode ? 'Escuro' : 'Claro'}) — clique para Dia`
-                  : themeMode === 'light'
-                    ? 'Dia no Tracen (Claro) — clique para Noite'
-                    : 'Noite no Tracen (Escuro) — clique para Sistema'
-              }
-              className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 sm:h-9 px-3 rounded-pill bg-surface border border-line-strong border-b-[3px] text-ink hover:bg-subsurface active:translate-y-[1px] active:border-b flex items-center justify-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition-transform"
-            >
-              {themeMode === 'system' ? (
-                <>
-                  <Monitor className="w-4 h-4 text-turf shrink-0" />
-                  <span className="hidden sm:inline">Sistema</span>
-                </>
-              ) : themeMode === 'light' ? (
-                <>
-                  <Sun className="w-4 h-4 text-gold shrink-0" />
-                  <span className="hidden sm:inline">Dia</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4 text-sky shrink-0" />
-                  <span className="hidden sm:inline">Noite</span>
-                </>
+            <div ref={themeMenuRef} className="relative">
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={isThemeMenuOpen}
+                aria-label={`Tema escuro atual: ${themeMeta.label}. Clique para escolher outro tema`}
+                title={`Tema: ${themeMeta.label}`}
+                onClick={() => setIsThemeMenuOpen((prev) => !prev)}
+                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 sm:h-9 px-3 rounded-pill bg-surface border border-line-strong text-ink hover:bg-subsurface inline-flex items-center justify-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
+              >
+                <Palette className="w-4 h-4 text-turf shrink-0" />
+                <span className="hidden sm:inline">{themeMeta.shortLabel}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-ink-muted shrink-0 transition-transform duration-150 ${
+                    isThemeMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {isThemeMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Escolher tema escuro"
+                  className="absolute right-0 mt-2 w-60 rounded-card bg-raised border border-line-strong p-1.5 z-50 space-y-1 tracen-menu-pop"
+                >
+                  <div className="px-2.5 py-1 text-2xs font-bold uppercase tracking-wider text-ink-muted">
+                    Temas Escuros
+                  </div>
+                  {[
+                    { id: 'tracen', dotClass: 'bg-turf-solid' },
+                    { id: 'midnight', dotClass: 'bg-sky-solid' },
+                    { id: 'obsidian', dotClass: 'bg-gold-solid' },
+                    { id: 'abyss', dotClass: 'bg-sakura-solid' },
+                  ].map((opt) => {
+                    const meta = THEME_META[opt.id];
+                    const active = themeMode === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        onClick={() => {
+                          setThemeMode(opt.id);
+                          setIsThemeMenuOpen(false);
+                        }}
+                        className={`w-full px-2.5 py-2 rounded-control text-left flex items-center justify-between gap-2 transition-colors ${
+                          active
+                            ? 'bg-surface text-ink border border-line-strong'
+                            : 'text-ink-secondary hover:bg-surface/70 hover:text-ink border border-transparent'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            aria-hidden="true"
+                            className={`w-3 h-3 rounded-pill shrink-0 ${opt.dotClass}`}
+                          />
+                          <span className="min-w-0">
+                            <span className="block text-xs font-extrabold text-ink leading-tight">
+                              {meta.label}
+                            </span>
+                            <span className="block text-2xs text-ink-muted leading-tight mt-0.5">
+                              {meta.description}
+                            </span>
+                          </span>
+                        </span>
+                        {active && <Check className="w-4 h-4 text-turf shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
               )}
-            </button>
+            </div>
 
             <button
               type="button"
@@ -613,7 +677,7 @@ export default function AppUI() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 py-4 sm:p-6 space-y-5">
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 py-4 sm:p-6 space-y-5">
         <h1 className="sr-only">CarotLabs — Otimizador de Builds para Uma Musume</h1>
         {statusBanner && (
           <div
@@ -722,10 +786,13 @@ export default function AppUI() {
           <CompareTab
             repo={repo}
             engine={engine}
+            analyzeUmaForRace={analyzeUmaForRace}
             analyzeCardBestSkills={analyzeCardBestSkills}
             compareMetaSkills={compareMetaSkills}
             compareTwoSkills={compareTwoSkills}
+            ownedUmas={inventory.ownedUmas}
             ownedCards={inventory.ownedCards}
+            ownedParents={inventory.ownedParents}
             ownedCardIdSet={inventory.ownedCardIdSet}
             allMasterCards={allMasterCards}
             compareCard1={ui.compare.card1}
@@ -755,6 +822,7 @@ export default function AppUI() {
             }}
             onEditCard={(cardInstance) => inventory.openEditCardModal(cardInstance)}
             onOpenAddModal={(type) => inventory.openAddModal(type)}
+            onOpenSimulator={() => setActiveTab('build')}
             onInspectCardInCompare={(cardId) => {
               dispatchUi({
                 type: 'PATCH_GROUP',
@@ -853,6 +921,7 @@ export default function AppUI() {
         inventory.editingUma ||
         (inventory.editingCard && inventory.editingCardMaster) ||
         inventory.isBulkEditCardsOpen ||
+        inventory.isBulkEditUmasOpen ||
         inventory.isTransferModalOpen ||
         inventory.isClearInventoryModalOpen ||
         inventory.parentModalState) && (

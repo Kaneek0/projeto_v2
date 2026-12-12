@@ -6,8 +6,15 @@ export function ThumbFrame({
   children,
   ...rest
 }) {
-  const isSsr = String(rarity || '').toUpperCase() === 'SSR';
-  const borderClass = isSsr ? 'border-rarity-ssr-border' : 'border-line-strong';
+  const normRarity = String(rarity || '').toUpperCase();
+  const borderClass =
+    normRarity === 'SSR'
+      ? 'border-rarity-ssr-border'
+      : normRarity === 'SR'
+        ? 'border-rarity-sr-border'
+        : normRarity === 'R'
+          ? 'border-rarity-r-border'
+          : 'border-line-strong';
 
   return (
     <div

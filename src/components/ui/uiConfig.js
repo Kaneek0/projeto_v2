@@ -212,9 +212,9 @@ export function getNextChoiceIndex(currentIndex, key, total) {
 }
 
 export const PENNANT_TONES = {
-  ssr: 'bg-rarity-ssr-bg text-rarity-ssr-text',
-  sr: 'bg-rarity-sr-bg text-rarity-sr-text border-l-[3px] border-y border-rarity-sr-border',
-  r: 'bg-rarity-r-bg text-rarity-r-text',
+  ssr: 'uma-rarity-ssr bg-rarity-ssr-bg text-rarity-ssr-text shadow-paper',
+  sr: 'bg-rarity-sr-bg text-rarity-sr-text shadow-paper',
+  r: 'bg-rarity-r-bg text-rarity-r-text shadow-paper',
   turf: 'bg-turf-solid text-turf-on',
   sakura: 'bg-sakura-solid text-sakura-on',
   sky: 'bg-sky-solid text-sky-on',

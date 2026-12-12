@@ -6,6 +6,7 @@ const ACCENT_BORDER = {
   sakura: 'border-t-4 border-t-sakura-solid',
   gold: 'border-t-4 border-t-gold-solid',
   sky: 'border-t-4 border-t-sky-solid',
+  group: 'border-t-4 border-t-stat-group-text',
   none: '',
 };
 

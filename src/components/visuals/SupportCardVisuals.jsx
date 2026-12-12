@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import metaWeights from '../../data/meta_weights.json';
+import supportUniqueEffectsData from '../../data/support_unique_effects.json';
 import { ThumbFrame } from '../ui';
 import { getSupportCardLevel } from '../gameVisualHelpers';
 import { SupportDeckIcon } from './BrandIcons';
@@ -96,13 +98,42 @@ export function SupportCardStatsStrip({
   variant = 'chips',
   className = '',
 }) {
-  const lbKey = String(Math.max(0, Math.min(4, Number(uncapLevel ?? 4) || 0)));
-  const lbStats =
+  const lbNum = Math.max(0, Math.min(4, Number(uncapLevel ?? 4) || 0));
+  const lbKey = String(lbNum);
+  const rawLbStats =
     stats ||
     master?.effectsByLB?.[lbKey] ||
     master?.effectsByLB?.['4'] ||
     master?.effectsByLB?.['0'] ||
     {};
+
+  const lbStats = (() => {
+    if (stats || !master?.id) return rawLbStats;
+    const uniqueCfg = supportUniqueEffectsData?.cards?.[master.id];
+    if (!uniqueCfg?.effects) return rawLbStats;
+    const { level: effLv } = getSupportCardLevel(master.rarity || 'SR', lbNum);
+    const unlockLv = Number(uniqueCfg.unlockLevel ?? master.uniqueEffect?.unlockLevel ?? 30);
+    if (effLv < unlockLv) return rawLbStats;
+    const uptimeMap = metaWeights.uniqueEffectUptime || {};
+    const uptime = Number(uptimeMap[uniqueCfg.uptimeKey] ?? uptimeMap.default ?? 0.8);
+    const round1 = (n) => Math.round(n * 10) / 10;
+    const merged = {
+      ...rawLbStats,
+      statBonus: { ...(rawLbStats.statBonus || {}) },
+    };
+    for (const [k, rawVal] of Object.entries(uniqueCfg.effects)) {
+      if (k === 'statBonus' && rawVal && typeof rawVal === 'object') {
+        for (const [sKey, sVal] of Object.entries(rawVal)) {
+          merged.statBonus[sKey] = round1(
+            (Number(merged.statBonus[sKey]) || 0) + (Number(sVal) || 0) * uptime
+          );
+        }
+      } else if (typeof rawVal === 'number') {
+        merged[k] = round1((Number(merged[k]) || 0) + rawVal * uptime);
+      }
+    }
+    return merged;
+  })();
 
   const friend = Number(lbStats.friendshipBonus) || 0;
   const prio = Number(lbStats.specialtyRate) || 0;

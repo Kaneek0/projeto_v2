@@ -1,5 +1,5 @@
-import React from 'react';
-import { Sparkles, Zap } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { RotateCcw, Sparkles, Zap } from 'lucide-react';
 import { Panel, Button, ProgressTrack, Select, Tabs } from './ui';
 import ArenaLineupSection from './arena/ArenaLineupSection';
 import ArenaSelectedGuide from './arena/ArenaSelectedGuide';
@@ -7,12 +7,25 @@ import ArenaMetaCompareTab from './arena/ArenaMetaCompareTab';
 import { ArenaBestCardsTab, ArenaBestSkillsTab } from './arena/ArenaCardsAndSkillsTabs';
 
 const DIVISION_SECTIONS = [
-  { key: 'turfShort', title: 'Turf · Sprint', surfaceType: 'turf', accent: 'turf' },
-  { key: 'turfMile', title: 'Turf · Mile', surfaceType: 'turf', accent: 'sky' },
-  { key: 'turfMedium', title: 'Turf · Medium', surfaceType: 'turf', accent: 'gold' },
-  { key: 'turfLong', title: 'Turf · Long', surfaceType: 'turf', accent: 'sakura' },
-  { key: 'dirt', title: 'Dirt · Mile', surfaceType: 'dirt', accent: 'gold' },
+  { key: 'turfShort', title: 'Turf · Sprint', surface: 'Turf', distance: 'Sprint', surfaceType: 'turf', accent: 'turf' },
+  { key: 'turfMile', title: 'Turf · Mile', surface: 'Turf', distance: 'Mile', surfaceType: 'turf', accent: 'sky' },
+  { key: 'turfMedium', title: 'Turf · Medium', surface: 'Turf', distance: 'Medium', surfaceType: 'turf', accent: 'gold' },
+  { key: 'turfLong', title: 'Turf · Long', surface: 'Turf', distance: 'Long', surfaceType: 'turf', accent: 'sakura' },
+  { key: 'dirt', title: 'Dirt · Mile', surface: 'Dirt', distance: 'Mile', surfaceType: 'dirt', accent: 'gold' },
 ];
+
+const ARENA_SLOT_OVERRIDES_KEY = 'umaoptima_arena_slot_overrides';
+
+function loadArenaSlotOverrides() {
+  try {
+    const raw = localStorage.getItem(ARENA_SLOT_OVERRIDES_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
 
 const STYLE_LABEL_MAP = {
   FrontRunner: 'Front Runner',
@@ -55,8 +68,155 @@ export default function ArenaTab({
   setSelectedDeckIndex,
   setActiveTab,
 }) {
+  const [slotOverrides, setSlotOverrides] = useState(loadArenaSlotOverrides);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ARENA_SLOT_OVERRIDES_KEY, JSON.stringify(slotOverrides));
+    } catch {
+      // ignora erro de cota
+    }
+  }, [slotOverrides]);
+
+  const ownedUmaIdSet = useMemo(() => new Set((ownedUmas || []).map((u) => u.umaId)), [ownedUmas]);
+
+  // Aplica trocas manuais de Umas por categoria/vaga sobre a escalação otimizada (sem duplicatas)
+  const effectiveArenaTeam = useMemo(() => {
+    if (!arenaTeam?.divisions) return arenaTeam;
+    const validOverrideEntries = Object.entries(slotOverrides).filter(([, umaId]) =>
+      ownedUmaIdSet.has(umaId)
+    );
+    if (validOverrideEntries.length === 0) return arenaTeam;
+
+    const divisionsCopy = {};
+    DIVISION_SECTIONS.forEach((sec) => {
+      divisionsCopy[sec.key] = (arenaTeam.divisions[sec.key] || []).map((s) => ({ ...s }));
+    });
+
+    const buildSlot = (umaId, divisionKey, slotIndex, isManualSwap = true) => {
+      const built = engine.buildArenaGuideSlotForUma(
+        { ownedUmas, ownedCards },
+        umaId,
+        {
+          divisionKey,
+          styleOverride: arenaStyleOverrides[umaId],
+          scenarioId: arenaScenarioId,
+        }
+      );
+      if (!built) return null;
+      return {
+        ...built,
+        slotIndex,
+        isReservePreview: false,
+        isManualSwap,
+      };
+    };
+
+    validOverrideEntries.forEach(([slotKey, targetUmaId]) => {
+      const [divKey, idxStr] = slotKey.split(':');
+      const slotIndex = Number(idxStr);
+      if (!divisionsCopy[divKey] || !Number.isFinite(slotIndex) || slotIndex < 1 || slotIndex > 3) {
+        return;
+      }
+
+      const targetList = divisionsCopy[divKey];
+      const existingAtTargetIdx = targetList.findIndex((s) => s.slotIndex === slotIndex);
+      const currentUmaAtTarget =
+        existingAtTargetIdx >= 0 ? targetList[existingAtTargetIdx].umaInstance.umaId : null;
+
+      if (currentUmaAtTarget === targetUmaId) return;
+
+      // Verifica se targetUmaId já está em outra vaga para fazer permuta limpa (sem duplicar)
+      let otherLocation = null;
+      for (const sec of DIVISION_SECTIONS) {
+        const list = divisionsCopy[sec.key];
+        const foundIdx = list.findIndex((s) => s.umaInstance.umaId === targetUmaId);
+        if (foundIdx >= 0) {
+          otherLocation = { divKey: sec.key, arrIdx: foundIdx, slotIndex: list[foundIdx].slotIndex };
+          break;
+        }
+      }
+
+      const newTargetSlot = buildSlot(targetUmaId, divKey, slotIndex, true);
+      if (!newTargetSlot) return;
+
+      if (otherLocation) {
+        if (currentUmaAtTarget) {
+          const swappedBackSlot = buildSlot(
+            currentUmaAtTarget,
+            otherLocation.divKey,
+            otherLocation.slotIndex,
+            true
+          );
+          if (swappedBackSlot) {
+            divisionsCopy[otherLocation.divKey][otherLocation.arrIdx] = swappedBackSlot;
+          } else {
+            divisionsCopy[otherLocation.divKey].splice(otherLocation.arrIdx, 1);
+          }
+        } else {
+          divisionsCopy[otherLocation.divKey].splice(otherLocation.arrIdx, 1);
+        }
+      }
+
+      if (existingAtTargetIdx >= 0) {
+        targetList[existingAtTargetIdx] = newTargetSlot;
+      } else {
+        targetList.push(newTargetSlot);
+        targetList.sort((a, b) => a.slotIndex - b.slotIndex);
+      }
+    });
+
+    const totalTeamScore = DIVISION_SECTIONS.reduce(
+      (sum, sec) =>
+        sum + divisionsCopy[sec.key].reduce((s, slot) => s + (slot.estimatedScore || 0), 0),
+      0
+    );
+
+    return {
+      ...arenaTeam,
+      divisions: divisionsCopy,
+      totalTeamScore,
+    };
+  }, [
+    arenaTeam,
+    slotOverrides,
+    ownedUmaIdSet,
+    engine,
+    ownedUmas,
+    ownedCards,
+    arenaStyleOverrides,
+    arenaScenarioId,
+  ]);
+
+  const handleSwapArenaSlotUma = (divisionKey, slotIndex, newUmaId) => {
+    const slotKey = `${divisionKey}:${slotIndex}`;
+    setSlotOverrides((prev) => ({
+      ...prev,
+      [slotKey]: newUmaId,
+    }));
+    setArenaSelectedUmaId(newUmaId);
+  };
+
+  const handleResetArenaSlotOverride = (divisionKey, slotIndex) => {
+    const slotKey = `${divisionKey}:${slotIndex}`;
+    setSlotOverrides((prev) => {
+      if (!(slotKey in prev)) return prev;
+      const next = { ...prev };
+      delete next[slotKey];
+      return next;
+    });
+  };
+
+  const handleClearAllSlotOverrides = () => {
+    setSlotOverrides({});
+  };
+
+  const manualSwapCount = Object.keys(slotOverrides).filter((k) =>
+    ownedUmaIdSet.has(slotOverrides[k])
+  ).length;
+
   const allAssignedSlots = DIVISION_SECTIONS.flatMap(
-    (sec) => arenaTeam?.divisions?.[sec.key] || []
+    (sec) => effectiveArenaTeam?.divisions?.[sec.key] || []
   );
   const matchedAssignedSlot = allAssignedSlots.find(
     (s) => s.umaInstance.umaId === arenaSelectedUmaId
@@ -95,25 +255,25 @@ export default function ArenaTab({
   const customStyleCount = Object.keys(arenaStyleOverrides).length;
 
   return (
-    <div data-scenario={arenaScenarioId} className="space-y-6">
+    <div data-scenario={arenaScenarioId} className="space-y-4">
       {/* HEADER TEAM TRIALS */}
-      <div className="flex flex-wrap justify-between items-start gap-4 pb-3 tracen-scenario-underline">
+      <div className="flex flex-wrap justify-between items-center gap-3 pb-2.5 tracen-scenario-underline">
         <div>
-          <h2 className="text-2xl font-display font-extrabold text-ink">
+          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-ink">
             Otimizador de Team Trials (Class 5 / Class 6)
           </h2>
-          <p className="text-ink-secondary text-sm">
+          <p className="text-ink-secondary text-xs sm:text-sm">
             Recomenda suas melhores cavalinhas, cartas e habilidades e compara diretamente com os
             decks e builds do Meta atual.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <Select
             aria-label="Cenário do Team Trials"
             value={arenaScenarioId}
             onChange={(e) => setArenaScenarioId(e.target.value)}
-            className="w-auto max-w-[290px] px-3 py-2 text-xs font-bold"
+            className="w-auto max-w-[260px] px-2.5 py-1.5 text-xs font-bold"
           >
             {allScenarios.map((s) => (
               <option key={s.id} value={s.id}>
@@ -127,18 +287,31 @@ export default function ArenaTab({
             size="sm"
             onClick={runArenaOptimization}
             disabled={isArenaOptimizing}
-            className="flex items-center gap-2"
+            className="flex items-center gap-1.5"
           >
-            <Zap className="w-4 h-4 fill-current" />{' '}
+            <Zap className="w-3.5 h-3.5 fill-current" />{' '}
             {isArenaOptimizing ? 'Otimizando...' : 'Otimizar Time'}
           </Button>
 
-          <Panel accent="gold" className="px-4 py-1.5 text-right">
-            <span className="text-2xs text-ink-muted uppercase font-bold block">
-              Seu Score ({allAssignedSlots.length}/15)
+          {manualSwapCount > 0 && (
+            <Button
+              variant="tertiary"
+              size="sm"
+              onClick={handleClearAllSlotOverrides}
+              className="flex items-center gap-1.5"
+              title="Desfazer todas as trocas manuais e voltar à escalação automática"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Restaurar Auto ({manualSwapCount})</span>
+            </Button>
+          )}
+
+          <Panel accent="gold" className="px-3 py-1 text-right">
+            <span className="text-2xs text-ink-muted uppercase font-bold block leading-tight">
+              Score ({allAssignedSlots.length}/15)
             </span>
-            <span className="text-lg font-black font-mono text-gold-text tabular-nums">
-              {arenaTeam?.totalTeamScore?.toLocaleString() || 0} pts
+            <span className="text-base font-black font-mono text-gold-text tabular-nums leading-tight">
+              {effectiveArenaTeam?.totalTeamScore?.toLocaleString() || 0} pts
             </span>
           </Panel>
         </div>
@@ -164,64 +337,103 @@ export default function ArenaTab({
       )}
 
       {/* COMPARATIVO COM REFERÊNCIA / META */}
-      {metaBenchmark && (
-        <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-3 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="text-xs font-extrabold tracen-scenario-link uppercase tracking-wide">
-                Comparativo com {metaBenchmark.sourceLabel || 'Referência ideal do app'} do Team Trials (
-                {repo.getScenario(arenaScenarioId)?.name})
-              </div>
-              <div className="text-base font-extrabold text-ink">
-                {metaBenchmark.tierProjection}
-              </div>
-            </div>
+      {metaBenchmark &&
+        (() => {
+          const scoreDelta =
+            (Number(metaBenchmark.totalUserScore) || 0) -
+            (Number(metaBenchmark.metaTotalScore) || 0);
+          const pct = Number(metaBenchmark.overallMetaPercent) || 0;
+          const pctBadgeClass =
+            pct >= 90
+              ? 'bg-turf-bg border-turf/40 text-turf'
+              : pct >= 75
+                ? 'bg-gold-bg border-gold-solid/40 text-gold-text'
+                : 'bg-sakura-bg border-sakura/40 text-sakura';
+          const scenarioName = repo.getScenario(arenaScenarioId)?.name;
+          const refLabel =
+            metaBenchmark.sourceMode === 'explicit_meta' ? 'Meta MLB' : 'Ref. MLB';
+          const deltaLabel =
+            scoreDelta === 0
+              ? 'No nível da referência'
+              : scoreDelta > 0
+                ? `+${scoreDelta.toLocaleString()} pts acima da ref.`
+                : `${scoreDelta.toLocaleString()} pts da ref.`;
 
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-left sm:text-right">
-              <div>
-                <span className="text-2xs text-ink-muted font-bold uppercase block">Seu Time</span>
-                <span className="text-base font-black font-mono text-ink tabular-nums">
-                  {metaBenchmark.totalUserScore.toLocaleString()} pts
-                </span>
-              </div>
-              <div className="text-ink-muted font-bold">vs</div>
-              <div>
-                <span className="text-2xs text-ink-muted font-bold uppercase block">
-                  {metaBenchmark.sourceMode === 'explicit_meta'
-                    ? 'Meta Class 6 (MLB)'
-                    : 'Referência ideal do app (MLB)'}
-                </span>
-                <span className="text-base font-black font-mono text-gold-text tabular-nums">
-                  {metaBenchmark.metaTotalScore.toLocaleString()} pts
-                </span>
-              </div>
-              <div className="px-3.5 py-1.5 rounded-control bg-subsurface border border-sakura/40">
-                <span className="text-2xs text-ink-secondary font-bold block">Força vs Ref.</span>
-                <span className="text-lg font-black font-mono text-sakura tabular-nums">
-                  {metaBenchmark.overallMetaPercent}%
-                </span>
-              </div>
-            </div>
-          </div>
+          return (
+            <Panel scenarioId={arenaScenarioId} accent="scenario" className="p-3 sm:p-4 space-y-2.5">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                <div className="space-y-0.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs font-extrabold uppercase tracking-wider">
+                    <span className="tracen-scenario-link">
+                      {metaBenchmark.sourceLabel || 'Referência ideal do app'}
+                    </span>
+                    {scenarioName && (
+                      <>
+                        <span aria-hidden="true" className="text-ink-muted">
+                          ·
+                        </span>
+                        <span className="text-ink-muted">{scenarioName}</span>
+                      </>
+                    )}
+                  </div>
+                  <div className="text-sm sm:text-base font-display font-extrabold text-ink leading-snug">
+                    {metaBenchmark.tierProjection}
+                  </div>
+                </div>
 
-          <ProgressTrack
-            value={metaBenchmark.overallMetaPercent}
-            max={100}
-            label={`Força do time vs ${metaBenchmark.sourceLabel || 'Referência ideal do app'}`}
-            valueText={`${metaBenchmark.overallMetaPercent}%`}
-          />
-        </Panel>
-      )}
+                <div className="grid grid-cols-3 gap-1.5 shrink-0">
+                  <div className="px-2.5 py-1.5 rounded-control bg-subsurface border border-line text-left sm:text-right">
+                    <span className="text-2xs text-ink-muted font-bold uppercase block whitespace-nowrap leading-tight">
+                      Seu Time
+                    </span>
+                    <span className="text-sm font-black font-mono text-ink tabular-nums whitespace-nowrap">
+                      {metaBenchmark.totalUserScore.toLocaleString()}
+                      <span className="text-2xs font-bold text-ink-muted ml-1">pts</span>
+                    </span>
+                  </div>
+
+                  <div className="px-2.5 py-1.5 rounded-control bg-subsurface border border-line text-left sm:text-right">
+                    <span className="text-2xs text-ink-muted font-bold uppercase block truncate leading-tight">
+                      {refLabel}
+                    </span>
+                    <span className="text-sm font-black font-mono text-gold-text tabular-nums whitespace-nowrap">
+                      {metaBenchmark.metaTotalScore.toLocaleString()}
+                      <span className="text-2xs font-bold text-ink-muted ml-1">pts</span>
+                    </span>
+                  </div>
+
+                  <div
+                    className={`px-2.5 py-1.5 rounded-control border text-left sm:text-right ${pctBadgeClass}`}
+                  >
+                    <span className="text-2xs font-bold uppercase block opacity-90 whitespace-nowrap leading-tight">
+                      Força vs Ref.
+                    </span>
+                    <span className="text-sm font-black font-mono tabular-nums whitespace-nowrap">
+                      {pct}%
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <ProgressTrack
+                value={pct}
+                max={100}
+                label={`Progresso vs ${metaBenchmark.sourceLabel || 'Referência ideal do app'}`}
+                valueText={deltaLabel}
+              />
+            </Panel>
+          );
+        })()}
 
       {arenaTeam?.recommendations && arenaTeam.recommendations.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
           {arenaTeam.recommendations.map((rec) => (
             <Panel
               key={rec}
               accent="sakura"
-              className="px-4 py-3 flex items-start gap-2.5 text-xs text-ink-secondary font-medium"
+              className="px-3 py-2 flex items-start gap-2 text-xs text-ink-secondary font-medium"
             >
-              <Sparkles className="w-4 h-4 text-sakura shrink-0 mt-0.5" />
+              <Sparkles className="w-3.5 h-3.5 text-sakura shrink-0 mt-0.5" />
               <span>{rec}</span>
             </Panel>
           ))}
@@ -246,9 +458,10 @@ export default function ArenaTab({
       {arenaSubTab === 'lineup' && (
         <ArenaLineupSection
           repo={repo}
+          engine={engine}
           ownedUmas={ownedUmas}
           divisionSections={DIVISION_SECTIONS}
-          arenaTeam={arenaTeam}
+          arenaTeam={effectiveArenaTeam}
           selectedArenaSlot={selectedArenaSlot}
           setArenaSelectedUmaId={setArenaSelectedUmaId}
           arenaStyleOverrides={arenaStyleOverrides}
@@ -257,6 +470,9 @@ export default function ArenaTab({
           customStyleCount={customStyleCount}
           handleSetArenaUmaStyle={handleSetArenaUmaStyle}
           handleApplyAllArenaStyles={handleApplyAllArenaStyles}
+          slotOverrides={slotOverrides}
+          handleSwapArenaSlotUma={handleSwapArenaSlotUma}
+          handleResetArenaSlotOverride={handleResetArenaSlotOverride}
           bestUmasRanking={bestUmasRanking}
           arenaDetailRef={arenaDetailRef}
           selectedGuideNode={

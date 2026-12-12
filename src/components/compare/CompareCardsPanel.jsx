@@ -24,6 +24,7 @@ import {
   goldBadgeFor,
   computeCardVerdictBreakdown,
 } from './compareStyles';
+import GametoraSkillDetails from './GametoraSkillDetails';
 
 export default function CompareCardsPanel({
   repo,
@@ -44,6 +45,8 @@ export default function CompareCardsPanel({
   const [eventConditionFilter, setEventConditionFilter] = useState('no_loss');
   const [eventRarityFilter, setEventRarityFilter] = useState('ALL');
   const [eventTypeFilter, setEventTypeFilter] = useState('ALL');
+  const [uncapOverrideA, setUncapOverrideA] = useState(null);
+  const [uncapOverrideB, setUncapOverrideB] = useState(null);
 
   const distanceForPower = compareDistance === 'ALL' ? 'Mile' : compareDistance;
   const distanceLabel = compareDistance === 'ALL' ? 'Geral' : compareDistance;
@@ -62,11 +65,13 @@ export default function CompareCardsPanel({
     distance: compareDistance,
     style: compareStyle,
     ownedCards,
+    uncapOverride: uncapOverrideA,
   });
   const evalB = engine.evaluateCardComplete(compareCard2, {
     distance: compareDistance,
     style: compareStyle,
     ownedCards,
+    uncapOverride: uncapOverrideB,
   });
 
   const bestSkillScoreA = analysisA?.bestSkill?.metaScore || 0;
@@ -529,8 +534,14 @@ export default function CompareCardsPanel({
           {
             label: 'Carta A (SSR / SR / R)',
             value: compareCard1,
-            onChange: setCompareCard1,
+            onChange: (nextId) => {
+              setCompareCard1(nextId);
+              setUncapOverrideA(null);
+            },
             accent: 'text-sakura',
+            pillActiveClass: 'bg-sakura-solid text-sakura-on border-sakura',
+            uncapOverride: uncapOverrideA,
+            setUncapOverride: setUncapOverrideA,
             skillAnalysis: analysisA,
             cardEval: evalA,
             overallScore: overallCompareA,
@@ -538,8 +549,14 @@ export default function CompareCardsPanel({
           {
             label: 'Carta B (SSR / SR / R)',
             value: compareCard2,
-            onChange: setCompareCard2,
+            onChange: (nextId) => {
+              setCompareCard2(nextId);
+              setUncapOverrideB(null);
+            },
             accent: 'text-sky',
+            pillActiveClass: 'bg-sky-solid text-sky-on border-sky',
+            uncapOverride: uncapOverrideB,
+            setUncapOverride: setUncapOverrideB,
             skillAnalysis: analysisB,
             cardEval: evalB,
             overallScore: overallCompareB,
@@ -547,8 +564,13 @@ export default function CompareCardsPanel({
         ].map((slot) => {
           const owned = ownedCards.find((c) => c.cardId === slot.value);
           const master = repo.getSupportCard(slot.value);
-          const effectiveUncap = owned ? owned.uncapLevel : 4;
-          const effectiveLevel = owned?.cardLevel;
+          const hasOverride = slot.uncapOverride !== null && slot.uncapOverride !== undefined;
+          const effectiveUncap = hasOverride
+            ? slot.uncapOverride
+            : owned
+              ? owned.uncapLevel
+              : 4;
+          const effectiveLevel = hasOverride ? undefined : owned?.cardLevel;
           const score = master
             ? engine.calculateCardPowerScore(
                 {
@@ -559,6 +581,20 @@ export default function CompareCardsPanel({
                 distanceForPower
               )
             : 0;
+          const score0LB = master
+            ? engine.calculateCardPowerScore(
+                { cardId: slot.value, uncapLevel: 0 },
+                distanceForPower
+              )
+            : 0;
+          const scoreMLB = master
+            ? engine.calculateCardPowerScore(
+                { cardId: slot.value, uncapLevel: 4 },
+                distanceForPower
+              )
+            : 0;
+          const stats0LB = master?.effectsByLB?.['0'] || {};
+          const statsMLB = master?.effectsByLB?.['4'] || {};
           const lbStats =
             master?.effectsByLB?.[String(effectiveUncap)] || master?.effectsByLB?.['4'] || {};
           const sa = slot.skillAnalysis;
@@ -601,7 +637,11 @@ export default function CompareCardsPanel({
                       <Pennant rarity={master?.rarity || 'SR'} size="xs" />
                       <span>
                         {master?.cardType} ·{' '}
-                        {owned ? `Seu LB: ${formatUncapLabel(effectiveUncap)}` : 'Simulação MLB'}
+                        {hasOverride
+                          ? `Simulando ${formatUncapLabel(effectiveUncap)}`
+                          : owned
+                            ? `Seu LB: ${formatUncapLabel(effectiveUncap)}`
+                            : 'Simulação MLB'}
                       </span>
                     </div>
                     {(() => {
@@ -624,6 +664,96 @@ export default function CompareCardsPanel({
                         </div>
                       );
                     })()}
+                  </div>
+                </div>
+
+                {/* SELETOR DE VERSÃO (0LB / SEM MLB ATÉ MLB) + COMPARATIVO 0LB vs MLB */}
+                <div className="pt-2.5 border-t border-line space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="text-2xs font-extrabold uppercase text-ink-muted">
+                      Versão Analisada:
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {owned && (
+                        <button
+                          type="button"
+                          aria-pressed={!hasOverride}
+                          onClick={() => slot.setUncapOverride(null)}
+                          className={`px-2 py-0.5 rounded-chip border text-2xs font-extrabold transition-colors ${
+                            !hasOverride
+                              ? slot.pillActiveClass
+                              : 'bg-surface border-line text-ink-secondary hover:border-line-strong'
+                          }`}
+                        >
+                          Meu ({formatUncapLabel(owned.uncapLevel)})
+                        </button>
+                      )}
+                      {[0, 1, 2, 3, 4].map((lb) => {
+                        const isSelectedLb = hasOverride
+                          ? slot.uncapOverride === lb
+                          : !owned && lb === 4;
+                        return (
+                          <button
+                            key={lb}
+                            type="button"
+                            aria-pressed={isSelectedLb}
+                            onClick={() => slot.setUncapOverride(lb)}
+                            className={`px-2 py-0.5 rounded-chip border text-2xs font-mono font-extrabold transition-colors ${
+                              isSelectedLb
+                                ? slot.pillActiveClass
+                                : 'bg-surface border-line text-ink-secondary hover:border-line-strong'
+                            }`}
+                          >
+                            {lb === 4 ? 'MLB' : `${lb}LB`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-2xs">
+                    <button
+                      type="button"
+                      onClick={() => slot.setUncapOverride(0)}
+                      className={`p-2 rounded-control border text-left transition-colors ${
+                        effectiveUncap === 0
+                          ? 'bg-surface border-turf shadow-paper'
+                          : 'bg-surface/60 border-line hover:border-line-strong'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-extrabold text-ink">0LB (Sem MLB)</span>
+                        <span className="font-mono font-black text-ink-secondary tabular-nums">
+                          {score0LB} pts
+                        </span>
+                      </div>
+                      <div className="text-ink-muted font-mono tabular-nums mt-0.5 truncate">
+                        Fr {stats0LB.friendshipBonus || 0}% · SP {stats0LB.specialtyRate || 0} · TE{' '}
+                        {stats0LB.trainingBonus || 0}% · RB {stats0LB.raceBonus || 0}%
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => slot.setUncapOverride(4)}
+                      className={`p-2 rounded-control border text-left transition-colors ${
+                        effectiveUncap === 4
+                          ? 'bg-surface border-gold-solid shadow-paper'
+                          : 'bg-surface/60 border-line hover:border-line-strong'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-extrabold text-gold-text">MLB (4LB)</span>
+                        <span className="font-mono font-black text-turf tabular-nums">
+                          {scoreMLB} pts{' '}
+                          {scoreMLB > score0LB ? `(+${scoreMLB - score0LB})` : ''}
+                        </span>
+                      </div>
+                      <div className="text-ink-muted font-mono tabular-nums mt-0.5 truncate">
+                        Fr {statsMLB.friendshipBonus || 0}% · SP {statsMLB.specialtyRate || 0} · TE{' '}
+                        {statsMLB.trainingBonus || 0}% · RB {statsMLB.raceBonus || 0}%
+                      </div>
+                    </button>
                   </div>
                 </div>
 
@@ -874,6 +1004,11 @@ export default function CompareCardsPanel({
                       <div className="text-2xs opacity-90 leading-snug">
                         {sa.bestSkill.reason}
                       </div>
+                      <GametoraSkillDetails
+                        skillName={sa.bestSkill.skillName}
+                        fallback={sa.bestSkill}
+                        compact
+                      />
                       <div className="flex items-center gap-2 text-2xs opacity-85 pt-0.5">
                         <span className="text-sky font-bold">
                           {formatSkillRoleLabel(sa.bestSkill.role)}
@@ -939,6 +1074,11 @@ export default function CompareCardsPanel({
                                 </span>
                               </div>
                             </div>
+                            <GametoraSkillDetails
+                              skillName={sk.skillName}
+                              fallback={sk}
+                              compact
+                            />
 
                             <div className="w-full h-1.5 bg-line rounded-pill overflow-hidden">
                               <div

@@ -38,6 +38,9 @@ export default function PriorityTab({
   const [targetRarityFilter, setTargetRarityFilter] = useState('ALL');
   const [targetTypeFilter, setTargetTypeFilter] = useState('ALL');
   const [targetSearch, setTargetSearch] = useState('');
+  const [umasLimit, setUmasLimit] = useState(12);
+  const [ownedCardsLimit, setOwnedCardsLimit] = useState(24);
+  const [targetCardsLimit, setTargetCardsLimit] = useState(18);
 
   const summary = upgradeGuide?.summary || {};
   const typeCoverage = upgradeGuide?.typeCoverage || {};
@@ -97,6 +100,19 @@ export default function PriorityTab({
   };
 
   const coverageTypes = ['Speed', 'Stamina', 'Power', 'Guts', 'Wisdom', 'Friend', 'Group'];
+
+  if (!upgradeGuide) {
+    return (
+      <Panel accent="sky" className="p-6 text-center space-y-2">
+        <div className="text-sm font-extrabold text-ink">
+          Calculando Guia de Upgrades &amp; Prioridades...
+        </div>
+        <p className="text-xs text-ink-secondary">
+          Aguardando a análise das suas cavalinhas e cartas no otimizador em segundo plano.
+        </p>
+      </Panel>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -249,8 +265,9 @@ export default function PriorityTab({
               a busca.
             </Panel>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {filteredUmas.map((item, idx) => (
+            <div className="space-y-3">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {filteredUmas.slice(0, umasLimit).map((item, idx) => (
                 <Panel
                   key={item.umaId}
                   variant="subpanel"
@@ -426,6 +443,19 @@ export default function PriorityTab({
                   )}
                 </Panel>
               ))}
+              </div>
+              {filteredUmas.length > umasLimit && (
+                <div className="flex justify-center pt-1">
+                  <Button
+                    type="button"
+                    variant="tertiary"
+                    size="sm"
+                    onClick={() => setUmasLimit((prev) => prev + 12)}
+                  >
+                    Mostrar mais cavalinhas ({filteredUmas.length - umasLimit} restantes)
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -501,8 +531,9 @@ export default function PriorityTab({
               Nenhuma carta encontrada neste filtro.
             </Panel>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              {filteredOwnedCards.map((item, idx) => (
+            <div className="space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {filteredOwnedCards.slice(0, ownedCardsLimit).map((item, idx) => (
                 <Panel
                   key={item.cardId}
                   variant="subpanel"
@@ -622,6 +653,19 @@ export default function PriorityTab({
                   </div>
                 </Panel>
               ))}
+              </div>
+              {filteredOwnedCards.length > ownedCardsLimit && (
+                <div className="flex justify-center pt-1">
+                  <Button
+                    type="button"
+                    variant="tertiary"
+                    size="sm"
+                    onClick={() => setOwnedCardsLimit((prev) => prev + 24)}
+                  >
+                    Mostrar mais cartas ({filteredOwnedCards.length - ownedCardsLimit} restantes)
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -629,7 +673,7 @@ export default function PriorityTab({
 
       <SectionDrawer
         variant="panel"
-        defaultOpen={true}
+        defaultOpen={false}
         icon={<Sparkles className="w-4 h-4 text-turf" />}
         title={`3. Cartinhas Meta para Focar Pegar (${filteredTargetCards.length})`}
         subtitle="Cartas SSR e SR que você ainda não tem, recomendadas para cobrir lacunas do seu inventário e fortalecer suas cavalinhas"
@@ -729,8 +773,9 @@ export default function PriorityTab({
               Nenhuma carta faltante encontrada para este filtro.
             </Panel>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              {filteredTargetCards.slice(0, 30).map((item, idx) => (
+            <div className="space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {filteredTargetCards.slice(0, targetCardsLimit).map((item, idx) => (
                 <Panel
                   key={item.cardId}
                   variant="subpanel"
@@ -847,6 +892,19 @@ export default function PriorityTab({
                   )}
                 </Panel>
               ))}
+              </div>
+              {filteredTargetCards.length > targetCardsLimit && (
+                <div className="flex justify-center pt-1">
+                  <Button
+                    type="button"
+                    variant="tertiary"
+                    size="sm"
+                    onClick={() => setTargetCardsLimit((prev) => prev + 18)}
+                  >
+                    Mostrar mais alvos ({filteredTargetCards.length - targetCardsLimit} restantes)
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -87,14 +87,15 @@ export default function InventoryCardsTray({
             <span className="w-8 h-8 rounded-control bg-stat-speed-bg border border-sky-solid/35 flex items-center justify-center shrink-0">
               <SupportDeckIcon className="w-5 h-5 text-sky" />
             </span>
-            <span>
-              Cartas (
-              {normalizedCardSearch ||
-              inventoryCardRarityFilter !== 'ALL' ||
-              inventoryCardTypeFilter !== 'ALL'
-                ? `${filteredOwnedCards.length}/${ownedCards.length}`
-                : ownedCards.length}
-              )
+            <span className="flex items-center gap-2">
+              <span>Cartas</span>
+              <span className="px-2 py-0.5 rounded-pill bg-subsurface border border-line font-mono text-xs font-extrabold text-ink-secondary tabular-nums">
+                {normalizedCardSearch ||
+                inventoryCardRarityFilter !== 'ALL' ||
+                inventoryCardTypeFilter !== 'ALL'
+                  ? `${filteredOwnedCards.length}/${ownedCards.length}`
+                  : ownedCards.length}
+              </span>
             </span>
           </h3>
         </button>
@@ -110,7 +111,7 @@ export default function InventoryCardsTray({
                   inventoryCardTypeFilter !== 'ALL';
                 openBulkEditCardsModal(hasFilter ? 'filtered' : 'all');
               }}
-              className="px-3 py-1.5 rounded-control bg-sky-bg border border-sky hover:bg-sky-bg text-xs font-bold text-sky flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-control bg-sky-bg border border-sky/60 hover:bg-sky-solid hover:text-sky-on hover:border-sky-solid text-xs font-bold text-sky flex items-center gap-1.5 transition-colors"
             >
               <Edit3 className="w-3.5 h-3.5" /> Editar todas ({ownedCards.length})
             </button>
@@ -124,7 +125,7 @@ export default function InventoryCardsTray({
               className={`px-3 py-1.5 rounded-control border text-xs font-bold flex items-center gap-1.5 transition-colors ${
                 cardsTrayCompact
                   ? 'bg-sky-bg border-sky text-sky'
-                  : 'bg-surface border-line-strong text-ink-secondary hover:border-line-strong'
+                  : 'bg-surface border-line-strong text-ink-secondary hover:border-sky hover:text-sky'
               }`}
             >
               {cardsTrayCompact ? (
@@ -155,23 +156,29 @@ export default function InventoryCardsTray({
         <button
           type="button"
           onClick={() => setIsCardsTrayOpen(true)}
-          className="w-full px-3 pb-3 pt-2 sm:px-5 sm:pb-4 border-t border-line flex items-center justify-between gap-3 text-left hover:bg-surface-hover transition-colors"
+          className="w-full px-3 pb-3 pt-2 sm:px-5 sm:pb-4 border-t border-line flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 text-left hover:bg-surface-hover transition-colors"
         >
-          <div className="flex items-center gap-2 overflow-hidden">
-            {ownedCards.slice(0, 10).map((c) => {
+          <div className="flex items-center gap-2 overflow-hidden min-w-0 flex-1">
+            {ownedCards.slice(0, 10).map((c, idx) => {
               const m = repo.getSupportCard(c.cardId);
               return (
-                <SupportCardThumb
-                  key={c.cardId}
-                  master={m}
-                  size="xs"
-                  uncapLevel={c.uncapLevel}
-                  cardLevel={c.cardLevel}
-                />
+                <div key={c.cardId} className={idx >= 3 ? 'hidden sm:block shrink-0' : 'shrink-0'}>
+                  <SupportCardThumb
+                    master={m}
+                    size="xs"
+                    uncapLevel={c.uncapLevel}
+                    cardLevel={c.cardLevel}
+                  />
+                </div>
               );
             })}
+            {ownedCards.length > 3 && (
+              <span className="inline-flex sm:hidden px-2 py-1 rounded-control bg-sky-bg border border-sky text-xs font-bold text-sky shrink-0 whitespace-nowrap">
+                +{ownedCards.length - 3}
+              </span>
+            )}
             {ownedCards.length > 10 && (
-              <span className="px-2 py-1 rounded-control bg-sky-bg border border-sky text-xs font-bold text-sky shrink-0">
+              <span className="hidden sm:inline-flex px-2 py-1 rounded-control bg-sky-bg border border-sky text-xs font-bold text-sky shrink-0 whitespace-nowrap">
                 +{ownedCards.length - 10}
               </span>
             )}
@@ -185,7 +192,7 @@ export default function InventoryCardsTray({
         </button>
       ) : (
         <div className="px-3 pb-3 pt-3 sm:px-5 sm:pb-5 border-t border-line space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 p-2 rounded-control bg-subsurface/60 border border-line">
             <div className="relative min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2.5 pointer-events-none" />
               <Input
@@ -193,7 +200,7 @@ export default function InventoryCardsTray({
                 value={inventoryCardSearch}
                 onChange={(e) => setInventoryCardSearch(e.target.value)}
                 placeholder="Buscar carta ou título..."
-                className="bg-subsurface pl-8 pr-7 py-1.5 text-xs focus:border-sky"
+                className="bg-surface pl-8 pr-7 py-1.5 text-xs focus:border-sky"
               />
               {inventoryCardSearch && (
                 <button
@@ -211,7 +218,7 @@ export default function InventoryCardsTray({
               value={inventoryCardRarityFilter}
               onChange={(e) => setInventoryCardRarityFilter(e.target.value)}
               aria-label="Filtrar cartas por raridade"
-              className="w-auto bg-subsurface px-2.5 py-1.5 text-xs font-bold focus:border-sky"
+              className="w-auto bg-surface px-2.5 py-1.5 text-xs font-bold focus:border-sky"
             >
               <option value="ALL">Raridade</option>
               <option value="SSR">SSR</option>
@@ -223,7 +230,7 @@ export default function InventoryCardsTray({
               value={inventoryCardTypeFilter}
               onChange={(e) => setInventoryCardTypeFilter(e.target.value)}
               aria-label="Filtrar cartas por tipo"
-              className="w-auto bg-subsurface px-2.5 py-1.5 text-xs font-bold focus:border-sky"
+              className="w-auto bg-surface px-2.5 py-1.5 text-xs font-bold focus:border-sky"
             >
               <option value="ALL">Todos Tipos</option>
               {['Speed', 'Stamina', 'Power', 'Guts', 'Wisdom', 'Friend', 'Group'].map((t) => (
@@ -384,12 +391,12 @@ export default function InventoryCardsTray({
                             </div>
                             <div
                               title={master?.name || c.cardId}
-                              className="font-bold text-ink text-xs line-clamp-2 leading-tight"
+                              className="font-bold text-ink text-xs line-clamp-2 min-h-[2rem] leading-tight"
                             >
                               {master?.name || c.cardId}
                             </div>
                             <span
-                              className={`inline-flex items-center px-1.5 py-0.5 rounded-chip font-mono text-2xs font-extrabold tabular-nums ${
+                              className={`inline-flex items-center px-1.5 py-0.5 rounded-chip font-mono text-2xs font-extrabold tabular-nums whitespace-nowrap ${
                                 c.uncapLevel === 4
                                   ? 'bg-gold-bg text-gold-text'
                                   : 'bg-sky-bg text-sky'
@@ -424,7 +431,7 @@ export default function InventoryCardsTray({
                             </div>
                           );
                         })()}
-                        <div className="flex justify-end gap-1.5 pt-1.5 border-t border-line">
+                        <div className="flex justify-end gap-1.5 pt-1.5 mt-auto border-t border-line">
                           <button
                             type="button"
                             onClick={() => openEditCardModal(c)}
@@ -465,14 +472,14 @@ export default function InventoryCardsTray({
                     return (
                       <div
                         key={c.cardId}
-                        className={`border p-3.5 sm:p-4 rounded-card flex flex-col gap-3 transition-colors ${
+                        className={`border p-3.5 sm:p-4 rounded-card flex flex-col gap-3 h-full transition-colors ${
                           isSelected
                             ? 'border-sky ring-1 ring-sky-solid/40 bg-sky-bg'
-                            : 'bg-surface border-line'
+                            : 'bg-surface border-line hover:border-line-strong'
                         }`}
                       >
-                        <div className="flex gap-3 items-start">
-                          <div className="flex flex-col items-center gap-2 shrink-0">
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-line">
+                          <div className="flex items-center gap-2 min-w-0">
                             <button
                               type="button"
                               role="checkbox"
@@ -480,7 +487,7 @@ export default function InventoryCardsTray({
                               aria-label={`Selecionar carta ${master?.name || c.cardId}`}
                               onClick={() => toggleDeleteCardSelection(c.cardId)}
                               title={isSelected ? 'Desmarcar' : 'Selecionar para editar ou excluir'}
-                              className={`w-5 h-5 rounded-chip flex items-center justify-center border transition-colors ${
+                              className={`w-5 h-5 rounded-chip flex items-center justify-center border shrink-0 transition-colors ${
                                 isSelected
                                   ? 'bg-sky-solid border-sky-solid text-sky-on'
                                   : 'bg-subsurface border-line-strong text-transparent hover:border-sky'
@@ -488,26 +495,24 @@ export default function InventoryCardsTray({
                             >
                               <Check className="w-3.5 h-3.5" />
                             </button>
-                            <SupportCardThumb
-                              master={master}
-                              size="lg"
-                              uncapLevel={c.uncapLevel}
-                              cardLevel={level}
-                            />
+                            <Pennant rarity={master?.rarity || 'SR'} size="xs" />
                           </div>
+                          {master?.cardType && <StatChip stat={master.cardType} compact />}
+                        </div>
 
-                          <div className="flex-1 min-w-0 space-y-2">
-                            <div className="flex justify-between items-center gap-2">
-                              <Pennant rarity={master?.rarity || 'SR'} size="xs" />
-                              {master?.cardType && <StatChip stat={master.cardType} compact />}
-                            </div>
+                        <div className="flex gap-3 items-start">
+                          <SupportCardThumb
+                            master={master}
+                            size="md"
+                            uncapLevel={c.uncapLevel}
+                            cardLevel={level}
+                          />
 
+                          <div className="flex-1 min-w-0 space-y-1">
                             <div className="min-w-0">
-                              {master?.title && (
-                                <div className="text-2xs text-sakura font-semibold truncate">
-                                  [{master.title}]
-                                </div>
-                              )}
+                              <div className="text-2xs text-sakura font-semibold truncate">
+                                {master?.title ? `[${master.title}]` : '\u00A0'}
+                              </div>
                               <h4
                                 title={master?.name || c.cardId}
                                 className="font-extrabold text-ink text-sm line-clamp-2 break-words leading-snug"
@@ -520,7 +525,7 @@ export default function InventoryCardsTray({
                               const sLinks = getScenarioLinksForCard(master);
                               if (!sLinks.length) return null;
                               return (
-                                <div className="flex flex-wrap gap-1.5">
+                                <div className="flex flex-wrap gap-1.5 pt-0.5">
                                   {sLinks.map((lnk) => (
                                     <button
                                       key={lnk.scenarioId}
@@ -561,7 +566,7 @@ export default function InventoryCardsTray({
                           );
                         })()}
 
-                        <div className="flex flex-wrap justify-between items-center pt-2 border-t border-line gap-2">
+                        <div className="flex flex-wrap justify-between items-center pt-2.5 mt-auto border-t border-line gap-2">
                           <span
                             className={`inline-flex items-center px-2 py-0.5 rounded-chip font-mono text-xs font-extrabold whitespace-nowrap tabular-nums ${
                               c.uncapLevel === 4
