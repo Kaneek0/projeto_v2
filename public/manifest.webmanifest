@@ -1,0 +1,17 @@
+{
+  "name": "CarotLabs — Assistente & Otimizador de Umamusume",
+  "short_name": "CarotLabs",
+  "description": "Assistente e otimizador da comunidade para Umamusume: Pretty Derby (Global) com inventário, simulador de decks, Team Trials, guias de cartas, skills e cenários.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0C1410",
+  "theme_color": "#0C1410",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./assets/carotlabs-carrot.png",
+      "sizes": "317x348",
+      "type": "image/png"
+    }
+  ]
+}

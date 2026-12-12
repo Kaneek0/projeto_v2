@@ -4,17 +4,65 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./assets/carotlabs-carrot.png" />
     <link rel="apple-touch-icon" href="./assets/carotlabs-carrot.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="canonical" href="https://kaneek0.github.io/carotlabs/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CarotLabs — Assistente &amp; Otimizador de Umamusume</title>
+    <title>CarotLabs — Assistente &amp; Otimizador de Umamusume (Global)</title>
     <meta
       name="description"
-      content="CarotLabs: gerencie seu inventário de Umas e Cartas de Suporte, monte builds de Carreira e Team Trials, compare skills do meta e encontre Parents no uma.moe."
+      content="CarotLabs: otimizador gratuito da comunidade para Umamusume: Pretty Derby (Global). Gerencie seu inventário de Umas e Cartas de Suporte, monte decks de Carreira e Team Trials, compare skills do meta em PT-BR e consulte guias de cenários."
     />
-    <meta property="og:title" content="CarotLabs — Assistente & Otimizador de Umamusume" />
+    <meta
+      name="keywords"
+      content="CarotLabs, Umamusume, Uma Musume, Pretty Derby, Global, otimizador, deck builder, simulador de build, Team Trials, cartas de suporte, skills, tier list, Grandmasters, Grand Live, Make a New Track, Unity Cup, URA Finale"
+    />
+    <meta name="author" content="CarotLabs Community" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CarotLabs" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://kaneek0.github.io/carotlabs/" />
+    <meta property="og:title" content="CarotLabs — Assistente & Otimizador de Umamusume (Global)" />
     <meta
       property="og:description"
-      content="CarotLabs: otimizador no estilo Tracen Academy para Carreira, Team Trials, Cartas de Suporte e Parents uma.moe."
+      content="Gerencie seu inventário de Umas e Cartas, monte builds de Carreira e Team Trials, compare cartas (0LB a MLB) e consulte skills e guias de cenários em PT-BR."
     />
+    <meta
+      property="og:image"
+      content="https://kaneek0.github.io/carotlabs/assets/carotlabs-carrot.png"
+    />
+    <meta property="og:image:alt" content="Logo CarotLabs — Cenoura Pixel Art" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CarotLabs — Assistente & Otimizador de Umamusume (Global)" />
+    <meta
+      name="twitter:description"
+      content="Otimizador da comunidade para Umamusume: Pretty Derby (Global) com simulador de decks, Team Trials, análise de cartas e guias em PT-BR."
+    />
+    <meta
+      name="twitter:image"
+      content="https://kaneek0.github.io/carotlabs/assets/carotlabs-carrot.png"
+    />
+
+    <!-- Dados Estruturados JSON-LD (Schema.org WebApplication) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CarotLabs",
+        "alternateName": "CarotLabs — Assistente & Otimizador de Umamusume",
+        "url": "https://kaneek0.github.io/carotlabs/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "description": "Assistente e otimizador da comunidade para Umamusume: Pretty Derby (Global) com gerenciamento de inventário, simulador de builds, Team Trials, análise de cartas 0LB a MLB, tier list de skills e guias de cenários.",
+        "image": "https://kaneek0.github.io/carotlabs/assets/carotlabs-carrot.png"
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,7 +70,7 @@
       rel="stylesheet"
     />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0E1511" />
+    <meta name="theme-color" content="#0C1410" />
     <script>
       (function () {
         try {
@@ -46,6 +94,11 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      CarotLabs — Assistente e Otimizador de Umamusume: Pretty Derby (Global). Ative o JavaScript
+      para gerenciar seu inventário de Umas e Cartas de Suporte, simular builds de Carreira,
+      otimizar seu time de Team Trials e consultar guias de cenários e skills em PT-BR.
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

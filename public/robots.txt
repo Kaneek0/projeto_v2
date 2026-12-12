@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaneek0.github.io/carotlabs/sitemap.xml
