@@ -32,7 +32,7 @@ const GUIDE_CARDS = [
     footerLeft: 'Duelo A vs B',
     footerRight: 'Skills & Eventos',
     scenarioAccent: 'scenario_unity_cup',
-    stickerSrc: '/assets/stickers/guide-cards.png?v=2',
+    stickerSrc: './assets/stickers/guide-cards.png?v=2',
   },
   {
     id: 'meta',
@@ -42,7 +42,7 @@ const GUIDE_CARDS = [
     footerLeft: 'Duração & Efeitos',
     footerRight: 'Duelo Direto',
     scenarioAccent: 'scenario_grand_live',
-    stickerSrc: '/assets/stickers/guide-skills.png?v=2',
+    stickerSrc: './assets/stickers/guide-skills.png?v=2',
   },
   {
     id: 'tierlist',
@@ -52,7 +52,7 @@ const GUIDE_CARDS = [
     footerLeft: 'Por Tier',
     footerRight: 'Filtro Corrida',
     scenarioAccent: 'scenario_grandmasters',
-    stickerSrc: '/assets/stickers/guide-tierlist.png?v=2',
+    stickerSrc: './assets/stickers/guide-tierlist.png?v=2',
   },
   {
     id: 'deck_guide',
@@ -62,7 +62,7 @@ const GUIDE_CARDS = [
     footerLeft: '6 Slots',
     footerRight: 'Proporções',
     scenarioAccent: 'scenario_mnt',
-    stickerSrc: '/assets/stickers/guide-decks.png?v=2',
+    stickerSrc: './assets/stickers/guide-decks.png?v=2',
   },
   {
     id: 'upgrades',
@@ -72,7 +72,7 @@ const GUIDE_CARDS = [
     footerLeft: 'Prioridades',
     footerRight: 'Umas & Cartas',
     scenarioAccent: 'scenario_ura',
-    stickerSrc: '/assets/stickers/guide-upgrades.png?v=2',
+    stickerSrc: './assets/stickers/guide-upgrades.png?v=2',
   },
 ];
 

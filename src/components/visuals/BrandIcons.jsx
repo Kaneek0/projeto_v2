@@ -393,7 +393,7 @@ const LABS_RECTS = [
 export function CarotLabsIcon({ className = 'w-8 h-8' }) {
   return (
     <img
-      src="/assets/carotlabs-carrot.png"
+      src="./assets/carotlabs-carrot.png"
       alt="CarotLabs"
       decoding="async"
       draggable={false}
